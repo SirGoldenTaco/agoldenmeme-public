@@ -616,7 +616,7 @@ function drawEraseOpts() {
   lab("AI");
   const r1 = el("div", "chips");
   const bg = el("button", "", aiBusy === "bg" ? "Working…" : "✂️ Remove the background"); bg.type = "button"; bg.disabled = !!aiBusy; bg.onclick = () => aiRemoveBg(); r1.appendChild(bg); b.appendChild(r1);
-  b.appendChild(el("div", "hint", "The AI tools run on this device: nothing is uploaded. The first time, their models are downloaded once (about 44 MB and 30 MB)."));
+  b.appendChild(el("div", "hint", "The AI tools run on this device: nothing is uploaded. The first time, the app asks before it downloads their two models once from huggingface.co (about 44 MB and 28 MB, 72 MB together)."));
 }
 /* where a point of the meme falls on a picture: the main one, or an added one (moved, resized, turned or mirrored) */
 function pixelOn(p) {

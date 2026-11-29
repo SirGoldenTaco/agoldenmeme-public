@@ -1,7 +1,7 @@
 /* aGoldenMeme: AI picture edits that run on this device (nothing is uploaded):
  *  - Remove the background: BRIA's RMBG-1.4 model (the quantized one, about 44 MB) finds the subject; everything else
  *    turns see-through.
- *  - Erase marked parts: MI-GAN (Picsart AI Research, about 30 MB) fills in what you painted over, from what's around it.
+ *  - Erase marked parts: MI-GAN (Picsart AI Research, about 28 MB) fills in what you painted over, from what's around it.
  * The models (about 72 MB together) are downloaded from huggingface.co only after you say yes, once, and kept on this device (they're free to use for this;
  * RMBG-1.4 is for non-commercial use, which this is). The engine that runs them is ONNX Runtime for the web (MIT licence), built into the app. */
 "use strict";
@@ -9,7 +9,7 @@ const AIM = (() => {
   const ORT = /android_asset/.test(location.href) ? "https://agolden.fetch/ort/" : new URL("ort/", location.href).href;   // the engine is part of the app (web/ort, MIT licence): nothing is downloaded for it
   const MODELS = {
     rmbg: { url: "https://huggingface.co/briaai/RMBG-1.4/resolve/main/onnx/model_quantized.onnx", label: "the background remover", mb: 44 },
-    migan: { url: "https://huggingface.co/andraniksargsyan/migan/resolve/main/migan_pipeline_v2.onnx", label: "the eraser", mb: 30 },
+    migan: { url: "https://huggingface.co/andraniksargsyan/migan/resolve/main/migan_pipeline_v2.onnx", label: "the eraser", mb: 28 },
   };
   let ortP = null; const sessions = {};
   const OK_KEY = "agm-ai-download-ok";

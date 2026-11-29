@@ -2,6 +2,10 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.2
+
+- **Fixed:** the AI tools' download size now matches everywhere: about 72 MB once (44 MB for Remove background and 28 MB for Erase), from huggingface.co, only after you press Download.
+
 ## 1.1 — first public release
 
 - **First public release:** make memes from your own or pasted pictures, a blank canvas or a collage, or popular templates from imgflip.com (optional, off until you turn them on); My templates and favorites.
