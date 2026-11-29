@@ -1,0 +1,47 @@
+{
+  "name": "agoldenmeme",
+  "productName": "aGoldenMeme",
+  "version": "1.0.0",
+  "description": "aGoldenMeme: make memes from popular templates or your own pictures",
+  "author": "SirGoldenTaco",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "ca.sirgoldentaco.agoldenmeme.public",
+    "productName": "aGoldenMeme",
+    "files": [
+      "single.js",
+      "main.js",
+      "preload.js",
+      "tray.js", "savedir.js", "clip.js",
+      "icon.png",
+      "update-config.json",
+      "web/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "aGoldenMeme.exe", "unpackDirName": "aGoldenMeme"
+    }
+  }
+}

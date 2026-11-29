@@ -1,0 +1,131 @@
+# aGoldenMeme
+
+Makes memes on Windows and Android, in the style of imgflip's generator.
+
+Free and open source. The downloads are built from the code in this repository by GitHub, and you can check that yourself (see [Checking it yourself](#checking-it-yourself)).
+
+## Preview
+
+<table>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="The editor"></a><br><b>The editor</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="Light theme"></a><br><b>Light theme</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>Settings (every option)</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>On Android (AMOLED)</b></td></tr>
+</table>
+
+<sub>The screenshots are the app's own interface made from this code (the small *Web* / *Android* label next to its name is the preview mode they were taken in). A blank canvas is shown instead of a popular template, because those pictures belong to other people.</sub>
+
+## What it does
+
+- **Start from anything:** a popular template (or 🎲 Random; the popular templates come from imgflip.com and are off until you turn on *Show the popular templates*), your own picture, a pasted or shared picture, a blank canvas (square, wide, tall or story, white or black) or a **Collage**. Keep any picture as one of **My templates**; ★ favorites.
+- **Find templates:** search by name, or describe the meme and **✨ Ask Claude** (optional, with your own Claude API key).
+- **Text boxes:** drag to move, drag a corner or side to resize, the round handle to turn; the text shrinks to fit. Per box: font, colour, outline, ALL CAPS, shadow, alignment, see-through.
+- **More tools:** **+ Picture**, **Draw**, **Space** (an empty strip around the picture), **Turn** and mirror, undo / redo, zoom.
+- **✂️ Erase & cut out:** remove the background or erase things, with two small open AI models that run **on your device**. The first time, the app asks before it downloads them (see *What it sends*); **Cancel** downloads nothing.
+- **🔍 Sharper copy:** finds the biggest, sharpest copy of your picture on the web, through the reverse image search engines you choose. None is ticked until you pick them (see *What it sends*).
+- **Out:** **⧉ New version**, **Save** (PNG or JPG), **Copy** (Windows), **Share** (Android).
+- **Drafts:** every change is kept, so an unfinished meme comes back after closing. Saved memes stay in **My memes**, ready to change again.
+- **Updates:** *Check for updates* (Android: pull down); installed only when you press Update. *Check for updates when the app opens* is optional.
+- **Your look:** Light, Dark and AMOLED themes, text size, tray options (Windows, off).
+
+**Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
+Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes and the template suggestions start off too.
+
+## Download and run
+
+### Windows 10 / 11 (64-bit)
+1. Download **`aGoldenMeme.exe`** from the [latest release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
+2. Run it. Nothing to install.
+3. The file isn't code-signed (that costs money every year), so Windows may say *"Windows protected your PC"*: click **More info → Run anyway**. To be sure the file is really built from this code, see [Checking it yourself](#checking-it-yourself).
+
+### Android 10 or newer
+1. Download **`aGoldenMeme.apk`** from the [latest release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) on your phone.
+2. Open it and allow your browser to install apps when Android asks.
+3. Install. Updates come from this repo only.
+
+Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), which installs and updates every aGolden app.
+
+## What it touches on your PC
+
+### Windows
+| | |
+|---|---|
+| **Reads** | The pictures you open, paste or drop in. |
+| **Writes** | `Downloads\aGoldenMeme` (saved memes) and `%APPDATA%\aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one). |
+| **Changes to Windows** | None. |
+| **Administrator rights** | Never asked for. |
+
+### Android
+| | |
+|---|---|
+| **Reads** | The pictures you open, paste or share to it. |
+| **Writes** | `Pictures/aGoldenMeme` (saved memes) and its own private storage. |
+| **Permissions** | Internet; install its own updates (Android asks). |
+
+## What it sends over the internet
+
+**By itself:** nothing. It only checks for updates when you press *Check for updates* (or pull down on Android), or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself.
+
+- **On Windows,** the built-in spell checker is off, so no spelling dictionary is downloaded when the app opens.
+
+Everything else happens only when you use the feature:
+
+- **Templates (off until you turn them on):** `api.imgflip.com`, `i.imgflip.com`, `imgflip.com`: the popular list and pictures with *Show the popular templates*, and related templates in the editor with *Show related templates in the editor*. Nothing of yours is sent.
+- **✨ Ask Claude, "More like this" (optional, off by default):** what you typed and small copies of template pictures to `api.anthropic.com`, with your own Claude API key.
+- **✂️ Erase & cut out:** the first time, the app asks *"This downloads about 72 MB once, from huggingface.co. Continue?"*. Only after **Download** it gets the background remover *briaai/RMBG-1.4* and the eraser *MI-GAN* from `huggingface.co` (served from its file host `us.aws.cdn.hf.co`), keeps them, and never asks again. **Cancel** downloads nothing. The AI engine itself (ONNX Runtime Web) is built into the app. Your pictures stay on your device.
+- **🔍 Sharper copy:** only when you press it: **your picture** (a copy up to 1400 px) goes only to the search engines you ticked in Settings (Yandex, Google Lens, Bing, TinEye, SauceNAO, IQDB; none is ticked at first). The pages and pictures they find are then opened and downloaded to compare with yours.
+- **Update checks:** `api.github.com`: this repo's newest release, and its download when you press Update.
+
+That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each answer costs a few cents on your own Claude Console account).
+
+## Checking it yourself
+
+- **The code:** everything the app runs is in this repo (`desktop/` and `web/` for Windows, `android/` for Android).
+- **Built by GitHub:** every release is made by GitHub Actions from this code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), on GitHub's own machines; nothing is uploaded by hand. Each release names the commit and links to the exact build.
+- **Signed attestations:** GitHub signs a record of which build made each file. With the [GitHub CLI](https://cli.github.com):
+  ```
+  gh attestation verify aGoldenMeme.exe -R SirGoldenTaco/agoldenmeme-public
+  gh attestation verify aGoldenMeme.apk -R SirGoldenTaco/agoldenmeme-public
+  ```
+- **SHA-256 and VirusTotal:** every release lists each file's SHA-256 and links its VirusTotal scan (about 70 antivirus engines).
+- **No log server:** the app has no address to send logs or reports to.
+- **The Android signing key** belongs to the aGolden public editions only; its certificate names no person (`CN=aGolden public edition`).
+- **Build it yourself:** fork the repo and run the *Build apps* workflow, or on your PC:
+
+  Windows (Node.js 22):
+  ```
+  cd desktop
+  xcopy /E /I ..\web web
+  npm install
+  npm run dist
+  ```
+  Android (JDK 17, Android SDK, Gradle 8.9):
+  ```
+  cd android
+  gradle :app:assembleRelease
+  ```
+
+## Removing it
+
+**Windows:** Close it (also from the tray), delete `aGoldenMeme.exe`, then `%APPDATA%\aGoldenMeme` (drafts, memes, models). Saved memes stay in `Downloads\aGoldenMeme`.
+
+**Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
+
+## Notes
+
+- Windows 10 / 11 (64-bit) and Android 10 or newer.
+- The popular templates are other people's pictures, shown from imgflip.com; respect their rights when you share.
+- Fonts in `web/fonts` are open fonts (SIL Open Font License, see `web/fonts/LICENSES.txt`).
+- The AI engine in `web/ort` is ONNX Runtime Web (MIT licence, see [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)).
+- A hobby project, provided as is, without warranty.
+- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md).
+
+## What changed
+
+See [CHANGELOG.md](CHANGELOG.md). Each release also lists the files changed since the one before, with a link to the line-by-line comparison.
+
+## Licence
+
+[MIT](LICENSE).
+
+## About
+
+Makes memes on Windows and Android, in the style of imgflip's generator: templates, text, pictures, drawing. No account, no tracking.
