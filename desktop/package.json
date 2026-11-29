@@ -8,7 +8,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --x64 --publish never"
+    "dist": "electron-builder --win portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.4.1",
@@ -21,7 +22,9 @@
       "single.js",
       "main.js",
       "preload.js",
-      "tray.js", "savedir.js", "clip.js",
+      "tray.js",
+      "savedir.js",
+      "clip.js",
       "icon.png",
       "update-config.json",
       "web/**/*"
@@ -41,7 +44,24 @@
       "icon": "icon.ico"
     },
     "portable": {
-      "artifactName": "aGoldenMeme.exe", "unpackDirName": "aGoldenMeme"
-    }
-  }
+      "artifactName": "aGoldenMeme.exe",
+      "unpackDirName": "aGoldenMeme"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "Graphics",
+      "artifactName": "aGoldenMeme.AppImage",
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "desktopName": "aGoldenMeme.desktop"
 }

@@ -1,3 +1,5 @@
 ## What changed
 
-- **Fixed:** the AI tools' download size now matches everywhere: about 72 MB once (44 MB for Remove background and 28 MB for Erase), from huggingface.co, only after you press Download.
+- **New: Linux (64-bit).** Download `aGoldenMeme.AppImage` from the release, make it runnable and open it; nothing to install, no administrator rights. Built by GitHub on its own Linux machine, with its SHA-256, a build attestation and a VirusTotal scan on the release page, like the Windows and Android files. Copy works on Linux too; memes save to `~/Downloads/aGoldenMeme`.
+- **New, off: Start with Windows** (Linux: **Start when I sign in**). On: it opens hidden when you sign in (in the tray if one of the tray switches is on). Off: nothing is added to your startup list.
+- **New, off: Install right away when I press Check for updates** (Settings → Updates). On: a new version found by a check you start installs at once. Off (the default): the app only says what it found and waits for you to press Update.

@@ -1,6 +1,6 @@
 # aGoldenMeme
 
-Makes memes on Windows and Android, in the style of imgflip's generator.
+Makes memes on Windows, Linux and Android, in the style of imgflip's generator.
 
 Free and open source. The downloads are built from the code in this repository by GitHub, and you can check that yourself (see [Checking it yourself](#checking-it-yourself)).
 
@@ -21,10 +21,10 @@ Free and open source. The downloads are built from the code in this repository b
 - **More tools:** **+ Picture**, **Draw**, **Space** (an empty strip around the picture), **Turn** and mirror, undo / redo, zoom.
 - **✂️ Erase & cut out:** remove the background or erase things, with two small open AI models that run **on your device**. The first time, the app asks before it downloads them (see *What it sends*); **Cancel** downloads nothing.
 - **🔍 Sharper copy:** finds the biggest, sharpest copy of your picture on the web, through the reverse image search engines you choose. None is ticked until you pick them (see *What it sends*).
-- **Out:** **⧉ New version**, **Save** (PNG or JPG), **Copy** (Windows), **Share** (Android).
+- **Out:** **⧉ New version**, **Save** (PNG or JPG), **Copy** (Windows and Linux), **Share** (Android).
 - **Drafts:** every change is kept, so an unfinished meme comes back after closing. Saved memes stay in **My memes**, ready to change again.
-- **Updates:** *Check for updates* (Android: pull down); installed only when you press Update. *Check for updates when the app opens* is optional.
-- **Your look:** Light, Dark and AMOLED themes, text size, tray options (Windows, off).
+- **Updates:** *Check for updates* (Android: pull down); installed only when you press Update. *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
+- **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
 **Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
 Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes and the template suggestions start off too.
@@ -35,6 +35,11 @@ Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes an
 1. Download **`aGoldenMeme.exe`** from the [latest release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
 2. Run it. Nothing to install.
 3. The file isn't code-signed (that costs money every year), so Windows may say *"Windows protected your PC"*: click **More info → Run anyway**. To be sure the file is really built from this code, see [Checking it yourself](#checking-it-yourself).
+
+### Linux (64-bit)
+1. Download **`aGoldenMeme.AppImage`** from the [latest release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
+2. Make it runnable: right-click → Properties → *Allow executing file as program*, or `chmod +x aGoldenMeme.AppImage`.
+3. Open it. Nothing to install, no administrator rights. If it doesn't open, start it from a terminal to see why; some systems need FUSE 2 for AppImages (Ubuntu 24.04 or newer: `sudo apt install libfuse2t64`).
 
 ### Android 10 or newer
 1. Download **`aGoldenMeme.apk`** from the [latest release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) on your phone.
@@ -50,7 +55,15 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
 | **Writes** | `Downloads\aGoldenMeme` (saved memes) and `%APPDATA%\aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one). |
-| **Changes to Windows** | None. |
+| **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
+| **Administrator rights** | Never asked for. |
+
+### Linux
+| | |
+|---|---|
+| **Reads** | The pictures you open, paste or drop in. |
+| **Writes** | `~/.config/aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one), and `~/Downloads/aGoldenMeme` (saved memes). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
 ### Android
@@ -62,7 +75,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 
 ## What it sends over the internet
 
-**By itself:** nothing. It only checks for updates when you press *Check for updates* (or pull down on Android), or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself.
+**By itself:** nothing. It only checks for updates when you press *Check for updates* (Windows and Linux; or pull down on Android), or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself: you press Update, unless you turn on *Install right away when I press Check for updates* (then a check you start installs what it finds).
 
 - **On Windows,** the built-in spell checker is off, so no spelling dictionary is downloaded when the app opens.
 
@@ -78,12 +91,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Checking it yourself
 
-- **The code:** everything the app runs is in this repo (`desktop/` and `web/` for Windows, `android/` for Android).
+- **The code:** everything the app runs is in this repo (`desktop/` and `web/` for Windows and Linux, `android/` for Android).
 - **Built by GitHub:** every release is made by GitHub Actions from this code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), on GitHub's own machines; nothing is uploaded by hand. Each release names the commit and links to the exact build.
 - **Signed attestations:** GitHub signs a record of which build made each file. With the [GitHub CLI](https://cli.github.com):
   ```
   gh attestation verify aGoldenMeme.exe -R SirGoldenTaco/agoldenmeme-public
   gh attestation verify aGoldenMeme.apk -R SirGoldenTaco/agoldenmeme-public
+  gh attestation verify aGoldenMeme.AppImage -R SirGoldenTaco/agoldenmeme-public
   ```
 - **SHA-256 and VirusTotal:** every release lists each file's SHA-256 and links its VirusTotal scan (about 70 antivirus engines).
 - **No log server:** the app has no address to send logs or reports to.
@@ -97,6 +111,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
   npm install
   npm run dist
   ```
+  Linux (Node.js 22):
+  ```
+  cd desktop
+  cp -r ../web web
+  npm install
+  npm run dist:linux
+  ```
   Android (JDK 17, Android SDK, Gradle 8.9):
   ```
   cd android
@@ -107,11 +128,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 **Windows:** Close it (also from the tray), delete `aGoldenMeme.exe`, then `%APPDATA%\aGoldenMeme` (drafts, memes, models). Saved memes stay in `Downloads\aGoldenMeme`.
 
+**Linux:** Close it (also from the tray) and delete `aGoldenMeme.AppImage`, then `~/.config/aGoldenMeme`. Saved memes stay in `~/Downloads/aGoldenMeme`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+
 **Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
 
 ## Notes
 
-- Windows 10 / 11 (64-bit) and Android 10 or newer.
+- Windows 10 / 11 (64-bit), Linux (64-bit) and Android 10 or newer.
 - The popular templates are other people's pictures, shown from imgflip.com; respect their rights when you share.
 - Fonts in `web/fonts` are open fonts (SIL Open Font License, see `web/fonts/LICENSES.txt`).
 - The AI engine in `web/ort` is ONNX Runtime Web (MIT licence, see [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)).
@@ -128,4 +151,4 @@ See [CHANGELOG.md](CHANGELOG.md). Each release also lists the files changed sinc
 
 ## About
 
-Makes memes on Windows and Android, in the style of imgflip's generator: templates, text, pictures, drawing. No account, no tracking.
+Makes memes on Windows, Linux and Android, in the style of imgflip's generator: templates, text, pictures, drawing. No account, no tracking.
