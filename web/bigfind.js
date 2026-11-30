@@ -19,8 +19,9 @@ const ENGINES = [
     byUrl: (u) => "https://www.bing.com/images/search?view=detailv2&iss=sbi&form=SBIVSP&sbisrc=UrlPaste&q=imgurl:" + enc(u),
     post: () => ({ action: "https://www.bing.com/images/search?view=detailv2&iss=sbiupload&FORM=SBIVSP&sbisrc=ImgDropper", fields: { imgurl: "", cbir: "sbi", imageBin: "@b64" } }) },
   { id: "tineye", name: "TinEye", hint: "Exact copies only, sorted by size.",
-    byUrl: (u) => "https://tineye.com/search?sort=size&order=desc&url=" + enc(u),
-    post: () => ({ action: "https://tineye.com/search?sort=size&order=desc", fileField: "image" }) },
+    // TinEye's search page no longer takes a picture sent to it (it answers 405): its own results address does, and lists the matches
+    byUrl: (u) => "https://tineye.com/api/v1/result_json/?sort=size&order=desc&url=" + enc(u),
+    post: () => ({ action: "https://tineye.com/api/v1/result_json/?sort=size&order=desc", fileField: "image" }) },
   { id: "saucenao", name: "SauceNAO", hint: "Drawings, anime and game art.", art: true,
     byUrl: (u) => "https://saucenao.com/search.php?db=999&url=" + enc(u),
     post: () => ({ action: "https://saucenao.com/search.php", fileField: "file", fields: { db: "999" } }) },
@@ -247,10 +248,12 @@ async function runEngine(run, e, forcePost) {
       const p = e.post(); r = await engineSearch(e.id, { post: { action: p.action, fields: p.fields || {}, fileField: p.fileField || "", name: "picture.jpg", mime: "image/jpeg", b64: IN.b64 }, wait: 20000 });
     }
     if (RUN !== run) return;
-    if (!r || !r.ok) { st.state = "bad"; st.note = r && r.error ? String(r.error).slice(0, 80) : "no answer"; alog("sharper copy: engine " + e.id + " failed: " + st.note); }
+    if (!r || !r.ok) { st.state = "bad"; st.note = r && r.error === "no-page" ? "didn't answer" : r && r.error ? "couldn't be reached (" + String(r.error).slice(0, 60) + ")" : "didn't answer"; alog("sharper copy: engine " + e.id + " failed: " + st.note); }
     else {
       const [ni, np] = feed(run, r.urls || [], e.name);
-      st.state = r.blocked ? "ask" : ni + np ? "ok" : "bad"; st.note = r.blocked ? "wants a check" : ni + np ? (ni + " pictures, " + np + " pages") : "nothing found";
+      const refused = r.status >= 400 && !(ni + np);
+      st.state = r.blocked ? "ask" : ni + np ? "ok" : "bad";
+      st.note = r.blocked ? "asks for a robot check (press Open to answer it)" : refused ? "refused the search (error " + r.status + ")" : ni + np ? (ni + " pictures, " + np + " pages") : "nothing found";
       alog("sharper copy: engine " + e.id + ": " + (r.urls || []).length + " addresses -> " + ni + " pictures, " + np + " pages" + (r.blocked ? " (blocked)" : ""));
     }
   } catch (x) { st.state = "bad"; st.note = plain(x).slice(0, 80); }

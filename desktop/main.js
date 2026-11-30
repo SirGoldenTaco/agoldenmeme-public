@@ -102,6 +102,11 @@ ipcMain.handle("engine-search", async (_e, id, job) => {
   id = String(id).replace(/[^a-z0-9]/gi, ""); job = job || {};
   const w = engineWin(id), wc = w.webContents;
   const wait = Math.min(Number(job.wait) || 16000, 60000);
+  // the answer the engine's page came with: an error (4xx or 5xx) is reported as such, never as "nothing found"
+  let status = 0, failed = "";
+  const onNav = (_ev, _url, code) => { if (code) status = code; };
+  const onFail = (_ev, code, desc, _url, main) => { if (main && code !== -3) failed = desc || String(code); };
+  wc.on("did-navigate", onNav); wc.on("did-fail-load", onFail);
   try {
     if (job.url) { if (!publicUrl(job.url)) return { ok: false, error: "bad-url" }; await wc.loadURL(job.url).catch(() => {}); }
     else if (job.post && publicUrl(job.post.action)) {
@@ -123,10 +128,11 @@ ipcMain.handle("engine-search", async (_e, id, job) => {
       }
       if (Date.now() - t0 > wait) break;
     }
-    if (!last) return { ok: false, error: "no-page" };
+    if (!last) return { ok: false, error: failed || "no-page" };
     const blocked = BLOCK.test(last.title) || /captcha|\/sorry\/|consent\./i.test(last.href) || (last.urls.length < 25 && BLOCK.test(last.text));
-    return { ok: true, href: last.href, title: last.title, urls: last.urls, blocked };
+    return { ok: true, href: last.href, title: last.title, urls: last.urls, blocked, status };
   } catch (e) { return { ok: false, error: String(e.message || e) }; }
+  finally { wc.removeListener("did-navigate", onNav); wc.removeListener("did-fail-load", onFail); }
 });
 ipcMain.handle("engine-show", (_e, id) => { const w = engines.get(String(id)); if (w && !w.isDestroyed()) { w.show(); w.focus(); return true; } return false; });
 ipcMain.handle("engine-close", (_e, id) => { for (const [k, w] of engines) if (id == null || k === String(id)) { if (!w.isDestroyed()) { w.__kill = true; w.destroy(); } engines.delete(k); } return true; });

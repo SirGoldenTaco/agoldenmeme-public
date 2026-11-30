@@ -2,6 +2,11 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.4
+
+- **Fixed: 🔍 Sharper copy:** TinEye searches work again (TinEye's search page stopped accepting a picture; the app now uses TinEye's own results address).
+- **An engine that refuses a search now says so** (for example "TinEye refused the search (error 405)"), or that it asks for a robot check or couldn't be reached, instead of "nothing found".
+
 ## 1.3
 
 - **New: Linux (64-bit).** Download `aGoldenMeme.AppImage` from the release, make it runnable and open it; nothing to install, no administrator rights. Built by GitHub on its own Linux machine, with its SHA-256, a build attestation and a VirusTotal scan on the release page, like the Windows and Android files. Copy works on Linux too; memes save to `~/Downloads/aGoldenMeme`.
