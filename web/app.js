@@ -2,6 +2,7 @@
  * Everything is drawn at the picture's real size on one canvas; the screen shows it scaled to fit. */
 "use strict";
 const DESK = NATIVE.kind === "e", PHONE = NATIVE.kind === "a";
+if (DESK) { const wc = document.getElementById("winCard"); if (wc) wc.hidden = false; }      // Settings → Window: the tray, start and quit switches (computer only)
 
 /* ------------------------------------------------------------------ small helpers */
 let toastTimer = 0;

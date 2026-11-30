@@ -13,6 +13,10 @@ Free and open source. The downloads are built from the code in this repository b
 
 <sub>The screenshots are the app's own interface made from this code (the small *Web* / *Android* label next to its name is the preview mode they were taken in). A blank canvas is shown instead of a popular template, because those pictures belong to other people.</sub>
 
+## First start
+
+The first time you open it (and once after an update), a short **Start setup** goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
+
 ## What it does
 
 - **Start from anything:** a popular template (or 🎲 Random; the popular templates come from imgflip.com and are off until you turn on *Show the popular templates*), your own picture, a pasted or shared picture, a blank canvas (square, wide, tall or story, white or black) or a **Collage**. Keep any picture as one of **My templates**; ★ favorites.
@@ -54,7 +58,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
-| **Writes** | `Downloads\aGoldenMeme` (saved memes) and `%APPDATA%\aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one). |
+| **Writes** | `Documents\aGoldenMeme` (saved memes) and `%APPDATA%\aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -62,7 +66,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
-| **Writes** | `~/.config/aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one), and `~/Downloads/aGoldenMeme` (saved memes). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/.config/aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one), and `~/Documents/aGoldenMeme` (saved memes). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -126,9 +130,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Removing it
 
-**Windows:** Close it (also from the tray), delete `aGoldenMeme.exe`, then `%APPDATA%\aGoldenMeme` (drafts, memes, models). Saved memes stay in `Downloads\aGoldenMeme`.
+**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay. On Android, Uninstall opens Android's own uninstall screen.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenMeme.AppImage`, then `~/.config/aGoldenMeme`. Saved memes stay in `~/Downloads/aGoldenMeme`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**By hand:**
+
+**Windows:** Close it (also from the tray), delete `aGoldenMeme.exe`, then `%APPDATA%\aGoldenMeme` (drafts, memes, models). Saved memes stay in `Documents\aGoldenMeme`.
+
+**Linux:** Close it (also from the tray) and delete `aGoldenMeme.AppImage`, then `~/.config/aGoldenMeme`. Saved memes stay in `~/Documents/aGoldenMeme`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
 
 **Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
 

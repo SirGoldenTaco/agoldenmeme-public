@@ -37,13 +37,13 @@ function createWindow() {
   });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; });
   // The app never leaves its own page: a dropped file or a link must not replace it
-  win.webContents.on("will-navigate", (e, url) => {
+  win.webContents.on("will-navigate", (e, url) => { if (String(url).split("#")[0] === String(win.webContents.getURL()).split("#")[0]) return;      // the page reloading itself (a new language): allowed
     e.preventDefault();
     if (/^https?:\/\//.test(url)) shell.openExternal(url);
   });
   win.loadFile(path.join(__dirname, "web", "index.html"));
   win.on("closed", () => { for (const x of engines.values()) if (!x.isDestroyed()) { x.__kill = true; x.destroy(); } engines.clear(); });
-  require("./tray").attach(win, { name: "aGoldenMeme", ui: {"row": "sw", "spots": [["#tab-set .card", "append"]]} });   // the "Minimize to the system tray" switch
+  require("./tray").attach(win, { name: "aGoldenMeme", ui: {"row": "sw", "spots": [["#winCard", "append"]]} });   // the "Minimize to the system tray" switch
 }
 
 ipcMain.handle("app-version", () => app.getVersion());
