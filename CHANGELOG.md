@@ -2,6 +2,10 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.6
+
+- **Fixed:** when opened from another app (for example [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public)), the app could take that app's file for its own: its Danger zone showed the wrong file, and Uninstall or a self-update could have acted on it. It now always checks and uses its own file.
+
 ## 1.5
 
 - **New: a Window card in Settings:** Minimize and Close to the system tray, Ask before quitting and Start with Windows, all off.
