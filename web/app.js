@@ -888,7 +888,7 @@ async function finished() {
 }
 async function saveMeme(quiet) {
   const f = await finished(); let r;
-  if (DESK) { r = await window.native.saveData(await blobDataUrl(f.blob), f.name); if (!r || !r.ok) throw new Error((r && r.error) || "Couldn't save it."); if (!quiet) toast("Saved to " + (r.path ? r.path.split(/[\\/]/).slice(-2, -1)[0] : "your folder") + "."); }
+  if (DESK) { r = await window.native.saveData(await blobDataUrl(f.blob), f.name); if (!r || !r.ok) throw new Error((r && r.error) || "Couldn't save it."); if (!quiet) toast("Saved to " + (r.path ? r.path.replace(/[\\/][^\\/]*$/, "") : "your folder") + "."); }
   else if (PHONE) { r = await callAndroid("saveData", [(await blobDataUrl(f.blob)).split(",")[1], f.name, f.type], 60000); if (!r || !r.ok) throw new Error((r && r.error) || "Couldn't save it."); if (!quiet) toast("Saved to Pictures/aGoldenMeme."); }
   else { const a = el("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; a.click(); r = { ok: true }; }
   dirty = false; await keepMeme(); alog("saved " + f.type + " " + Math.round(f.blob.size / 1024) + " KB");

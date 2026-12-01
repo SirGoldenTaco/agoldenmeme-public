@@ -58,13 +58,17 @@ Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes an
 
 Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), which installs and updates every aGolden app.
 
+## Where your files go
+
+Your memes go in your own Windows account's folder, `C:\Users\<you>\aGolden\aGoldenMeme\Files` (Linux: `~/aGolden/aGoldenMeme/Files`), made when the first one is saved. Only your account can open it, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used (nothing moves by itself). **Settings → Saving → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
-| **Writes** | `Documents\aGoldenMeme` (saved memes) and `%APPDATA%\aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one). |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (saved memes) and `%APPDATA%\aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -72,7 +76,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
-| **Writes** | `~/.config/aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one), and `~/Documents/aGoldenMeme` (saved memes). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/.config/aGoldenMeme` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one), and `~/aGolden/aGoldenMeme/Files` (saved memes). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -136,15 +140,15 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall and delete its settings** can't be undone: they delete your drafts, **My memes**, **My templates**, favorites and the downloaded AI models (memes you saved to Documents stay). Plain **Uninstall** keeps them, so you get them back if you install the app again.
+> ⚠️ **Reset the app** and **Uninstall and delete its settings** can't be undone: they delete your drafts, **My memes**, **My templates**, favorites and the downloaded AI models (memes you saved stay). Plain **Uninstall** keeps them, so you get them back if you install the app again.
 
 **From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay. On Android, Uninstall opens Android's own uninstall screen.
 
 **By hand:**
 
-**Windows:** Close it (also from the tray), delete `aGoldenMeme.exe`, then `%APPDATA%\aGoldenMeme` (drafts, memes, models). Saved memes stay in `Documents\aGoldenMeme`.
+**Windows:** Close it (also from the tray), delete `aGoldenMeme.exe`, then `%APPDATA%\aGoldenMeme` (drafts, memes, models). Saved memes stay in `C:\Users\<you>\aGolden\aGoldenMeme\Files`.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenMeme.AppImage`, then `~/.config/aGoldenMeme`. Saved memes stay in `~/Documents/aGoldenMeme`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**Linux:** Close it (also from the tray) and delete `aGoldenMeme.AppImage`, then `~/.config/aGoldenMeme`. Saved memes stay in `~/aGolden/aGoldenMeme/Files`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
 
 **Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
 
