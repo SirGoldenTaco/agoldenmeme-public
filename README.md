@@ -4,6 +4,12 @@ Makes memes on Windows, Linux and Android, in the style of imgflip's generator.
 
 Free and open source. The downloads are built from the code in this repository by GitHub, and you can check that yourself (see [Checking it yourself](#checking-it-yourself)).
 
+## Thanks to
+
+- **B.K** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): testing and ideas.
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): testing and ideas.
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): testing and ideas.
+
 ## Preview
 
 <table>
