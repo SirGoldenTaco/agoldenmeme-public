@@ -1304,7 +1304,7 @@ $("sPaste").onclick = guard(async () => {
   }
   let found = null;
   try { for (const it of await navigator.clipboard.read()) { const t = it.types.find((x) => x.startsWith("image/")); if (t) { found = await it.getType(t); break; } } }
-  catch (e) { throw new Error(PHONE ? "Android doesn't let the app read a copied picture. Use Share → aGoldenMeme from the other app instead." : "Couldn't read the clipboard. Press Ctrl+V instead."); }
+  catch (e) { throw new Error(PHONE ? "Android doesn't let the app read a copied picture. Use Share → aGoldenMeme from the other app instead." : "Couldn't read the clipboard. Paste with the keyboard instead, or drop the picture on the window."); }
   if (!found) throw new Error("There's no picture on the clipboard.");
   await openBlob(found, "pasted");
 });
