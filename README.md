@@ -47,6 +47,14 @@ Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes an
 2. Run it. Nothing to install.
 3. The file isn't code-signed (that costs money every year), so Windows may say *"Windows protected your PC"*: click **More info → Run anyway**. To be sure the file is really built from this code, see [Checking it yourself](#checking-it-yourself).
 
+> [!NOTE]
+> **About the virus-scan warning on `aGoldenMeme.exe` 1.9:** on VirusTotal, 3 of 63 antivirus engines flag it
+> (F-Secure: *Trojan.TR/HTML.FakeApp.AH*; AVG and Avast, which share one engine: *HTML:FakeCaptcha-AH*). These names
+> mean that a page inside the app *looks like* a fake "prove you're not a robot" page to their pattern check: none of
+> them found actual harmful code, the other 60 engines find nothing, and the Linux AppImage built from the same code
+> has 0 of 52. The page that causes it is being looked into and will be changed in the next version. To check the
+> file yourself, see [Checking it yourself](#checking-it-yourself) (its SHA-256 and GitHub's signed attestation).
+
 ### Linux (64-bit)
 1. Download **`aGoldenMeme.AppImage`** from the [latest release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
 2. Make it runnable: right-click → Properties → *Allow executing file as program*, or `chmod +x aGoldenMeme.AppImage`.
