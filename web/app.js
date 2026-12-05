@@ -579,7 +579,7 @@ async function bigUse(r) {
     L.x *= kx; L.y *= ky; L.w *= kx; L.h *= ky; if (L.max) L.max = Math.round(L.max * k);
   }
   P.base = c; bigFor = c; fit(); drawBoxes(); draw();
-  alog("sharper copy used: " + c.width + "x" + c.height + " from " + r.host);
+
   toast("Now using the " + c.width + " × " + c.height + " copy. Undo (↶) puts the old one back.", false, 6000);
   bigDraw();
 }
@@ -657,7 +657,7 @@ function wandAt(p) {
   let n = 0; for (let k = 0; k < w * h; k++) if (a[k] >= 0) { d[k * 4 + 3] = Math.round(d[k * 4 + 3] * a[k]); n++; }
   if (!n) return;
   g.putImageData(im, 0, 0); swapPicture(hit, out);
-  alog("wand: " + n + " pixels" + (hit.L ? " on an added picture" : ""));
+
 }
 // 🧽 the brush marks turn see-through on the chosen picture
 function brushCut() {
@@ -682,8 +682,8 @@ async function aiRemoveBg() {
     push();
     if (L) { const id = uid(); P.imgs[id] = out; L.img = id; } else P.base = out;
     drawBoxes(); draw(); toast("Background removed. Undo (↶) puts it back." + (!L && OPT.jpg ? " Save as PNG (Settings) to keep it see-through." : ""), false, 6000);
-    alog("ai: background removed (" + (L ? "added picture" : "main picture") + ")");
-  } catch (e) { if (e && e.cancel) toast("Nothing was downloaded.", false, 4000); else toast("Couldn't remove it: " + plain(e), true, 7000); alog("ai bg failed: " + plain(e), true); }
+
+  } catch (e) { if (e && e.cancel) toast("Nothing was downloaded.", false, 4000); else toast("Couldn't remove it: " + plain(e), true, 7000); }
   aiBusy = false; if (tool === "erase") drawEraseOpts();
 }
 async function aiErase() {
@@ -696,8 +696,8 @@ async function aiErase() {
     const out = await AIM.erase(P.base, m, (p) => toast("Downloading the eraser (once)… " + p + "%", false, 120000));
     push(); P.layers = P.layers.filter((L) => !L.mask); P.base = out;
     drawBoxes(); draw(); toast("Erased. Undo (↶) puts it back.", false, 5000);
-    alog("ai: erased " + marks.length + " marks");
-  } catch (e) { if (e && e.cancel) toast("Nothing was downloaded.", false, 4000); else toast("Couldn't erase it: " + plain(e), true, 7000); alog("ai erase failed: " + plain(e), true); }
+
+  } catch (e) { if (e && e.cancel) toast("Nothing was downloaded.", false, 4000); else toast("Couldn't erase it: " + plain(e), true, 7000); }
   aiBusy = false; if (tool === "erase") drawEraseOpts();
 }
 $("tErase").onclick = () => setTool("erase");
@@ -726,7 +726,7 @@ async function openProject(base, name, opts) {
   fit(); drawBoxes(); draw(); edButtons();
   try { await document.fonts.load('40px "Anton"'); await document.fonts.load('700 40px "Oswald"'); await document.fonts.load('700 40px "Comic Neue"'); } catch (e) {}
   draw();
-  alog("editor opened: " + (opts.kind || "picture") + " " + W() + "x" + H());
+
 }
 /* "Your edits will be lost": asked before leaving an editor with unsaved changes (Close, Back, Esc, the window's X). */
 function leaveAsk(what, withDraft) {
@@ -838,7 +838,7 @@ async function keepMeme(draft, auto) {
     await DB.put("memes", o.id, o);
     if (!draft) me.orig = o;                                        // saved for real: what "Leave without saving" goes back to
     if (!auto) { const all = (await DB.all("memes")).sort((a, b) => b.at - a.at); for (const old of all.slice(80)) await DB.del("memes", old.id); }
-  } catch (e) { alog("keep failed: " + plain(e)); }
+  } catch (e) { }
   finally { keepBusy = false; if (keepAgain) { keepAgain = false; keepSoon(); } }
 }
 /* New versions: "⧉ New version" in the editor (or ⧉ on a meme in My memes) keeps a separate copy, so you can make
@@ -854,7 +854,7 @@ async function newVersion() {
   P.id = uid(); P.name = await nextName(P.name); P.orig = null;                       // from here on this is the new version
   try { if (orig) await DB.put("memes", oldId, orig); else if (orig === null) await DB.del("memes", oldId); } catch (e) {}   // the one you opened goes back to how it was
   await keepMeme(true);
-  dirty = true; alog("new version: " + P.name);
+  dirty = true;
   toast("Now editing a new version: “" + P.name + "”. The one you opened stays as it was.", false, 6000);
 }
 $("eNew").onclick = (e) => guard(newVersion)(e);
@@ -891,7 +891,7 @@ async function saveMeme(quiet) {
   if (DESK) { r = await window.native.saveData(await blobDataUrl(f.blob), f.name); if (!r || !r.ok) throw new Error((r && r.error) || "Couldn't save it."); if (!quiet) toast("Saved to " + (r.path ? r.path.replace(/[\\/][^\\/]*$/, "") : "your folder") + "."); }
   else if (PHONE) { r = await callAndroid("saveData", [(await blobDataUrl(f.blob)).split(",")[1], f.name, f.type], 60000); if (!r || !r.ok) throw new Error((r && r.error) || "Couldn't save it."); if (!quiet) toast("Saved to Pictures/aGoldenMeme."); }
   else { const a = el("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; a.click(); r = { ok: true }; }
-  dirty = false; await keepMeme(); alog("saved " + f.type + " " + Math.round(f.blob.size / 1024) + " KB");
+  dirty = false; await keepMeme();
   return Object.assign({ type: f.type }, r);
 }
 async function shareMeme() { const r = await saveMeme(true); if (r.uri) window.AndroidNative.shareUri(r.uri, r.type); }
@@ -901,7 +901,6 @@ async function copyMeme() {
   else await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
   toast("Picture copied."); await keepMeme();
 }
-const signedIn = () => false;
 const guard = (fn) => async (e) => { const b = e && e.currentTarget; if (b) b.disabled = true; try { await fn(); } catch (x) { toast(plain(x), true, 6000); } finally { if (b) b.disabled = false; } };
 $("eSave").onclick = guard(() => saveMeme()); $("eShare").onclick = guard(shareMeme); $("eCopy").onclick = guard(copyMeme);
 function mainButton() {
@@ -920,8 +919,8 @@ async function loadTemplates(force) {
     const r = await (await fetch(viaApp("https://api.imgflip.com/get_memes"))).json();
     if (!r || !r.success || !r.data || !Array.isArray(r.data.memes)) throw new Error("bad answer");
     TPL = { at: Date.now(), list: r.data.memes.filter((m) => /^https:\/\/i\.imgflip\.com\//.test(m.url)).map((m) => ({ id: String(m.id), name: String(m.name), url: m.url, w: m.width, h: m.height, boxes: m.box_count })) };
-    store.set("tpl", TPL); alog("templates loaded: " + TPL.list.length);
-  } catch (e) { alog("templates failed: " + plain(e)); if (!TPL.list.length) { $("tplMsg").hidden = false; $("tplMsg").textContent = "The templates couldn't be loaded right now. Your own pictures still work."; } }
+    store.set("tpl", TPL);
+  } catch (e) { if (!TPL.list.length) { $("tplMsg").hidden = false; $("tplMsg").textContent = "The templates couldn't be loaded right now. Your own pictures still work."; } }
   drawTemplates();
 }
 /* Deeper search: the popular list only holds about a hundred templates. When you type a name, imgflip's own template
@@ -947,8 +946,8 @@ async function deepSearch(q) {
       if (!r.ok) throw new Error("http " + r.status);
       const part = parseSearch(await r.text()); found = found.concat(part); if (part.length < 30) break;
     }
-    DEEP.got[q] = found; alog("deep search: " + found.length + " found");
-  } catch (e) { alog("deep search failed: " + plain(e)); if (found.length) DEEP.got[q] = found; else DEEP.failed = q; }
+    DEEP.got[q] = found;
+  } catch (e) { if (found.length) DEEP.got[q] = found; else DEEP.failed = q; }
   if (DEEP.busy === q) DEEP.busy = "";
   if ($("q").value.trim().toLowerCase() === q) drawTemplates();
 }
@@ -966,7 +965,7 @@ async function relatedFind(t) {
   add(TPL.list.filter((x) => relWords(x.name).some((w) => words.includes(w))));
   for (const q of qs.slice(0, 3)) {
     try { const r = await fetch(viaApp("https://imgflip.com/memesearch?q=" + encodeURIComponent(q))); if (r.ok) add(parseSearch(await r.text())); }
-    catch (e) { alog("related search failed: " + plain(e)); }
+    catch (e) { }
   }
   const score = (x) => { const w = relWords(x.name); return words.filter((k) => w.includes(k)).length; };
   const need = Math.min(2, words.length);
@@ -978,7 +977,7 @@ async function relatedFind(t) {
    one to pick from the thumbnails. Answers are kept, so asking again for the same template costs nothing.
    The key is your own Claude API key; it stays on this device and goes only to api.anthropic.com. */
 const aiKey = () => String(store.get("aiKey", "") || "").trim();
-const aiOn = () => !!OPT.ai && (signedIn() || !!aiKey()) && OPT.popular;
+const aiOn = () => !!OPT.ai && !!aiKey() && OPT.popular;
 async function claude(body) {
   if (!aiKey()) throw new Error("Add a Claude API key (Settings → AI) to use Claude.");
   const headers = { "content-type": "application/json", "x-api-key": aiKey(), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" };
@@ -999,7 +998,7 @@ function claudeJson(resp) {
   if (tool) return tool.input;
   const text = parts.filter((c) => c.type === "text").map((c) => c.text).join(""), m = /\{[\s\S]*\}/.exec(text);
   if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
-  alog("claude answer unreadable: stop=" + (resp && resp.stop_reason) + " types=" + parts.map((c) => c.type).join(",") + " text=" + text.slice(0, 300), true);
+
   throw new Error(resp && resp.stop_reason === "max_tokens" ? "Claude's answer was cut short." : resp && resp.stop_reason === "refusal" ? "Claude declined to look at these pictures." : "Claude's answer couldn't be read.");
 }
 /** A small JPEG of a template (128 px), as base64, for Claude to look at. */
@@ -1018,7 +1017,7 @@ async function relatedAI(t, base) {
   try {
     const a = claudeJson(await claude({ model, max_tokens: 500, ...claudeForm("search_phrases", { queries: { type: "array", items: { type: "string" }, description: "Up to 6 search phrases, 1 to 3 words each" } }), messages: [{ role: "user", content: [img64(src), { type: "text", text: 'This picture is the meme template named "' + t.name + '" on imgflip. I want to find (a) other versions of this same template (blank, redrawn, extended, with other characters) and (b) other templates used for the same kind of joke. Give up to 6 short search phrases (1 to 3 words each, the words such templates would have in their names) for imgflip\'s template search. Report them as "queries".' }] }] }));
     queries = (Array.isArray(a.queries) ? a.queries : []).map((q) => String(q).trim().slice(0, 40)).filter(Boolean).slice(0, 6);
-  } catch (e) { alog("ai queries failed: " + plain(e)); if (/key|balance|reach/i.test(plain(e))) throw e; }
+  } catch (e) { if (/key|balance|reach/i.test(plain(e))) throw e; }
   // 2. the candidates: what the word match found, plus what those searches find
   const seen = new Set([t.url]), low = t.name.trim().toLowerCase(), pool = [];
   const add = (list, max) => { let n = 0; for (const x of list) { if (n >= max || pool.length >= 72) break; if (seen.has(x.url) || x.id === t.id || x.name.trim().toLowerCase() === low) continue; seen.add(x.url); pool.push(x); n++; } };
@@ -1035,7 +1034,7 @@ async function relatedAI(t, base) {
   const pick = claudeJson(await claude({ model, max_tokens: 1500, ...claudeForm("sort_templates", { versions: { type: "array", items: { type: "integer" }, description: "Numbers of the candidates that are the same template, best first" }, related: { type: "array", items: { type: "integer" }, description: "Numbers of the candidates used for the same kind of joke, best first" } }), messages: [{ role: "user", content }] }));
   const used = new Set(), take = (arr) => (Array.isArray(arr) ? arr : []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < pool.length && thumbs[n] && !used.has(n) && used.add(n)).map((n) => relKeep(pool[n]));
   const out = { same: take(pick.versions), near: take(pick.related), ai: true };
-  alog("ai related: " + t.name + " -> " + queries.length + " searches, " + pool.length + " candidates, " + out.same.length + " versions, " + out.near.length + " related");
+
   return out;
 }
 /** Related templates for t: the word match at once; then, with "Use Claude" on, Claude's pick replaces it. again() redraws. */
@@ -1047,7 +1046,7 @@ function relatedGet(t, again) {
     if (!aiOn() || REL.aiBusy[t.id] || (REL.got[t.id] && (REL.got[t.id].ai || REL.got[t.id].aiErr))) return;
     REL.aiBusy[t.id] = true; again();
     relatedAI(t, REL.got[t.id]).then((r) => { REL.got[t.id] = r; const m = store.get("relAi", {}); m[t.id] = { same: r.same, near: r.near, at: Date.now() }; const ks = Object.keys(m); if (ks.length > 150) ks.sort((a, b) => m[a].at - m[b].at).slice(0, ks.length - 150).forEach((k) => delete m[k]); store.set("relAi", m); })
-      .catch((e) => { (REL.got[t.id] || (REL.got[t.id] = { same: [], near: [] })).aiErr = plain(e); alog("ai related failed: " + plain(e)); toast("Claude couldn't help this time: " + plain(e), true, 7000); })
+      .catch((e) => { (REL.got[t.id] || (REL.got[t.id] = { same: [], near: [] })).aiErr = plain(e); toast("Claude couldn't help this time: " + plain(e), true, 7000); })
       .then(() => { delete REL.aiBusy[t.id]; again(); });
   };
   if (got) { ai(); return got; }
@@ -1083,7 +1082,7 @@ function relatedDraw() {
    "dog in a burning room saying this is fine") and Claude pinpoints it. 1. Claude names the templates it thinks you mean
    and what to search for; 2. those are looked up (the popular list and imgflip's template search); 3. Claude looks at
    the candidates' pictures and keeps the ones that fit your description, best first. Answers are kept for 30 days. */
-const aiReady = () => signedIn() || !!aiKey();
+const aiReady = () => !!aiKey();
 let aiFind = null;                                // { q, busy, list, close, err }
 async function aiFindRun(q) {
   const model = OPT.aiModel || "claude-haiku-5-5";
@@ -1108,7 +1107,7 @@ async function aiFindRun(q) {
   const pick = claudeJson(await claude({ model, max_tokens: 1200, ...claudeForm("pick_templates", { matches: { type: "array", items: { type: "integer" } }, close: { type: "array", items: { type: "integer" } } }), messages: [{ role: "user", content }] }));
   const used = new Set(), take = (arr) => (Array.isArray(arr) ? arr : []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < pool.length && thumbs[n] && !used.has(n) && used.add(n)).map((n) => relKeep(pool[n]));
   const out = { list: take(pick.matches), close: take(pick.close), names };
-  alog("ai find: " + queries.length + " searches, " + pool.length + " candidates, " + out.list.length + " matches, " + out.close.length + " close");
+
   return out;
 }
 async function askClaude() {
@@ -1125,7 +1124,7 @@ async function askClaude() {
     if (!aiFind || aiFind.q !== q) return;
     aiFind = { q, list: r.list, close: r.close };
     const m = store.get("aiFind", {}); m[key] = { list: r.list, close: r.close, at: Date.now() }; const ks = Object.keys(m); if (ks.length > 60) ks.sort((a, b) => m[a].at - m[b].at).slice(0, ks.length - 60).forEach((k) => delete m[k]); store.set("aiFind", m);
-  } catch (e) { if (aiFind && aiFind.q === q) aiFind = { q, list: [], close: [], err: plain(e) }; alog("ai find failed: " + plain(e)); }
+  } catch (e) { if (aiFind && aiFind.q === q) aiFind = { q, list: [], close: [], err: plain(e) }; }
   drawTemplates();
 }
 /* Switch to another template from inside the editor: the text you typed goes into the new template's boxes.
@@ -1244,7 +1243,7 @@ async function useTemplate(t) {
     if (!r.ok && t.deep) r = await fetch(viaApp(/\.png$/i.test(t.url) ? t.url.replace(/\.png$/i, ".jpg") : t.url.replace(/\.jpe?g$/i, ".png")));     // found by the wider search: the file type is a guess
     if (!r.ok) throw new Error("http " + r.status); blob = await r.blob();
   }
-  catch (e) { alog("template picture failed: " + plain(e), true); throw new Error("That template's picture couldn't be loaded. Check your connection."); }
+  catch (e) { throw new Error("That template's picture couldn't be loaded. Check your connection."); }
   const base = await blobToCanvas(blob, 2400);
   $("toast").hidden = true;
   await openProject(base, t.name, { boxes: t.boxes, kind: "template" });
@@ -1326,7 +1325,7 @@ async function randomTemplate() {
   const recent = store.get("randRecent", []), fresh = pool.filter((x) => !recent.includes((x.mine ? "m" : "p") + x.t.id));
   const from = fresh.length ? fresh : pool, pick = from[Math.floor(Math.random() * from.length)];
   store.set("randRecent", recent.concat([(pick.mine ? "m" : "p") + pick.t.id]).slice(-10));
-  alog("random template: " + pick.t.name);
+
   if (pick.mine) {
     const t = pick.t, base = await blobToCanvas(t.base);
     await openProject(base, t.name, { layers: JSON.parse(JSON.stringify(t.layers || [])).map((L) => Object.assign(L, { id: uid() })), kind: "my template" });
@@ -1403,7 +1402,7 @@ $("aiForget").onclick = () => { store.set("relAi", {}); REL.got = {}; toast("Cla
 (async function () {
   initUpdates();
   ["dragover", "drop"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault()));
-  alog("opened" + (PHONE ? " on Android" : DESK ? " on Windows" : ""));
+
   mainButton(); drawAccount();
   await loadMyTemplates(); drawTemplates(); loadTemplates(false);
   // a picture shared to the app from another Android app

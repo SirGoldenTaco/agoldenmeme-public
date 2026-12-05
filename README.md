@@ -28,6 +28,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 
 - **Start from anything:** a popular template (or 🎲 Random; the popular templates come from imgflip.com and are off until you turn on *Show the popular templates*), your own picture, a pasted or shared picture, a blank canvas (square, wide, tall or story, white or black) or a **Collage**. Keep any picture as one of **My templates**; ★ favorites.
 - **Find templates:** search by name, or describe the meme and **✨ Ask Claude** (optional, with your own Claude API key).
+- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
 - **Text boxes:** drag to move, drag a corner or side to resize, the round handle to turn; the text shrinks to fit. Per box: font, colour, outline, ALL CAPS, shadow, alignment, see-through.
 - **More tools:** **+ Picture**, **Draw**, **Space** (an empty strip around the picture), **Turn** and mirror, undo / redo, zoom.
 - **✂️ Erase & cut out:** remove the background or erase things, with two small open AI models that run **on your device**. The first time, the app asks before it downloads them (see *What it sends*); **Cancel** downloads nothing.
@@ -81,14 +82,13 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 
 **Settings → Saving → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
-**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenMeme\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
-
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
+| **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
 | **Writes** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (saved memes) and `C:\Users\<you>\aGolden\aGoldenMeme\Settings` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one, encrypted). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
@@ -120,7 +120,7 @@ Everything else happens only when you use the feature:
 - **✨ Ask Claude, "More like this" (optional, off by default):** what you typed and small copies of template pictures to `api.anthropic.com`, with your own Claude API key.
 - **✂️ Erase & cut out:** the first time, the app asks *"This downloads about 72 MB once, from huggingface.co. Continue?"*. Only after **Download** it gets the background remover *briaai/RMBG-1.4* (about 44 MB) and the eraser *MI-GAN* (about 28 MB) from `huggingface.co` (served from its file host `us.aws.cdn.hf.co`), keeps them, and never asks again. **Cancel** downloads nothing. The AI engine itself (ONNX Runtime Web) is built into the app. Your pictures stay on your device.
 - **🔍 Sharper copy:** only when you press it: **your picture** (a copy up to 1400 px) goes only to the search engines you ticked in Settings (Yandex, Google Lens, Bing, TinEye (through its results address, `tineye.com/api/v1/result_json/`), SauceNAO, IQDB; none is ticked at first). The pages and pictures they find are then opened and downloaded to compare with yours.
-- **Update checks:** `api.github.com`: this repo's newest release, and its download when you press Update.
+- **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you press Update. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
 
 - **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
   [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (off at first) adds a bar that goes through them. Both are

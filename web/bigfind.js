@@ -199,7 +199,6 @@ function pageImages(html, base, per) {
   return list.slice(0, per);
 }
 
-
 /* ---------------------------------------------------------------- the search */
 let IN = null, RUN = null, onChange = () => {};
 const changed = () => { try { onChange(RUN); } catch (e) {} };
@@ -220,7 +219,7 @@ async function start(blob, url, cb) {
   if (IN.url) for (const v of upgrades(IN.url)) queueImage(run, v, 20, "where it came from", "");
   for (const e of ENGINES) if (o.eng[e.id]) runEngine(run, e);
   if (!run.enginesLeft && !run.imgs.length) { run.on = false; run.note = "Every search engine is switched off in Settings."; }
-  alog("sharper copy: search started " + w + "x" + h + " · " + Object.keys(run.engines).join(", ") + " · " + lim.label);
+
   changed(); pump(run);
   return run;
 }
@@ -248,13 +247,13 @@ async function runEngine(run, e, forcePost) {
       const p = e.post(); r = await engineSearch(e.id, { post: { action: p.action, fields: p.fields || {}, fileField: p.fileField || "", name: "picture.jpg", mime: "image/jpeg", b64: IN.b64 }, wait: 20000 });
     }
     if (RUN !== run) return;
-    if (!r || !r.ok) { st.state = "bad"; st.note = r && r.error === "no-page" ? "didn't answer" : r && r.error ? "couldn't be reached (" + String(r.error).slice(0, 60) + ")" : "didn't answer"; alog("sharper copy: engine " + e.id + " failed: " + st.note); }
+    if (!r || !r.ok) { st.state = "bad"; st.note = r && r.error === "no-page" ? "didn't answer" : r && r.error ? "couldn't be reached (" + String(r.error).slice(0, 60) + ")" : "didn't answer"; }
     else {
       const [ni, np] = feed(run, r.urls || [], e.name);
       const refused = r.status >= 400 && !(ni + np);
       st.state = r.blocked ? "ask" : ni + np ? "ok" : "bad";
       st.note = r.blocked ? "asks for a robot check (press Open to answer it)" : refused ? "refused the search (error " + r.status + ")" : ni + np ? (ni + " pictures, " + np + " pages") : "nothing found";
-      alog("sharper copy: engine " + e.id + ": " + (r.urls || []).length + " addresses -> " + ni + " pictures, " + np + " pages" + (r.blocked ? " (blocked)" : ""));
+
     }
   } catch (x) { st.state = "bad"; st.note = plain(x).slice(0, 80); }
   finally { if (RUN === run) { run.enginesLeft--; changed(); if (!run.on && !run.stopped && (run.imgs.length || run.pages.length)) run.on = true; pump(run); } }
@@ -303,7 +302,7 @@ async function readPage(run, p) {
 function finish(run) {
   if (!run.on) return; run.on = false; run.took = Date.now() - run.t0;
   const best = bestOf(run);
-  alog("sharper copy: done, " + run.res.length + " copies, " + run.doneImgs + " pictures checked, " + run.donePages + " pages, " + Math.round(run.took / 1000) + " s" + (best ? " · best " + best.w + "x" + best.h + " " + best.host : ""));
+
   changed();
 }
 const KIND_RANK = { same: 0, mirror: 0, wider: 1, edited: 2, part: 3 };
