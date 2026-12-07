@@ -2,6 +2,16 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.13
+
+- **New: "Made with" link, off.** A tick box **Add a "Made with" link** next to the share buttons. Ticked: a meme picture you save, copy or share (PNG, JPEG, WebP) gets a small dark box in its bottom-right corner: "Made with aGoldenMeme · github.com/SirGoldenTaco/agoldenmeme-public". Animated GIFs and videos are left as they are.
+- **Languages:** the app now shows itself in 15 languages. It opens in your device's language when it has it, in English otherwise; Settings → Language changes it. Translated with a local AI model and checked; nothing is translated online.
+- **Force close asks first:** if you open a second copy and choose Force close while the open copy runs as administrator, a pop-up now says Windows PowerShell would be started once, without a window, to ask Windows for administrator rights, and does it only after **Yes**. Since version 1.12 this step ran without that pop-up (Windows' own administrator prompt still asked first), and the page didn't mention it; the page now does.
+- **Top row:** a thin line now sits after the platform name (Windows, Linux…), so the platform isn't taken for a tab. It stays halfway between the name and the first tab, also with bigger text.
+- **Fixed: Settings could flicker.** Settings kept redrawing itself: the app rewrote its name and version in the top-left corner after every change on the page, and the rolling aGoldenHub line woke the Settings sections every few seconds. Both now happen only when something really changes, so Settings stays still.
+
+No new internet connections, and every setting stays off.
+
 ## 1.12
 
 - **New layout: nothing folds any more.** Every group of Settings and every card with a title is always open: no fold arrows, no Expand all / Collapse all. Two things stay folded on purpose: the Danger zone and the language list. Cards sit in columns, as many as fit (one on a narrow window, up to four on a wide one, never more columns than cards), and Settings uses the same columns, with its search box. Text and search boxes now have the app's own look instead of the system's.

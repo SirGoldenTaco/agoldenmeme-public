@@ -21,6 +21,37 @@ async function blobToCanvas(blob, maxSide) {
     return c;
   } finally { URL.revokeObjectURL(url); }
 }
+/* "Made with" line (owner 12-06): pictures and texts made to share can carry a small line saying which app made them, with
+   its public page. Chosen before sharing with the "Add a 'Made with' link" tick box beside the share buttons (remembered).
+   Your copy: ticked at first; public copies: not ticked (MADE_DEFAULT false). */
+const MADE = { app: "aGoldenMeme", link: "github.com/SirGoldenTaco/agoldenmeme-public" }, MADE_DEFAULT = false;
+const madeOn = () => { try { const v = localStorage.getItem("agMadeWith"); return v == null ? MADE_DEFAULT : v === "1"; } catch (e) { return MADE_DEFAULT; } };
+const madeSet = (on) => { try { localStorage.setItem("agMadeWith", on ? "1" : "0"); } catch (e) {} };
+const madeLine = () => "Made with " + MADE.app + " · " + MADE.link;
+const madeText = (t) => madeOn() ? String(t).replace(/\s+$/, "") + "\n\n" + madeLine() : t;
+/* the line in a small dark box in the bottom-right corner of a picture */
+async function madeStamp(blob, type) {
+  if (!madeOn() || !blob || (blob.type && !/^image\/(png|jpeg|webp)$/.test(blob.type))) return blob;   // pictures only (an animated GIF or a video is left as it is)
+  const bm = await createImageBitmap(blob), c = document.createElement("canvas"); c.width = bm.width; c.height = bm.height;
+  const g = c.getContext("2d"); g.drawImage(bm, 0, 0);
+  const t = madeLine(); let fs = Math.max(10, Math.round(Math.min(c.width, c.height) * 0.022)), w;
+  const set = () => { g.font = "600 " + fs + "px system-ui,'Segoe UI',Roboto,sans-serif"; w = g.measureText(t).width; };
+  set(); while (w + fs * 2 > c.width && fs > 7) { fs--; set(); }
+  const pad = Math.round(fs * 0.45), x = c.width - w - pad * 3, y = c.height - fs - pad * 3;
+  g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(x, y, w + pad * 2, fs + pad * 2);
+  g.fillStyle = "rgba(255,255,255,.92)"; g.textBaseline = "top"; g.fillText(t, x + pad, y + pad + 1);
+  const out = type || blob.type || "image/png";
+  return await new Promise((r) => c.toBlob((b) => r(b || blob), out, 0.92));
+}
+/* the tick box, put after a row of share buttons */
+function madeBox(after) {
+  if (!after) return; const old = document.getElementById("agMadeBox"); if (old) old.remove();
+  const l = document.createElement("label"); l.id = "agMadeBox"; l.title = "Adds \"" + madeLine() + "\" to what you save, copy or share";
+  l.style.cssText = "display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dim,#9aa1ad);cursor:pointer;user-select:none;margin:0 4px";
+  l.innerHTML = '<input type="checkbox" style="accent-color:#e3b341;width:15px;height:15px;margin:0"> Add a "Made with" link';
+  const i = l.querySelector("input"); i.checked = madeOn(); i.onchange = () => madeSet(i.checked);
+  after.insertAdjacentElement("afterend", l);
+}
 const canvasBlob = (c, type, q) => new Promise((res) => c.toBlob(res, type || "image/png", q));
 const blobDataUrl = (b) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(b); });
 async function copyText(t) {
@@ -881,7 +912,7 @@ async function drawMine() {
 async function finished() {
   const sel = P.sel, k = RK; P.sel = -1; setRender(exportK()); draw(true);
   const type = OPT.jpg ? "image/jpeg" : "image/png";
-  const blob = await canvasBlob(cv, type, 0.92);
+  const blob = await madeStamp(await canvasBlob(cv, type, 0.92), type);
   P.sel = sel; setRender(k); draw();
   const name = String(P.name || "meme").replace(/\.[a-z0-9]+$/i, "").replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 60) || "meme";
   return { blob, type, name: name + (OPT.jpg ? ".jpg" : ".png") };
@@ -896,12 +927,13 @@ async function saveMeme(quiet) {
 }
 async function shareMeme() { const r = await saveMeme(true); if (r.uri) window.AndroidNative.shareUri(r.uri, r.type); }
 async function copyMeme() {
-  const sel = P.sel, k = RK; P.sel = -1; setRender(exportK()); draw(true); const blob = await canvasBlob(cv, "image/png"); P.sel = sel; setRender(k); draw();
+  const sel = P.sel, k = RK; P.sel = -1; setRender(exportK()); draw(true); const blob = await madeStamp(await canvasBlob(cv, "image/png"), "image/png"); P.sel = sel; setRender(k); draw();
   if (DESK) { if (!(await window.native.copyImage(await blobDataUrl(blob)))) throw new Error("Couldn't copy it."); }
   else await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
   toast("Picture copied."); await keepMeme();
 }
 const guard = (fn) => async (e) => { const b = e && e.currentTarget; if (b) b.disabled = true; try { await fn(); } catch (x) { toast(plain(x), true, 6000); } finally { if (b) b.disabled = false; } };
+madeBox($("eUp"));
 $("eSave").onclick = guard(() => saveMeme()); $("eShare").onclick = guard(shareMeme); $("eCopy").onclick = guard(copyMeme);
 function mainButton() {
   $("eShare").hidden = !PHONE; $("eCopy").hidden = PHONE;
