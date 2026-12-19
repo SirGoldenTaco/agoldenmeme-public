@@ -1,156 +1,156 @@
-<!-- source-sha256: b27367153dd1f5dca47d83ebcba23bef2948785e5b0d5a867fd521d37c8d4fdc -->
+<!-- source-sha256: 629dbc620327d8e82e33ce5dbefcb1b5e00bb537ae65c651cdbcca4268d4cd8a -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
 
 # aGoldenMeme
 
 在 Windows、Linux 和 Android 上制作表情包，风格类似于 imgflip 的生成器。
 
-免费且开源。 下载内容由 GitHub 从此仓库中的代码构建而成，您可以自行检查（请参阅[自行检查](#checking-it-yourself)）。
+自由且开源。下载版本由 GitHub 基于本仓库中的代码构建，您可以自行验证（参见 [自行验证](#checking-it-yourself)）。
 
-## Languages
+## 语言
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 种语言：英语、法语、西班牙语、德语、葡萄牙语（巴西）、意大利语、荷兰语、波兰语、俄语、
-乌克兰语、土耳其语、日语、韩语、简体中文和繁體中文。除了英语之外，所有语言都是使用本地 AI 模型翻译的，然后
-进行了检查：少数行可能仍然是英文，或者读起来可能有些生硬。欢迎提交更正（打开 issue）。
+15 种语言：English、Français、Español、Deutsch、Português (Brasil)、Italiano、Nederlands、Polski、Русский、Українська、Türkçe、日本語、한국어、简体中文 和 繁體中文。除 English 外，其余语言均由本地 AI 模型翻译并经过检查：少数行可能仍保留为 English 或读起来略显生硬。欢迎提出更正（请提交 issue）。
 
-该应用会以您设备的语言打开（如果设备有），否则以英文打开。**设置 → 语言** 可以随时更改它：一个可以折叠的菜单，带有搜索框，每种语言都以其自身名称书写。所有文本都在应用本身中 (`web/lang/`)：没有任何内容在线翻译，也没有任何内容被下载。
+应用启动时会使用设备语言（若支持），否则使用英语。**设置 → Language** 可随时更改：这是一个可折叠的菜单，带有搜索框，每种语言均以该语言自身的名称显示。所有文本均内置于应用本身（`web/lang/`）：没有任何内容在线翻译，也没有任何内容被下载。
 
 ## 特别感谢
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人工智能，测试与想法
-- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人工智能，测试与想法
-- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人工智能，测试与想法
-- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人工智能，测试与想法
+- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人类大脑，测试与创意
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人类大脑，测试与创意
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人类大脑，测试与创意
+- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人类大脑，测试与创意
 
 ## 预览
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="The editor"></a><br><b>编辑器</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="Light theme"></a><br><b>浅色主题</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>设置（所有选项）</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>在 Android (AMOLED) 上</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="编辑器"></a><br><b>编辑器</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="浅色主题"></a><br><b>浅色主题</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="设置 （所有选项）"></a><br><b>设置 （所有选项）</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="在 Android（AMOLED）上"></a><br><b>在 Android（AMOLED）上</b></td></tr>
 </table>
 
-<sub>这些截图是使用此代码制作的应用界面（名称旁边的 *Web* / *Android* 标签是它们所处的预览模式）。显示的是空白画布，而不是流行的模板，因为那些图片属于其他人。</sub>
+<sub>这些截图是该应用基于此代码生成的自身界面（其名称旁的小号 *Web* / *Android* 标签表示截图时所使用的预览模式）。图中显示的是空白画布，而非流行模板，因为这些图片属于他人。</sub>
 
 ## 首次启动
 
-首次打开 (以及更新后的一次)，一个简短的 **开始设置** 将逐屏浏览每个设置。除非您更改它，否则没有任何更改；**跳过开始设置** 会保持所有设置不变，而 设置 → 开始设置 → **重新运行开始设置** 会再次显示它。**退出前询问** (设置，关闭) 会先询问关闭和退出按钮。
+首次打开时（以及每次更新后），简短的**开始设置**会引导你完成所有设置：这是一条可自由跳转的步骤路径，每个步骤的设置都以大卡片形式呈现，显示你所做的更改，并配有**撤销**、返回和下一步按钮，始终可见。除非你主动更改，否则不会有任何变化；**跳过开始设置**将保持所有设置不变，而 设置 → 开始设置 → **再次运行开始设置** 可重新显示该流程。**退出前询问**（设置，默认关闭）会在点击 X 或退出时先进行确认。
 
-## 它能做什么
+## 功能说明
 
-- **从任何地方开始：** 一个流行的模板（或 🎲 随机；流行的模板来自 imgflip.com，默认关闭，直到你开启 *显示流行的模板*），你自己的图片，粘贴或共享的图片，一个空白画布（正方形、宽屏、高屏或故事模式，白色或黑色），或一个 **Collage**。 将任何图片保存为 **My templates** 中的一个；★ 收藏夹。
-- **查找模板：** 按名称搜索，或描述这个梗，然后 **✨ 询问 Claude**（可选，需要你自己的 Claude API 密钥）。
-- **AI 默认隐藏，直到你想要它。** 设置 → **显示 AI 功能** 默认关闭：直到你开启它，应用程序的任何地方都不会显示关于 AI 的信息，每个 AI 设置都关闭，并且没有任何内容会被发送到 AI。
-- **文本框：** 拖动移动，拖动角或侧面调整大小，圆形手柄旋转；文本缩小以适应。 每个框：字体、颜色、轮廓、全部大写、阴影、对齐方式、透明度。
-- **更多工具：** **+ Picture**，**Draw**，**Space**（图片周围的空白条），**Turn** 和镜像，撤销/重做，缩放。
-- **✂️ 擦除 & 抠图：** 移除背景或擦除内容，使用两个小型开源 AI 模型在 **你的设备上** 运行。 首次使用时，应用程序会询问是否下载它们（参见 *What it sends*）；**Cancel** 不会下载任何内容。
-- **🔍 更清晰的副本：** 通过你选择的反向图像搜索引擎，在网络上找到你图片最大、最清晰的副本。 在你选择它们之前，默认不选中任何一个（参见 *What it sends*）。 如果搜索引擎拒绝搜索、要求机器人验证或无法访问，应用程序会告知你（例如 *"TinEye refused the search (error 405)"*），绝不会显示“未找到任何内容”。
-- **输出：** **⧉ New version**，**Save**（PNG 或 JPG），**Copy**（Windows 和 Linux），**Share**（Android）。
-- **草稿：** 每次更改都会被保存，因此未完成的梗会在关闭应用程序后返回。 保存的梗会保存在 **My memes** 中，随时可以再次更改。
-- **更新：** *检查更新*（Android：下拉）；仅在你按下更新时安装。 *应用程序打开时检查更新* 是可选的。 *当我按下检查更新时立即安装*（设置 → Updates，默认关闭）会安装你启动的检查找到的版本。
-- **你的外观：** 浅色、深色和 AMOLED 主题，文本大小，托盘选项和 *Start with Windows*（Linux：*Start when I sign in*），全部默认关闭。 在 Linux 上，托盘图标需要 AppIndicator 支持（在 GNOME 上，一个扩展）。
+- **从任意内容开始：** 热门模板（或 🎲 随机；热门模板来自 imgflip.com，在开启 *显示热门模板* 之前处于关闭状态），您自己的图片，粘贴或分享的图片，空白画布（方形、宽幅、竖幅或故事模式，白色或黑色）或 **拼贴**。可将任意图片保存为 **我的模板** 之一；★ 收藏夹。
+- **查找模板：** 按名称搜索，或描述表情包并 **✨ 询问 AI**（可选，使用您在 设置 → AI/互联网 中选择的 AI）。
+- **AI 和互联网在您想要之前保持关闭。** 设置 → **AI/互联网**：**谁回答 ✨** 初始为 **关闭**（任何地方都没有 ✨ 按钮，永远不会向 AI 发送任何内容），**互联网** 初始为关闭（当它关闭时，热门模板、imgflip 搜索和相关模板、🔍 更清晰的复制以及橡皮擦和背景移除器的首次下载都不会联网，并且应用会说明原因；更新检查有各自的开关）。AI 选项：**Claude**（您自己的密钥），**OpenRouter**（您自己的密钥），**其他服务**（您输入的 OpenAI 兼容地址和密钥）或 **在此电脑上 (Ollama)**，在此模式下没有任何数据离开您的电脑。勾选多个后，每个 ✨ 都会询问由哪一个回答。
+- **文本框：** 拖动以移动，拖动角落或边缘以调整大小，拖动圆形手柄以旋转；文本会自动缩小以适应。每个框可设置：字体、颜色、轮廓、全部大写、阴影、对齐方式、透明度。
+- **更多工具：** **+ 图片**，**绘制**，**间距**（图片周围的空白条），**旋转** 和镜像，**✂ 裁剪**（拖动框架，或选择自由、1:1、4:3、16:9 或 9:16；**裁掉纯色边缘** 会修剪空白边框），撤销 / 重做，缩放。
+- **✂️ 擦除与抠图：** 移除背景或擦除物体，使用两个在 **您的设备上** 运行的小型开放 AI 模型。首次使用时，应用会在下载前询问（参见 *它发送什么*）；**取消** 则不下载任何内容。
+- **🔍 更清晰的复制：** 通过您选择的反向图片搜索引擎，在网络上找到您图片最大、最清晰的副本。在您选择之前，没有任何引擎被勾选（参见 *它发送什么*）。如果引擎拒绝搜索、要求机器人验证或无法连接，应用会说明（例如 *"TinEye 拒绝了搜索 (错误 405)"*），而不会显示“未找到”。
+- **输出：** **⧉ 新版本**，**保存**（PNG 或 JPG），**复制**（Windows 和 Linux），**分享**（Android）。
+- **草稿：** 所有更改都会保留，因此未完成的表情包在关闭后仍可恢复。已保存的表情包保留在 **我的表情包** 中（在电脑上：带有大预览的表格），随时可以再次修改。点击图片预览可放大查看。
+- **从外部打开图片：** 使用 aGoldenMeme 打开图片（或将其拖放到 .exe 上），即使应用已经打开也可以这样做。
+- **在电脑上：** 模板在左侧，表情包在中间，文本框在右侧。标签页位于顶行，右侧有 设置 和 应用启动时检查更新；当文本较大时，顶行保持为一行（应用自身的项目会先缩短，然后 应用启动时检查更新 和 设置 变为图标）。
+- **设置：** 在宽窗口中，每个组都是一张卡片，分为 2 或 3 列，顶部有一个搜索框（它也能找到近似匹配项），底部横跨 更新 和 危险区域。**应用位置** 显示 .exe（AppImage），带有 **显示** 和 **移动…**（在 Windows 上启动时，快捷方式会跟随它）。
+- **备份（可选，默认关闭）：** 设置旁边的保存图标。应用设置的副本（您的密钥仅存在于用密码锁定的副本中）会发送到您选择的位置：**一个文件夹**（OneDrive、Google Drive 或 Dropbox 文件夹也可用），**USB 驱动器**（插入时复制）或 **WebDAV / Nextcloud**（仅在互联网开启时），每次更改、每天一次或仅在您按下时。**用密码锁定** 会加密副本（AES-256-GCM，密钥来自您的密码，使用 scrypt）；**比较** 显示差异，并且恢复副本时仅写入应用自身的设置名称。
+- **日志：** 应用仅在本机上保留一份简短的自身错误列表（`Settings\logs\errors.txt`，最多 512 KB，保留一个较旧的文件；重置会清空它）。不会发送任何内容。**导出我的日志** 会先移除个人详细信息（您的用户名、此电脑的名称、您的主文件夹、电子邮件和互联网地址、密钥）后保存副本，并在您保存前显示它。
+- **触摸屏：** 向左或向右滑动以切换标签页（在 Android 上也可沿底部的标签栏滑动）。
+- **更新：** *应用启动时检查更新*（Android：下拉）；仅当您按下 更新 时安装。*应用启动时检查更新* 是可选的。*当我按下应用启动时检查更新时立即安装*（设置 → 更新，默认关闭）会安装您发起的检查所发现的版本。
+- **您的外观：** 浅色、深色和 AMOLED 主题，文本大小，托盘选项和 *在 Windows 上启动*（Linux：*当我登录时启动*），全部默认关闭。在 Linux 上，托盘图标需要 AppIndicator 支持（在 GNOME 上，需要扩展）。
 
-**一切从开始。** 首次打开时，设置中的所有开关都是关闭的，并且在您按下任何内容之前，该应用不会联网。主题会跟随您设备的浅色/深色设置，直到您选择一个。
-文本框样式（全部大写、轮廓、阴影）、保存为 JPG、更清晰的小模因和模板建议也处于关闭状态。
+**所有功能默认均为关闭状态。** 首次打开应用时，设置中的每个开关都处于关闭状态，且在你点击任何操作之前，应用不会连接网络。主题将跟随你设备的浅色 / 深色设置，直到你手动选择为止。
+文本框样式（全部大写、描边、阴影）、另存为 JPG、更清晰的小表情包、模板建议以及“Made with”链接也默认处于关闭状态。**设置 → AI/互联网：** **互联网** 默认关闭，**Who answers ✨** 初始状态为 **关闭**。**备份** 处于关闭状态。日志仅保存在此计算机上。
 
 ## 下载并运行
 
 ### Windows 10 / 11 (64 位)
-1. 从 [最新发布](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) 下载 **`aGoldenMeme.exe`**。
+1. 从[最新发行版](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest)下载 **`aGoldenMeme.exe`**。
 2. 运行它。无需安装。
-3. 该文件未进行代码签名（每年都需要为此付费），因此 Windows 可能会显示 *"Windows 保护了您的电脑"*：点击 **更多信息 → 仍然运行**。为了确保该文件确实是由此代码构建的，请参阅 [自行检查](#checking-it-yourself)。
+3. 该文件未进行代码签名（这需要每年付费），因此 Windows 可能会提示*“Windows 已保护你的电脑”*：请点击**更多信息 → 仍要运行**。若要确认该文件确实由本代码构建，请参阅[自行检查](#checking-it-yourself)。
 
-### Linux (64 位)
-1. 从 [最新发布](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) 下载 **`aGoldenMeme.AppImage`**。
-2. 赋予其可执行权限：右键单击 → 属性 → 允许将文件作为程序执行，或 `chmod +x aGoldenMeme.AppImage`。
-3. 打开它。无需安装，不需要管理员权限。如果无法打开，请从终端启动以查看原因；某些系统需要 FUSE 2 才能运行 AppImages（Ubuntu 24.04 或更新版本：`sudo apt install libfuse2t64`）。
+### Linux (64-bit)
+1. 从[最新发行版](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest)下载 **`aGoldenMeme.AppImage`**。
+2. 使其可运行：右键点击 → 属性 → *允许作为程序执行*，或执行 `chmod +x aGoldenMeme.AppImage`。
+3. 打开它。无需安装，无需管理员权限。如果无法打开，请从终端启动以查看原因；某些系统需要 FUSE 2 来运行 AppImage（Ubuntu 24.04 或更高版本：`sudo apt install libfuse2t64`）。
 
-### Android 10 或更新版本
-1. 从您的手机上的 [最新版本](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) 下载 **`aGoldenMeme.apk`**。
-2. 打开它，并在 Android 询问时允许您的浏览器安装应用。
-3. 安装。更新仅从此仓库获取。
+### Android 10 或更高版本
+1. 在手机上从[最新发行版](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest)下载 **`aGoldenMeme.apk`**。
+2. 打开它，并在 Android 提示时允许浏览器安装应用。
+3. 安装。更新仅来自此仓库。
 
-或者从 [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 安装，它可以安装和更新所有 aGolden 应用。
+或者从 [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 安装，它会安装并更新所有 aGolden 应用。
 
-`.exe` 和 AppImage 可以在您放置它们的任何文件夹中运行，并且您可以随时移动它们：应用保存的内容在其自身的文件夹中 (请参阅 [它存储位置](#where-it-keeps-things))，绝不在其旁边。
+.exe 和 AppImage 可以从你放置它们的任何文件夹中运行，并且你可以随时移动它们：应用保存的内容位于其自己的文件夹中（参见[它保存内容的位置](#where-it-keeps-things)），而不是在其旁边。
 
-## 它将内容存储在哪里
+## 数据存储位置
 
-- **Windows:** 应用存储的所有内容都在您 Windows 帐户的一个文件夹中，`C:\Users\<you>\aGolden\aGoldenMeme`：
-  `Settings`（草稿、我的表情包、我的模板、收藏夹、其设置、下载的 AI 模型、如果您添加了 Claude 密钥）、`Files`（您保存的表情包，除非您选择另一个文件夹）以及，如果应用需要辅助程序，`bin`（每次启动前都会检查其
-  SHA-256；没有任何内容从临时文件夹运行）。只有您的帐户才能打开它，因此共享电脑上的每个帐户都有自己的文件夹。
-- **Linux:** 相同，位于 `~/aGolden/aGoldenMeme`。
-- **Android:** 设置和密钥保留在应用内部；您保存的文件将转到 `Documents/aGoldenApps/aGoldenMeme`（旧文件夹将被移动一次；Android 不允许移动的文件将保持在其原始位置）。
-- **.exe（或 AppImage）可以位于任何文件夹中**，您可以随时移动它：没有任何内容依赖于它的位置。它永远不会
-  自行移动。
-- **从早期版本迁移：** 其设置将从 `%APPDATA%\aGoldenMeme`（Linux `~/.config/aGoldenMeme`）移动到此处；
-  只有在复制检查通过后才会删除旧文件夹。早期版本使用的仍然包含文件的文件文件夹将继续使用（没有任何内容自行移动）。
-- **密钥（您的 Claude API 密钥）以加密方式保存：** 在 Windows 上，使用 Windows 为您的帐户提供的保护（DPAPI），在 Linux 上，使用
-  系统密钥环（如果没有密钥环：仅在应用运行时，因此您下次需要重新输入），在 Android 上，使用 Android 密钥库。
-  早期版本以明文保存的密钥将在首次读取时进行加密。
+- **Windows：** 应用保存的所有内容都位于您 Windows 账户下的一个文件夹中：`C:\Users\<you>\aGolden\aGoldenMeme`：
+  `Settings`（草稿、我的表情包、我的模板、收藏夹、应用设置、下载后的 AI 模型、如果您添加的 AI 密钥、包含应用自身错误列表的 `logs`）、`Files`（您保存的表情包，除非您选择了其他文件夹）以及，如果应用需要辅助程序，`bin`（每次启动前都会与其 SHA-256 校验值进行比对；不会从临时文件夹运行任何内容）。只有您的账户可以打开它，因此共享电脑上的每个账户都有自己独立的文件夹。
+- **Linux：** 相同，位于 `~/aGolden/aGoldenMeme`。
+- **Android：** 设置和密钥保留在应用内部；您保存的文件位于 `Documents/aGoldenApps/aGoldenMeme`（旧文件夹会被一次性迁移至此；Android 不允许移动的文件将保留在原位置）。
+- **.exe（或 AppImage）可以放在任何文件夹中**，并且您可以随时移动它：没有任何内容依赖于其所在位置。它永远不会自行移动。
+- **从早期版本升级：** 其设置会从 `%APPDATA%\aGoldenMeme`（Linux 为 `~/.config/aGoldenMeme`）一次性迁移至此；只有在副本经过校验后，旧文件夹才会被删除。早期版本使用且仍包含文件的文件文件夹将继续被使用（没有任何内容会自行移动）。
+- **密钥和密码（您的 AI 密钥，以及 WebDAV 和 Backup 密码）以加密方式保存：** 在 Windows 上使用 Windows 自身针对您账户的保护机制（DPAPI），在 Linux 上使用系统密钥环（如果没有密钥环：仅在应用运行期间有效，因此您下次需要重新输入），在 Android 上使用 Android Keystore。早期版本以明文保存的密钥会在首次读取时被加密。
 
-**设置 → 保存 → 更改…** 选择另一个文件夹；**使用默认值** 返回。更改后，应用会询问是否要移动已保存的内容：没有任何内容从您选择的文件夹移动（仅从其自身的 Files 文件夹移动）；该文件夹中的任何其他内容都保持不变，如果它没有自己的内容，则不会询问任何内容。设置 → **此应用的文件夹** → **打开** 显示应用本身的位置。
+**设置 → 正在保存 → 更改…** 可选择另一个文件夹；**使用默认** 可恢复默认设置。当您更改时，应用会询问是否移动已保存的内容：不会从您选择的文件夹中移动任何内容（仅从其自身的 Files 文件夹中移动）；该文件夹中的其他内容将保留，如果其中没有属于应用自身的内容，则不会进行询问。设置 → **应用所在位置** 显示应用本身的位置，并提供 **显示** 和 **移动…** 选项。
 
-## 它在您的电脑上触及的地方
+## 它在你的电脑上会访问什么
 
 ### Windows
 | | |
 |---|---|
-| **读取内容** | 您打开、粘贴或拖放的图片。 |
-| **来自 aGoldenHub 的说明** | 在应用程序运行时，它大约每两秒钟会检查其自身 `Settings` 文件夹中的两个小注释文件：`quit.txt`，由 [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 在更新、卸载或关闭应用程序之前，或当您选择其 **强制关闭** 时（打开的副本然后正常退出）留下，以及 `raise.txt`，由 aGoldenHub 在您点击应用程序时留下（当它已经打开时，它会移到前台）。该应用程序会删除注释并从中不读取任何内容；它也会在启动时删除残留的注释。没有任何内容会上传到网络。 |
-| **写入内容** | `C:\Users\<you>\aGolden\aGoldenMeme\Files`（保存的表情包）和 `C:\Users\<you>\aGolden\aGoldenMeme\Settings`（草稿、我的表情包、我的模板、收藏夹、设置、下载的 AI 模型、如果您添加了 Claude 密钥，则为加密的密钥）。 |
-| **对 Windows 的更改** | 仅当您开启 *开机启动* 时：用户启动列表中会添加一项（任务管理器 → 启动应用），关闭时会将其移除。 |
-| **管理员权限** | 从不要求。 |
+| **读取** | 你打开、粘贴或拖入的图片。 |
+| **来自 aGoldenHub 的说明** | 在应用运行期间，它大约每秒两次检查其自身 `Settings` 文件夹中的两个小型说明文件：`quit.txt`，由 [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 在更新、卸载或关闭应用之前留下，或者当你选择其 **强制关闭** 时由本应用的第二个副本留下（此时已打开的副本将以正常方式退出），以及 `raise.txt`，由 aGoldenHub 在你点击该应用且其已处于打开状态时留下（应用会置于前台）。应用会删除该说明文件且不从中读取任何内容；启动时也会删除残留的说明文件。没有任何数据上传至网络。 |
+| **写入** | `C:\Users\<you>\aGolden\aGoldenMeme\Files`（已保存的表情包）和 `C:\Users\<you>\aGolden\aGoldenMeme\Settings`（草稿、我的表情包、我的模板、收藏夹、设置、已下载的 AI 模型、如果你添加的任何 AI 密钥（已加密），以及 `logs`：应用自身的错误列表）。 |
+| **对 Windows 的更改** | 仅当你开启 *随 Windows 启动* 时：在你的用户启动列表中增加一个条目（任务管理器 → 启动应用），关闭该选项时会被移除。 |
+| **管理员权限** | 从不请求。 |
 
 ### Linux
 | | |
 |---|---|
-| **读取** | 您打开、粘贴或拖放的图片。 |
-| **写入** | `~/aGolden/aGoldenMeme/Settings` (草稿、我的表情包、我的模板、收藏夹、设置、下载的 AI 模型、如果您添加了 Claude 密钥，则为加密密钥)，以及 `~/aGolden/aGoldenMeme/Files` (保存的表情包)。在您选择安装更新时：新的 `.AppImage` 会下载到您正在运行的 `.AppImage` 旁边并覆盖它。 |
-| **对您系统的更改** | 仅当您启用 *开机自启动* 时：`~/.config/autostart` 中的一个文件，禁用时会被移除。 |
-| **管理员权限** | 从未要求。 |
+| **读取** | 你打开、粘贴或拖入的图片。 |
+| **写入** | `~/aGolden/aGoldenMeme/Settings`（草稿、我的表情包、我的模板、收藏夹、设置、下载后的 AI 模型、如果你添加的任何 AI 密钥（已加密），以及 `logs`：应用自身的错误列表），以及 `~/aGolden/aGoldenMeme/Files`（已保存的表情包）。在你选择的更新安装期间：新的 `.AppImage` 会下载到你正在运行的文件旁边，并重命名覆盖它。 |
+| **对你系统的更改** | 仅当你开启 *登录时启动* 时：在 `~/.config/autostart` 中创建一个文件，关闭时移除。 |
+| **管理员权限** | 从不请求。 |
 
 ### Android
 | | |
 |---|---|
-| **读取** | 您打开、粘贴或分享给它的图片。 |
-| **写入** | `Documents/aGoldenApps/aGoldenMeme`（保存的表情包）和它自己的私有存储空间。 |
-| **权限** | 网络；安装它自身的更新（Android 会询问）。 |
+| **读取** | 您打开、粘贴或共享给它的图片。 |
+| **写入** | `Documents/aGoldenApps/aGoldenMeme`（已保存的表情包）及其自身的私有存储。 |
+| **权限** | 互联网；安装其自身的更新（Android 会询问）。 |
 
-## 它通过互联网发送什么
+## 它通过互联网发送的内容
 
-**默认情况下：** 什么都不发送。它仅在你按下 *检查更新* (Windows 和 Linux；或在 Android 上下拉) 时，或者如果你开启 *应用启动时检查更新*，才会检查更新。它绝不会自行安装：你按下更新，除非你开启 *我按下检查更新时立即安装* (这时你启动的检查会安装找到的内容)。
+**默认情况下：** 无。它仅在你按下 *Check for updates*（Windows 和 Linux；或在 Android 上下拉）时检查更新，或者如果你开启了 *应用启动时检查更新*，则每次打开应用时都会检查。它绝不会自行安装：你需要按下 更新，除非你开启了 *Install right away when I press Check for updates*（此时你发起的检查会安装其发现的内容）。
 
-- **在 Windows 上，** 内置拼写检查器已关闭，因此应用启动时不会下载任何拼写词典。
+- **在 Windows 上，** 内置拼写检查器处于关闭状态，因此应用打开时不会下载任何拼写词典。
 
-其他所有操作仅在你使用该功能时发生：
+其他所有内容仅在你使用相应功能时发生：
 
-- **模板 (默认关闭，直到你开启它)：** `api.imgflip.com`、`i.imgflip.com`、`imgflip.com`：用于 *显示热门模板* 的热门列表和图片，以及在编辑器中使用 *显示编辑器中的相关模板* 的相关模板。不会发送你的任何内容。
-- **✨ 询问 Claude，“更多类似” (可选，默认关闭)：** 你输入的内容和模板图片的副本发送到 `api.anthropic.com`，使用你自己的 Claude API 密钥。
-- **✂️ 擦除和剪切：** 第一次使用时，应用会询问 *"这将从 huggingface.co 下载大约 72 MB，是否继续？"*。只有在按下 **下载** 后，它才会获取背景移除器 *briaai/RMBG-1.4* (大约 44 MB) 和橡皮擦 *MI-GAN* (大约 28 MB) 来自 `huggingface.co` (通过其文件主机 `us.aws.cdn.hf.co`)，保存它们，并且不再询问。**取消** 不会下载任何内容。AI 引擎本身 (ONNX Runtime Web) 已经内置到应用中。你的图片保留在你的设备上。
-- **🔍 更清晰的复制：** 仅在你按下它时：**你的图片** (最多 1400 px 的副本) 只会发送到你在设置中勾选的搜索引擎 (Yandex、Google Lens、Bing、TinEye (通过其结果地址 `tineye.com/api/v1/result_json/`)、SauceNAO、IQDB；最初没有勾选任何一个)。然后，这些页面和图片会被打开并下载以与你的图片进行比较。
-- **更新检查：** `github.com`：指向此仓库的“最新发布”地址 (即最新版本)，以及你按下更新时的文件纯下载链接。GitHub 不会将这两者计入其每小时限制；如果它曾经显示“过多”，应用会告诉你再次尝试的时间。
+- **模板（默认关闭，需手动开启）：** `api.imgflip.com`、`i.imgflip.com`、`imgflip.com`：用于*显示热门模板*的热门列表和图片，以及在编辑器中通过*在编辑器中显示相关模板*显示的相关模板。不会发送您的任何数据。
+- **您选择的 AI**（设置 → AI/互联网，初始状态为关闭），仅用于 **✨ 问 AI**、“更多类似内容”以及*使用 AI 生成“更多类似内容”和相关模板*：您输入的内容以及模板图片的小副本，连同您的密钥一起发送。**Claude：** `api.anthropic.com`；**OpenRouter：** `openrouter.ai`；**其他服务：** 您输入的地址；**在此电脑上 (Ollama)：** `127.0.0.1:11434`，数据永远不会离开您的电脑。
+- **WebDAV / Nextcloud**，仅当您开启了使用 WebDAV 位置的备份且互联网已连接时：备份副本，发送至您输入的地址。
+- **✂️ 擦除与抠图：** 首次使用时，应用会询问*“这将一次性从 huggingface.co 下载约 72 MB。继续吗？”*。只有在点击 **下载** 后，才会从 `huggingface.co`（由其文件主机 `us.aws.cdn.hf.co` 提供服务）获取背景移除工具 *briaai/RMBG-1.4*（约 44 MB）和橡皮擦工具 *MI-GAN*（约 28 MB），并保留它们，之后不再询问。**取消** 则不下载任何内容。AI 引擎本身（ONNX Runtime Web）已内置在应用中。您的图片保留在您的设备上。
+- **🔍 更清晰的复制：** 仅当您按下该按钮时：**您的图片**（最大 1400 px 的副本）仅发送至您在设置中勾选的搜索引擎（Yandex、Google Lens、Bing、TinEye（通过其结果地址 `tineye.com/api/v1/result_json/`）、SauceNAO、IQDB；初始状态下均未勾选）。随后，它们找到的页面和图片会被打开并下载，以便与您的图片进行比较。
+- **更新检查：** `github.com`：指向此仓库“最新发行版”地址的地方（即最新版本），以及当您按下更新时的文件直接下载链接。GitHub 不会将这两者计入其每小时限制；如果它显示“太多”，应用会告诉您可以重试的时间。
 
-- **aGoldenHub 卡片和栏** (设置 → aGoldenHub)：该卡片会展示其他公共的 aGolden 应用，并带有指向
-  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 的链接；**在应用底部显示 aGoldenHub 栏** (默认关闭) 会添加一个贯穿所有应用的栏。两者都是
-  纯链接：只有在您点击时才会加载或发送任何内容。
+- **aGoldenHub 卡片和栏**（设置 → aGoldenHub）：卡片显示其他公开的 aGolden 应用之一，并带有指向
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 的链接；**在应用底部显示 aGoldenHub 栏**（初始状态为关闭）会添加一个用于浏览这些应用的栏。两者都是
+  纯链接：在您点击之前，不会加载或发送任何内容。
 
-这是代码中包含的完整地址列表。没有账户、没有广告、没有分析，也没有日志服务器。如果您添加了 Claude API 密钥，它将保留在您的设备上，并且仅发送到 `api.anthropic.com` (每次回复会在您自己的 Claude Console 账户中花费几美分)。
+以上就是代码中地址的完整列表。没有账户、没有广告、没有分析功能，也没有日志服务器。如果您添加了 AI 密钥，它将保留在您的设备上，并仅发送给它所属的 AI。
 
-## 弹出窗口和命令行窗口
+## 弹窗与命令窗口
 
-每一个问题和消息都是应用自己的弹出窗口，具有其独特的外观。命令行窗口仅在两种情况下出现，并且应用内的弹出窗口会先告知其作用：在更新安装时（**更新至 v…**、**强制更新**或**当我按下检查更新时立即安装**：Windows 自身的命令行提示符等待应用关闭，将新版本替换旧 .exe 文件，再次打开应用并关闭自身），以及在危险区域进行**重置应用** / **卸载**操作时（在应用关闭后完成任务）。
+每个问题和消息都是应用自身的弹窗，拥有独立的外观。命令窗口仅在两种情况下显示，并且应用内的弹窗会先说明这一点及其作用：当更新正在安装时（**Update to v…**、**Force update**，或 **Install right away when I press Check for updates**：Windows 自身的命令提示符会等待应用关闭，将新版本替换旧的 .exe，重新打开应用并自行关闭），以及在危险区域中的 **Reset the app** / **Uninstall**（在应用关闭后完成操作）。
 
-**强制关闭**（当您打开第二个副本而一个已经打开时提供）：如果打开的副本以管理员身份运行并且 Windows 拒绝关闭它，则会显示一个弹出窗口并首先询问。只有在按下 **是** 之后，应用才会启动 Windows PowerShell 一次，不显示窗口，以向 Windows 请求管理员权限（Windows 会显示其自身的问题）并关闭该副本；不会运行其他任何程序。**否** 将保持所有内容不变。
+**Force close**（当已有一个副本正在运行时，您尝试打开第二个副本时提供）：如果正在运行的副本以管理员身份运行且 Windows 拒绝关闭它，弹窗会说明这一点并先询问。只有在点击 **Yes** 后，应用才会启动一次 Windows PowerShell（无窗口），向 Windows 请求管理员权限（Windows 会显示其自身的询问）并关闭该副本；不会运行其他任何内容。**No** 则保持一切不变。
 
-**退出 …？** 提示（当 **退出前询问** 开启时显示）有一个 **不再询问** 复选框：选中它并按下 **退出** 会关闭 **退出前询问**，而设置可以将其重新开启。没有其他弹出窗口具有此复选框；危险区域以及任何移动或删除文件的操作都会每次询问。
+**Quit …?** 询问（在 **Ask before quitting** 开启时显示）包含一个 **Don't ask again** 复选框：勾选它并点击 **Quit** 会关闭 **Ask before quitting**，而 设置 会将其重新开启。没有其他弹窗包含此类复选框；危险区域以及任何移动或删除文件的操作每次都会询问。
 
-## 自己检查
+## 自行验证
 
-- **代码：** 应用运行的所有内容都位于此仓库中 (`desktop/` 和 `web/` 用于 Windows 和 Linux，`android/` 用于 Android）。
-- **由 GitHub 构建：** 每个版本都是由 GitHub Actions 从此代码构建的 ([`.github/workflows/build.yml`](.github/workflows/build.yml))，在 GitHub 自己的机器上；没有任何内容手动上传。每个版本都会命名提交并链接到确切的构建。
-- **签名证明：** GitHub 签署了记录，表明哪个构建创建了每个文件。使用 [GitHub CLI](https://cli.github.com)：
+- **代码：** 应用运行的所有内容都在本仓库中（Windows 和 Linux 使用 `desktop/` 和 `web/`，Android 使用 `android/`）。
+- **由 GitHub 构建：** 每个版本均由 GitHub Actions 基于此代码（[`​.github/workflows/build.yml`](.github/workflows/build.yml)）在 GitHub 自己的机器上构建；没有任何内容是通过手动上传的。每个版本都会注明提交哈希并链接到确切的构建。
+- **签名证明：** GitHub 会对生成每个文件的构建过程进行签名记录。使用 [GitHub CLI](https://cli.github.com)：
 
   ```
   gh attestation verify aGoldenMeme.exe -R SirGoldenTaco/agoldenmeme-public
@@ -158,12 +158,12 @@
   gh attestation verify aGoldenMeme.AppImage -R SirGoldenTaco/agoldenmeme-public
   ```
 
-- **SHA-256 和 VirusTotal：** 每个版本都会列出每个文件的 SHA-256 值并链接到其 VirusTotal 扫描结果（约 70 个杀毒引擎）。
-- **没有日志服务器：** 该应用没有发送日志或报告的地址。
-- **Android 签名密钥** 仅属于 aGolden 公开版本；其证书名称不包含任何个人信息 (`CN=aGolden public edition`)。
-- **自行构建：** 分叉仓库并运行 *Build apps* 工作流，或在您的电脑上：
+- **SHA-256 和 VirusTotal：** 每个版本都会列出每个文件的 SHA-256，并链接其 VirusTotal 扫描结果（约 70 个杀毒引擎）。
+- **无日志服务器：** 该应用没有用于发送日志或报告的地址。
+- **Android 签名密钥** 仅属于 aGolden 公共版本；其证书不包含任何个人姓名（`CN=aGolden public edition`）。
+- **自行构建：** fork 该仓库并运行 *Build apps* 工作流，或在您的电脑上：
 
-  Windows (Node.js 22):
+  Windows (Node.js 22)：
 
   ```
   cd desktop
@@ -172,7 +172,7 @@
   npm run dist
   ```
 
-Linux (Node.js 22)：
+  Linux（Node.js 22）：
 
   ```
   cd desktop
@@ -181,7 +181,7 @@ Linux (Node.js 22)：
   npm run dist:linux
   ```
 
-Android（JDK 17、Android SDK、Gradle 8.9）：
+  Android（JDK 17、Android SDK、Gradle 8.9）：
 
   ```
   cd android
@@ -190,44 +190,47 @@ Android（JDK 17、Android SDK、Gradle 8.9）：
 
 ## 移除它
 
-> ⚠️ **重置应用** 和 **卸载** 无法撤销：它们会删除你的草稿、**我的表情包**、**我的模板**、收藏、下载的 AI 模型和设置，以及你的 Claude 密钥。**你保存的文件会保留**，除非你勾选下面的复选框。
+> ⚠️ **重置应用** 和 **卸载** 无法撤销：它们会删除你的草稿、**我的表情包**、**我的模板**、收藏夹、已下载的 AI 模型及其设置，包括你的 AI 密钥及其错误日志。**你保存的文件会保留**，除非你勾选下方的复选框；备份的副本（`Backups`，以及你选择的位置）也会保留：如果你希望它们消失，请自行删除。
 
-**从应用内：** 设置 → **危险区域**（深红色，默认折叠，打开后可见）。按下按钮 3 次，然后应用会再次询问并显示将删除和保留的内容；除非你确认“是”，否则不会发生任何情况。
+**从应用内：** 设置 → **危险区域**（深红色，默认折叠，需展开）。连续按按钮 3 次，然后应用
+会再次询问，并准确显示哪些内容会被删除、哪些会保留；除非你点击“是”，否则不会发生任何操作。
 
-- **重置应用** 会清空其 `Settings` 文件夹并重新打开。
-- **卸载** 会删除其 `Settings` 和 `bin` 文件夹、快捷方式，以及 Windows 启动项（Linux：登录时启动），然后会告诉你
-  `.exe` 文件在哪里（只有当它位于应用的文件夹内时才会被删除；否则你需要手动删除）。
-  **你保存的表情包会保留**，除非你勾选 **同时删除我保存的文件 (N 个文件，X MB)**（默认未勾选）。你选择的文件夹始终会保留。应用的文件夹只有在其中没有任何内容时才会删除。
+- **重置应用** 会清空其 `Settings` 文件夹并重新打开它。
+- **卸载** 会移除其 `Settings` 和 `bin`、其快捷方式以及随 Windows 启动（Linux：登录时启动）的设置，然后告诉你
+  .exe 的位置（仅当它位于应用文件夹内时才会被删除；否则请自行删除）。
+  **你保存的表情包会保留**，除非你勾选 **同时删除我保存的文件（N 个文件，X MB）**（初始状态为未勾选）。你
+  自行选择的文件夹始终会保留。仅当应用文件夹内没有其他内容时，该文件夹才会被删除。
 
-**手动移除：**
+**手动操作：**
 
-**Windows：** 关闭它（包括托盘图标），然后删除你放置 `aGoldenMeme.exe` 的位置，再删除 `C:\Users\<you>\aGolden\aGoldenMeme`
-（其 `Files` 文件夹包含你保存的内容：如果你想保留它，请保留它）。如果你启用了 *开机启动*，请先关闭它。
+**Windows：** 关闭它（包括从托盘关闭），然后删除你放置 `aGoldenMeme.exe` 的任何位置，接着删除 `C:\Users\<you>\aGolden\aGoldenMeme`
+（其 `Files` 文件夹包含你保存的内容：如果你希望保留，请保留它）。如果你开启了 *随 Windows 启动*，请先将其关闭。
 
-**Linux：** 关闭它（包括托盘图标），然后删除 `aGoldenMeme.AppImage`，再删除 `~/aGolden/aGoldenMeme`。如果你启用了 *登录时启动*，
-请先关闭它（或删除其在 `~/.config/autostart` 中的文件）。存储在系统密钥环中的密钥会一直保留在那里，直到你使用桌面密钥环应用将其删除。
+**Linux：** 关闭它（包括从托盘关闭），然后删除 `aGoldenMeme.AppImage`，接着删除 `~/aGolden/aGoldenMeme`。如果你开启了 *登录时启动*，
+请先将其关闭（或删除 `~/.config/autostart` 中的相应文件）。保存在系统密钥环中的密钥会一直保留，直到你使用桌面的密钥环应用将其移除。
 
-**Android：** 设置 → 危险区域 → **卸载**（带有相同的复选框：勾选后，你保存在
-`Documents/aGoldenApps/aGoldenMeme` 中的文件会立即删除，即使你随后取消 Android 自身的卸载），或者像卸载任何应用一样卸载它（长按其图标 → 卸载）：它的设置和密钥会随之删除；你保存在
-`Documents/aGoldenApps/aGoldenMeme` 中的文件会保留。
+**Android：** 设置 → 危险区域 → **卸载**（带有相同的复选框：勾选后，你在
+`Documents/aGoldenApps/aGoldenMeme` 中保存的文件会立即被删除，即使你随后取消了 Android 自身的卸载），或者像任何应用一样卸载它
+（长按其图标 → 卸载）：其设置和密钥会随之移除；你在
+`Documents/aGoldenApps/aGoldenMeme` 中保存的文件会保留。
 
-## Notes
+## 备注
 
-- Windows 10 / 11 (64 位), Linux (64 位) 和 Android 10 或更高版本。
-- 流行的模板来自 imgflip.com 的其他用户图片，分享时请尊重他们的权利。
-- `web/fonts` 中的字体是开放字体 (SIL Open Font License，请参阅 `web/fonts/LICENSES.txt`)。
-- `web/ort` 中的 AI 引擎是 ONNX Runtime Web (MIT 许可，请参阅 [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt))。
-- 一个业余项目，按原样提供，不提供任何保证。
-- 发现错误？[提交问题](../../issues/new/choose) (请勿包含个人信息)。 安全问题？ 请参阅 [SECURITY.md](.github/SECURITY.md)。
+- Windows 10 / 11（64 位）、Linux（64 位）以及 Android 10 或更高版本。
+- 热门模板是其他人的图片，显示自 imgflip.com；分享时请尊重其版权。
+- `web/fonts` 中的字体为开放字体（SIL 开放字体许可证，参见 `web/fonts/LICENSES.txt`）。
+- `web/ort` 中的 AI 引擎为 ONNX Runtime Web（MIT 许可证，参见 [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)）。
+- 这是一个业余项目，按原样提供，不提供任何保修。
+- 发现 bug？[提交 issue](../../issues/new/choose)（请勿包含个人详细信息）。存在安全问题？请参见 [SECURITY.md](.github/SECURITY.md)。
 
-## 更新内容
+## 变更内容
 
-请参阅 [CHANGELOG.md](CHANGELOG.md)。 每次发布还会列出自前一个版本以来更改的文件，并提供到逐行比较的链接。
+请参阅 [CHANGELOG.md](CHANGELOG.md)。每次发布还会列出自上一次发布以来更改的文件，并提供逐行比较的链接。
 
-## Licence
+## 许可证
 
-[MIT](LICENSE)。
+[MIT](LICENSE).
 
-## About
+## 关于
 
-在 Windows、Linux 和 Android 上制作模因，风格类似于 imgflip 的生成器：模板、文本、图片、绘图。 无需帐户，无需跟踪。
+在 Windows、Linux 和 Android 上制作表情包，风格类似 imgflip 的生成器：模板、文字、图片、绘图。无需账号，无追踪。

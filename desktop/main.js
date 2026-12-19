@@ -4,6 +4,7 @@ require("./self").clean();
 const { app, BrowserWindow, ipcMain, net, shell, nativeImage } = require("electron");
 require("electron").app.on("session-created", (s) => { try { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); } catch (e) {} });   // no spelling dictionary downloaded from Google when the app opens
 require("./home").setup();      // everything in C:\Users\<you>\aGolden\<app> (Settings, Files, bin), wherever the .exe is; the old settings folder is moved there once
+require("./backup").setup();      // Backup: the save icon next to Settings (kit backup.js)
 const clipboard = require("./clip");      // the clipboard the same way on every Electron version (await it)
 
 // Ctrl + / Ctrl - / Ctrl 0 change the text size (each aGolden page handles it), instead of Electron's own zoom
@@ -28,8 +29,20 @@ const EXE_NAME = process.platform === "linux" ? "aGoldenMeme.AppImage" : "aGolde
 let exeAssetUrl = null;
 let win = null;
 
-if (!require("./single").claim(app, "aGoldenMeme")) return;      // one copy at a time: a second one offers to show or force-close the open one
-app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });      // also brings it back from the tray
+/* A picture handed to the app when it starts (a picture dropped on the app's file, "Open with", or another program
+   starting it with a picture's path): its path is kept here and the page asks for it. Only a picture file that really
+   exists counts, and the page can only read the paths handed over this way. */
+const PIC = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+const picArg = (argv) => (argv || []).slice(1).find((a) => typeof a === "string" && !a.startsWith("-") && PIC.test(a) && (() => { try { return fs.statSync(a).isFile(); } catch { return false; } })()) || "";
+const handed = [], allowed = new Set();
+function hand(p) { if (!p) return; allowed.add(p); handed.push(p); if (win && !win.isDestroyed()) win.webContents.send("open-file"); }
+const firstPic = picArg(process.argv);
+if (!require("./single").claim(app, "aGoldenMeme", { quiet: !!firstPic })) return;      // one copy at a time: a second one offers to show or force-close the open one (with a picture to hand over it just hands it over and leaves)
+hand(firstPic);
+app.on("second-instance", (_e, argv) => { hand(picArg(argv)); if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });      // also brings it back from the tray
+ipcMain.handle("handed-files", () => handed.splice(0).map((p) => { try { const st = fs.statSync(p); if (!allowed.has(p) || st.size > 80e6) return null; const ext = path.extname(p).slice(1).toLowerCase().replace("jpg", "jpeg"); return { name: path.basename(p), type: "image/" + ext, data: fs.readFileSync(p).toString("base64") }; } catch { return null; } }).filter(Boolean));
+// where this copy runs from, noted in its settings folder (where.txt): a program that wants to open a picture here reads it
+app.whenReady().then(() => { try { const f = require("./self").file() || (app.isPackaged ? process.execPath : ""); if (f) fs.writeFileSync(path.join(app.getPath("userData"), "where.txt"), f); } catch (e) {} });
 
 function createWindow() {
   win = new BrowserWindow({
@@ -255,6 +268,10 @@ ipcMain.handle("update-install", async (e) => {
       const next = target + ".new"; fs.copyFileSync(tmp, next); fs.chmodSync(next, 0o755); fs.renameSync(next, target); try { fs.unlinkSync(tmp); } catch {}
       spawn(target, [], { detached: true, stdio: "ignore" }).unref(); setTimeout(() => app.quit(), 300); return { ok: true };
     }
+    // the whole program or nothing (12-17 sweep): a dropped connection must never copy a cut-off file over the app
+    { let sz = -1, mz = ""; try { sz = fs.statSync(tmp).size; const fd = fs.openSync(tmp, "r"), b = Buffer.alloc(2); fs.readSync(fd, b, 0, 2, 0); fs.closeSync(fd); mz = b.toString("latin1"); } catch {}
+      if (sz <= 0 || (total && sz !== total) || mz !== "MZ") { try { fs.rmSync(tmp, { force: true }); } catch {} return { ok: false, error: "incomplete" }; } }
+    if (/[%^&|<>!"]/.test(target) || /[%^&|<>!"]/.test(os.tmpdir())) return { ok: false, error: "odd-path" };      // these break the update script
     const script = path.join(os.tmpdir(), APP + "-update.cmd");
     fs.writeFileSync(script, ["@echo off", "set tries=0", ":wait", "timeout /t 1 /nobreak >nul",
       `copy /y "${tmp}" "${target}" >nul 2>&1 && goto run`, "set /a tries+=1", "if %tries% lss 60 goto wait", "exit /b 1",

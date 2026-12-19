@@ -1,23 +1,21 @@
-<!-- source-sha256: b27367153dd1f5dca47d83ebcba23bef2948785e5b0d5a867fd521d37c8d4fdc -->
+<!-- source-sha256: 629dbc620327d8e82e33ce5dbefcb1b5e00bb537ae65c651cdbcca4268d4cd8a -->
 > Esta página se tradujo automáticamente y puede contener errores. La página en inglés es la referencia: [README.md](README.md).
 
 # aGoldenMeme
 
-Crea memes en Windows, Linux y Android, al estilo del generador de imgflip.
+Crea memes en Windows, Linux y Android, con el estilo del generador de imgflip.
 
-Gratuito y de código abierto. Las descargas se construyen a partir del código de este repositorio por GitHub, y puedes verificarlo tú mismo (ver [Checking it yourself](#checking-it-yourself)).
+Libre y de código abierto. Las descargas se generan a partir del código de este repositorio por GitHub, y puedes verificarlo tú mismo (ver [Verificarlo tú mismo](#checking-it-yourself)).
 
-## Languages
+## Idiomas
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 15 idiomas: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
-Українська, Türkçe, 日本語, 한국어, 简体中文 y 繁體中文. Todos excepto el inglés fueron traducidos con un modelo de IA local y luego
-revisados: algunas líneas pueden permanecer en inglés o sonar un poco rígidas. Las correcciones son bienvenidas (abre un issue).
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Todos excepto el inglés fueron traducidos con un modelo de IA local y luego
+revisados: algunas líneas pueden permanecer en inglés o leerse un poco rígidas. Se aceptan correcciones (abrir un issue).
 
-La app se abre en el idioma de tu dispositivo si lo tiene, en inglés en caso contrario. **Settings → Language** lo cambia en cualquier
-momento: un menú que puedes plegar, con una caja de búsqueda, cada idioma escrito en su propio nombre. Todo el texto está en la propia app
-(`web/lang/`): nada se traduce en línea y nada se descarga.
+La app se abre en el idioma de tu dispositivo si lo tiene, en inglés en caso contrario. **Ajustes → Idioma** lo cambia en cualquier momento: un menú que puedes plegar, con una caja de búsqueda, cada idioma escrito con su propio nombre. Todo el texto está en la propia app (`web/lang/`): nada se traduce en línea y nada se descarga.
 
 ## Agradecimientos especiales
 
@@ -29,132 +27,140 @@ momento: un menú que puedes plegar, con una caja de búsqueda, cada idioma escr
 ## Vista previa
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="The editor"></a><br><b>El editor</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="Light theme"></a><br><b>Tema claro</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>Ajustes (todas las opciones)</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>En Android (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="El editor"></a><br><b>El editor</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="Tema claro"></a><br><b>Tema claro</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="Ajustes (cualquier opción)"></a><br><b>Ajustes (cualquier opción)</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="En Android (AMOLED)"></a><br><b>En Android (AMOLED)</b></td></tr>
 </table>
 
-<sub>Las capturas de pantalla son la propia interfaz de la app creada a partir de este código (la pequeña etiqueta *Web* / *Android* junto a su nombre indica el modo de vista previa en el que se tomaron). Se muestra un lienzo en blanco en lugar de una plantilla popular, porque esas imágenes pertenecen a otras personas.</sub>
+<sub>Las capturas de pantalla son la propia interfaz de la aplicación creada a partir de este código (la pequeña etiqueta *Web* / *Android* junto a su nombre es el modo de vista previa en el que se tomaron). Se muestra un lienzo en blanco en lugar de una plantilla popular, porque esas imágenes pertenecen a otras personas.</sub>
 
-## Primera ejecución
+## Primer inicio
 
-La primera vez que lo abras (y una vez después de una actualización), un breve **Asistente de configuración inicial** te guiará a través de cada configuración, una pantalla a la vez. Nada cambia a menos que lo modifiques; **Omitir el asistente de configuración inicial** deja todo como está, y Configuración → Asistente de configuración inicial → **Ejecutar el asistente de configuración inicial de nuevo** lo muestra de nuevo. **Preguntar antes de salir** (Configuración, desactivado) hace que el botón de cerrar y salir pregunte primero.
+La primera vez que lo abras (y una vez después de una actualización), una breve **Configuración inicial** recorre cada ajuste: un camino de pasos por los que puedes saltar, con los ajustes de cada paso como tarjetas grandes que muestran lo que cambiaste y **Deshacer**, con Atrás y Siguiente siempre a la vista. Nada cambia a menos que lo cambies; **Omitir la configuración inicial** deja todo como está, y Ajustes → Configuración inicial → **Ejecutar la configuración inicial de nuevo** la muestra de nuevo. **Preguntar antes de salir** (Ajustes, desactivado) hace que la X y Salir pregunten primero.
 
-## Lo que hace
+## Qué hace
 
-- **Empieza con cualquier cosa:** una plantilla popular (o 🎲 Aleatorio; las plantillas populares provienen de imgflip.com y están desactivadas hasta que actives *Mostrar las plantillas populares*), tu propia imagen, una imagen pegada o compartida, un lienzo en blanco (cuadrado, ancho, alto o historia, blanco o negro) o un **Collage**. Guarda cualquier imagen como una de **Mis plantillas**; ★ favoritos.
-- **Encuentra plantillas:** busca por nombre o describe el meme y **✨ Pregúntale a Claude** (opcional, con tu propia clave API de Claude).
-- **La IA se mantiene fuera de la vista hasta que la quieras.** Configuración → **Mostrar funciones de IA** comienza desactivado: hasta que lo actives, nada sobre la IA se muestra en ninguna parte de la aplicación, todas las configuraciones de IA están desactivadas y nunca se envía nada a una IA.
-- **Cuadros de texto:** arrastra para mover, arrastra una esquina o lado para cambiar el tamaño, el asa redonda para rotar; el texto se reduce para encajar. Por cuadro: fuente, color, contorno, TODO EN MAYÚSCULAS, sombra, alineación, transparencia.
-- **Más herramientas:** **+ Imagen**, **Dibujar**, **Espacio** (una franja vacía alrededor de la imagen), **Girar** y reflejar, deshacer / rehacer, zoom.
-- **✂️ Borrar y recortar:** elimina el fondo o borra cosas, con dos pequeños modelos de IA abiertos que se ejecutan **en tu dispositivo**. La primera vez, la aplicación pregunta antes de descargarlos (ver *Lo que envía*); **Cancelar** no descarga nada.
-- **🔍 Copia más nítida:** encuentra la copia más grande y nítida de tu imagen en la web, a través de los motores de búsqueda inversa de imágenes que elijas. Ninguno está marcado hasta que los selecciones (ver *Lo que envía*). Si un motor rechaza la búsqueda, solicita una verificación de robot o no se puede alcanzar, la aplicación lo indica (por ejemplo *"TinEye rechazó la búsqueda (error 405)"*), nunca "no se encontró nada".
+- **Empieza desde cualquier cosa:** una plantilla popular (o 🎲 Aleatorio; las plantillas populares provienen de imgflip.com y están desactivadas hasta que actives *Mostrar las plantillas populares*), tu propia imagen, una imagen pegada o compartida, un lienzo en blanco (cuadrado, ancho, alto o historia, blanco o negro) o un **Collage**. Guarda cualquier imagen como una de tus **Mis plantillas**; ★ favoritos.
+- **Encuentra plantillas:** busca por nombre, o describe el meme y **✨ Preguntar a la IA** (opcional, con la IA que elijas en Ajustes → IA/Internet).
+- **La IA y el Internet permanecen apagados hasta que los quieras.** Ajustes → **IA/Internet**: **Quién responde ✨** comienza en **Apagado** (no hay botón ✨ en ninguna parte, nada se envía nunca a una IA) y **Internet** comienza apagado (mientras está apagado, las plantillas populares, la búsqueda en imgflip y las plantillas relacionadas, 🔍 Copia más nítida y la primera descarga del borrador y el eliminador de fondo no salen a internet, y la app explica por qué; las comprobaciones de actualización tienen sus propios interruptores). Opciones de IA: **Claude** (tu propia clave), **OpenRouter** (tu propia clave), **Otro servicio** (una dirección y clave compatibles con OpenAI que escribes) o **En este PC (Ollama)**, donde nada sale de tu ordenador. Marca varias y cada ✨ pregunta cuál responde.
+- **Cuadros de texto:** arrastra para mover, arrastra una esquina o lado para redimensionar, el control redondo para girar; el texto se reduce para ajustarse. Por cuadro: fuente, color, contorno, TODO EN MAYÚSCULAS, sombra, alineación, transparencia.
+- **Más herramientas:** **+ Imagen**, **Dibujar**, **Espacio** (una franja vacía alrededor de la imagen), **Girar** y espejo, **✂ Recortar** (arrastra un marco, o elige Libre, 1:1, 4:3, 16:9 o 9:16; **Recortar bordes planos** recorta los márgenes vacíos), deshacer / rehacer, zoom.
+- **✂️ Borrar y recortar:** elimina el fondo o borra cosas, con dos pequeños modelos de IA abiertos que se ejecutan **en tu dispositivo**. La primera vez, la app pregunta antes de descargarlos (ver *Qué envía*); **Cancelar** no descarga nada.
+- **🔍 Copia más nítida:** encuentra la copia más grande y nítida de tu imagen en la web, a través de los motores de búsqueda inversa de imágenes que elijas. Ninguno está marcado hasta que los elijas (ver *Qué envía*). Si un motor rechaza la búsqueda, pide una verificación de robot o no se puede alcanzar, la app lo indica (por ejemplo *"TinEye rechazó la búsqueda (error 405)"*), nunca "nada encontrado".
 - **Salida:** **⧉ Nueva versión**, **Guardar** (PNG o JPG), **Copiar** (Windows y Linux), **Compartir** (Android).
-- **Borradores:** cada cambio se guarda, por lo que un meme incompleto regresa después de cerrar. Los memes guardados permanecen en **Mis memes**, listos para volver a cambiar.
-- **Actualizaciones:** *Buscar actualizaciones* (Android: desliza hacia abajo); se instala solo cuando presionas Actualizar. *Buscar actualizaciones cuando se abra la aplicación* es opcional. *Instalar inmediatamente cuando presione Buscar actualizaciones* (Configuración → Actualizaciones, desactivado) instala una versión que una comprobación que iniciaste encuentra.
-- **Tu apariencia:** Temas claro, oscuro y AMOLED, tamaño de texto, opciones de bandeja y *Iniciar con Windows* (Linux: *Iniciar cuando inicie sesión*), todo desactivado. En Linux, el icono de la bandeja necesita soporte para AppIndicator (en GNOME, una extensión).
+- **Borradores:** se conserva cada cambio, por lo que un meme inacabado vuelve después de cerrar. Los memes guardados permanecen en **Mis memes** (en un ordenador: una tabla con una vista previa grande), listos para cambiar de nuevo. Pulsa una vista previa de imagen para verla más grande.
+- **Abrir una imagen desde fuera:** abre una imagen con aGoldenMeme (o suéltala sobre el .exe), incluso mientras la app ya está abierta.
+- **En un ordenador:** plantillas a la izquierda, el meme en el centro, los cuadros de texto a la derecha. Las pestañas están en la fila superior, con Ajustes y Buscar actualizaciones a la derecha; con texto grande, la fila superior permanece en una sola fila (los elementos propios de la app se acortan primero, luego Buscar actualizaciones y Ajustes se convierten en iconos).
+- **Ajustes:** en una ventana ancha, cada grupo es una tarjeta, en 2 o 3 columnas, con una búsqueda en la parte superior (también encuentra coincidencias cercanas), y Actualizaciones y la Zona de peligro en la parte inferior. **Dónde está la app** muestra el .exe (AppImage) con **Mostrar** y **Mover…** (Iniciar con Windows y los accesos directos lo siguen).
+- **Copia de seguridad (opcional, apagada):** el icono de guardar junto a Ajustes. Una copia de los ajustes de la app (tus claves solo en una copia bloqueada con contraseña) va a los lugares que elijas: **una carpeta** (las carpetas de OneDrive, Google Drive o Dropbox también funcionan), **una memoria USB** (copiada cuando se conecta) o **WebDAV / Nextcloud** (solo mientras Internet está encendido), cada cambio, una vez al día o solo cuando presiones. **Bloquear con contraseña** cifra la copia (AES-256-GCM, clave desde tu contraseña con scrypt); **Comparar** muestra qué difiere, y traer una copia de vuelta solo escribe los nombres de configuración propios de la app.
+- **Registros:** la app mantiene una lista corta de sus propios errores solo en este ordenador (`Settings\logs\errors.txt`, como máximo 512 KB, se conserva un archivo anterior; Reiniciar lo vacía). Nada se envía. **Exportar mis registros** guarda una copia con los detalles personales eliminados primero (tu nombre de usuario, el nombre de este ordenador, tu carpeta de inicio, direcciones de correo electrónico e internet, claves) y la muestra antes de guardarla.
+- **Pantallas táctiles:** desliza a la izquierda o a la derecha para cambiar de pestañas (en Android también a lo largo de la barra de pestañas en la parte inferior).
+- **Actualizaciones:** *Buscar actualizaciones* (Android: desliza hacia abajo); se instala solo cuando presionas Actualizar. *Buscar actualizaciones al abrir la app* es opcional. *Instalar de inmediato cuando presione Buscar actualizaciones* (Ajustes → Actualizaciones, apagado) instala una versión que una comprobación que iniciaste encuentre.
+- **Tu apariencia:** temas Claro, Oscuro y AMOLED, tamaño de texto, opciones de bandeja e *Iniciar con Windows* (Linux: *Iniciar cuando me conecto*), todo apagado. En Linux, el icono de bandeja necesita soporte de AppIndicator (en GNOME, una extensión).
 
-**Todo comienza así.** Cada interruptor en Configuración está desactivado la primera vez que abres la aplicación, y la app no se conecta hasta que presionas algo. El tema sigue la configuración de luz/oscuridad de tu dispositivo hasta que eliges uno.
-Los estilos de caja de texto (TODO EN MAYÚSCULAS, contorno, sombra), Guardar como JPG, Memes pequeños más nítidos y las sugerencias de plantillas también comienzan desactivados.
+**Todo empieza apagado.** Cada interruptor en Ajustes está apagado la primera vez que lo abres, y la app no se conecta a internet hasta que presiones algo. El tema sigue la configuración de claro / oscuro de tu dispositivo hasta que elijas uno.
+Los estilos de cuadro de texto (TODO EN MAYÚSCULAS, contorno, sombra), Guardar como JPG, Memes pequeños más nítidos, las sugerencias de plantillas y el enlace "Hecho con" también empiezan apagados. **Ajustes → IA/Internet:** **Internet** empieza apagado y **Quién responde ✨** empieza en **Apagado**. **Copia de seguridad** está apagado. Los registros se guardan solo en esta computadora.
 
 ## Descargar y ejecutar
 
 ### Windows 10 / 11 (64-bit)
 1. Descarga **`aGoldenMeme.exe`** desde la [última versión](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
 2. Ejecútalo. No hay nada que instalar.
-3. El archivo no está firmado digitalmente (eso cuesta dinero cada año), por lo que Windows podría mostrar *"Windows protegió tu PC"*: haz clic en **Más información → Ejecutar de todos modos**. Para asegurarte de que el archivo realmente se compiló a partir de este código, consulta [Verificarlo tú mismo](#checking-it-yourself).
+3. El archivo no tiene firma digital (eso cuesta dinero cada año), por lo que Windows puede mostrar *"Windows ha protegido tu PC"*: haz clic en **Más información → Ejecutar de todos modos**. Para asegurarte de que el archivo se ha generado realmente a partir de este código, consulta [Verificarlo tú mismo](#checking-it-yourself).
 
 ### Linux (64-bit)
 1. Descarga **`aGoldenMeme.AppImage`** desde la [última versión](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
-2. Hazlo ejecutable: clic derecho → Propiedades → *Permitir ejecutar el archivo como programa*, o `chmod +x aGoldenMeme.AppImage`.
-3. Ábrelo. No hay nada que instalar, no se necesitan derechos de administrador. Si no se abre, inícialo desde una terminal para ver por qué; algunos sistemas necesitan FUSE 2 para AppImages (Ubuntu 24.04 o posterior: `sudo apt install libfuse2t64`).
+2. Hazlo ejecutable: clic derecho → Propiedades → *Permitir ejecutar archivo como programa*, o `chmod +x aGoldenMeme.AppImage`.
+3. Ábrelo. No hay nada que instalar, no se necesitan permisos de administrador. Si no se abre, inícialo desde una terminal para ver por qué; algunos sistemas necesitan FUSE 2 para AppImages (Ubuntu 24.04 o más reciente: `sudo apt install libfuse2t64`).
 
-### Android 10 o superior
+### Android 10 o más reciente
 1. Descarga **`aGoldenMeme.apk`** desde la [última versión](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) en tu teléfono.
-2. Ábrelo y permite que tu navegador instale aplicaciones cuando Android te lo pregunte.
+2. Ábrelo y permite que tu navegador instale aplicaciones cuando Android lo solicite.
 3. Instala. Las actualizaciones provienen únicamente de este repositorio.
 
-O instálalo desde [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), que instala y actualiza todas las aplicaciones de aGolden.
+O instálalo desde [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), que instala y actualiza cada aplicación de aGolden.
 
-El .exe y el AppImage se ejecutan desde cualquier carpeta donde los pongas, y puedes moverlos en cualquier momento: lo que la aplicación guarda está en su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca junto a ella.
+El .exe y el AppImage se ejecutan desde cualquier carpeta donde los coloques, y puedes moverlos en cualquier momento: lo que la aplicación conserva está en
+su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca junto a ella.
 
-## Donde guarda las cosas
+## Dónde guarda las cosas
 
-- **Windows:** todo lo que guarda la app está en una carpeta de tu propia cuenta de Windows, `C:\Users\<you>\aGolden\aGoldenMeme`:
-  `Settings` (borradores, Mis memes, Mis plantillas, favoritos, su configuración, los modelos de IA una vez descargados, tu clave de Claude si añades una), `Files` (tus memes guardados, a menos que elijas otra carpeta) y, si la app necesita un programa auxiliar, `bin` (verificada con su
-  SHA-256 antes de cada inicio; nada se ejecuta desde una carpeta temporal). Solo tu cuenta puede abrirla, así que cada cuenta
-  en un PC compartido tiene la suya propia.
+- **Windows:** todo lo que guarda la aplicación está en una sola carpeta de tu propia cuenta de Windows, `C:\Users\<you>\aGolden\aGoldenMeme`:
+  `Settings` (borradores, Mis memes, Mis plantillas, favoritos, sus ajustes, los modelos de IA una vez descargados, tus claves de IA si añades alguna, `logs` con la lista de errores propia de la aplicación), `Files` (tus memes guardados, a menos que elijas otra carpeta) y, si la aplicación necesita un programa auxiliar, `bin` (verificado contra su
+  SHA-256 antes de cada inicio; nada se ejecuta desde una carpeta temporal). Solo tu cuenta puede abrirla, por lo que cada cuenta
+  en un PC compartido tiene la suya.
 - **Linux:** lo mismo, en `~/aGolden/aGoldenMeme`.
-- **Android:** la configuración y las claves permanecen dentro de la app; los archivos que guardes van a `Documents/aGoldenApps/aGoldenMeme` (las carpetas antiguas se mueven allí una vez; un archivo que Android no permita mover permanece donde está).
-- **El .exe (o AppImage) puede estar en cualquier carpeta** y puedes moverlo en cualquier momento: nada depende de dónde esté. Nunca
+- **Android:** los ajustes y las claves permanecen dentro de la aplicación; los archivos que guardas van a `Documents/aGoldenApps/aGoldenMeme` (las carpetas anteriores se mueven allí una vez; un archivo que Android no le permite mover se queda donde está).
+- **El .exe (o AppImage) puede estar en cualquier carpeta** y puedes moverlo cuando quieras: nada depende de dónde esté. Nunca
   se mueve por sí solo.
-- **Viniendo de una versión anterior:** su configuración se mueve aquí una vez desde `%APPDATA%\aGoldenMeme` (Linux `~/.config/aGoldenMeme`);
-  la carpeta antigua se elimina solo después de verificar la copia. Una carpeta de archivos que usó una versión anterior que aún contenga
-  archivos sigue siendo utilizada (nada se mueve por sí solo).
-- **Las claves (tu clave de API de Claude) se guardan encriptadas:** en Windows con la propia protección de Windows para tu cuenta (DPAPI), en Linux en el
-  anillo de claves del sistema (sin anillo de claves: solo mientras se ejecuta la app, por lo que la volverás a introducir la próxima vez), en Android en el Android Keystore.
-  Una clave que una versión anterior guardó en texto plano se encripta la primera vez que se lee.
+- **Si vienes de una versión anterior:** sus ajustes se mueven aquí una vez desde `%APPDATA%\aGoldenMeme` (Linux `~/.config/aGoldenMeme`);
+  la carpeta antigua se elimina solo después de que se verifique la copia. Una carpeta de archivos que una versión anterior usaba y que aún contiene
+  archivos sigue usándose (nada se mueve por sí solo).
+- **Las claves y contraseñas (tus claves de IA, y las contraseñas de WebDAV y Backup) se guardan cifradas:** en Windows con la protección propia de Windows para tu cuenta (DPAPI), en Linux en el
+  almacén de claves del sistema (sin almacén de claves: solo mientras la aplicación está en ejecución, por lo que la vuelves a introducir la próxima vez), en Android en el Android Keystore.
+  Una que una versión anterior guardaba en texto plano se cifra la primera vez que se lee.
 
-**Settings → Saving → Change…** elige otra carpeta; **Use the default** vuelve a la predeterminada. Cuando la cambias, la app pregunta si quieres mover lo que ya está guardado: nada se mueve de una carpeta que hayas elegido (solo de su propia carpeta Files); cualquier otra cosa en esa carpeta permanece, y si no hay nada propio, no se pregunta nada. Settings → **This app's folder** → **Open** muestra dónde está la propia app.
+**Ajustes → Guardando → Cambiar…** elige otra carpeta; **Usar la predeterminada** vuelve atrás. Cuando lo cambies, la aplicación pregunta si se debe mover lo que ya está guardado: nada se mueve desde una carpeta que elegiste (solo desde su propia carpeta Files); cualquier otra cosa en esa carpeta se queda, y si no hay nada propio, no se pregunta nada. Ajustes → **Dónde está la aplicación** muestra dónde está la propia aplicación, con **Mostrar** y **Mover…**.
 
-## Qué toca en tu PC
+## En qué interviene en tu PC
 
 ### Windows
 | | |
 |---|---|
-| **Lee** | Las imágenes que abres, pegas o sueltas en la aplicación. |
-| **Notas de aGoldenHub** | Mientras la aplicación se ejecuta, busca aproximadamente dos veces por segundo dos pequeños archivos de nota en su propia carpeta `Settings`: `quit.txt`, dejado por [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de actualizar, desinstalar o cerrar la aplicación, o por una segunda copia de esta aplicación cuando eliges su **Cerrar forzadamente** (la copia abierta se cierra de forma normal), y `raise.txt`, dejado por aGoldenHub cuando haces clic en la aplicación allí mientras ya está abierta (aparece en primer plano). La aplicación elimina la nota y no lee nada de ella; también elimina una copia sobrante al iniciarse. Nada se envía en línea. |
-| **Escribe** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (memes guardados) y `C:\Users\<you>\aGolden\aGoldenMeme\Settings` (borradores, Mis memes, Mis plantillas, favoritos, configuraciones, los modelos de IA una vez descargados, tu clave de Claude si la añades, encriptados). |
-| **Cambios en Windows** | Solo si activas *Iniciar con Windows*: una entrada en la lista de inicio de tu usuario (Administrador de tareas → Aplicaciones de inicio), que se elimina cuando lo desactivas. |
-| **Derechos de administrador** | Nunca se solicitan. |
+| **Lee** | Las imágenes que abres, pegas o sueltas. |
+| **Notas de aGoldenHub** | Mientras la aplicación se ejecuta, busca aproximadamente dos veces por segundo dos pequeños archivos de notas en su propia carpeta `Settings`: `quit.txt`, dejado por [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de actualizar, desinstalar o cerrar la aplicación, o por una segunda copia de esta aplicación cuando eliges su **Forzar cierre** (la copia abierta entonces se cierra de la forma normal), y `raise.txt`, dejado por aGoldenHub cuando haces clic en la aplicación allí mientras ya está abierta (sale al frente). La aplicación elimina la nota y no lee nada de ella; también elimina una nota residual al iniciar. Nada se envía a internet. |
+| **Escribe** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (memes guardados) y `C:\Users\<you>\aGolden\aGoldenMeme\Settings` (borradores, Mis memes, Mis plantillas, favoritos, Ajustes, los modelos de IA una vez descargados, tus claves de IA si agregas alguna, cifradas, y `logs`: la lista de errores propia de la aplicación). |
+| **Cambios en Windows** | Solo si activas *Iniciar con Windows*: una entrada en la lista de inicio de tu usuario (Administrador de tareas → Aplicaciones de inicio), eliminada cuando lo desactivas. |
+| **Permisos de administrador** | Nunca se solicitan. |
 
 ### Linux
 | | |
 |---|---|
-| **Lee** | Las imágenes que abres, pegas o sueltas. |
-| **Escribe** | `~/aGolden/aGoldenMeme/Settings` (borradores, Mis memes, Mis plantillas, favoritos, ajustes, los modelos de IA una vez descargados, tu clave de Claude si la añades, encriptados), y `~/aGolden/aGoldenMeme/Files` (memes guardados). Durante una actualización que elijas: el nuevo `.AppImage` se descarga junto al que estás ejecutando y lo reemplaza. |
-| **Cambios en tu sistema** | Solo si activas *Iniciar al iniciar sesión*: un archivo en `~/.config/autostart`, que se elimina al desactivarlo. |
-| **Derechos de administrador** | Nunca se solicitan. |
+| **Reads** | Las imágenes que abras, pegues o sueltes. |
+| **Writes** | `~/aGolden/aGoldenMeme/Settings` (borradores, Mis memes, Mis plantillas, favoritos, ajustes, los modelos de IA una vez descargados, tus claves de IA si añades alguna, cifradas, y `logs`: la lista de errores propia de la app), y `~/aGolden/aGoldenMeme/Files` (memes guardados). Mientras se instala una actualización que hayas elegido: el nuevo `.AppImage` se descarga junto al que estás ejecutando y se renombra sobre él. |
+| **Changes to your system** | Solo si activas *Start when I sign in*: un archivo en `~/.config/autostart`, que se elimina cuando lo desactivas. |
+| **Administrator rights** | Nunca se solicitan. |
 
 ### Android
 | | |
 |---|---|
-| **Lee** | Las imágenes que abres, pegas o compartes con la aplicación. |
+| **Lee** | Las imágenes que abras, pegues o compartas con la aplicación. |
 | **Escribe** | `Documents/aGoldenApps/aGoldenMeme` (memes guardados) y su propio almacenamiento privado. |
-| **Permisos** | Internet; instalar sus propias actualizaciones (Android pregunta). |
+| **Permisos** | Internet; instalar sus propias actualizaciones (Android lo solicitará). |
 
-## Lo que envía a través de internet
+## Lo que envía por internet
 
-**Por sí solo:** nada. Solo comprueba si hay actualizaciones cuando presionas *Buscar actualizaciones* (Windows y Linux; o al bajar en Android), o cada vez que se abre si activas *Buscar actualizaciones al abrir la app*. Nunca se instala solo: presionas Actualizar, a menos que actives *Instalar inmediatamente cuando presione Buscar actualizaciones* (entonces una comprobación que inicias instala lo que encuentra).
+**Por sí solo:** nada. Solo busca actualizaciones cuando pulsas *Buscar actualizaciones* (en Windows y Linux; o al deslizar hacia abajo en Android), o cada vez que se abre si activas *Buscar actualizaciones al abrir la app*. Nunca se instala por sí solo: pulsas *Actualizar*, a menos que actives *Instalar de inmediato al pulsar Buscar actualizaciones* (en cuyo caso, una comprobación que inicies instala lo que encuentre).
 
-- **En Windows,** el corrector ortográfico integrado está desactivado, por lo que no se descarga ningún diccionario de ortografía cuando se abre la app.
+- **En Windows,** el corrector ortográfico integrado está desactivado, por lo que no se descarga ningún diccionario de ortografía al abrir la app.
 
-Todo lo demás ocurre solo cuando usas la función:
+Todo lo demás solo ocurre cuando usas la función:
 
-- **Plantillas (desactivadas hasta que las actives):** `api.imgflip.com`, `i.imgflip.com`, `imgflip.com`: la lista popular y las imágenes con *Mostrar las plantillas populares*, y las plantillas relacionadas en el editor con *Mostrar plantillas relacionadas en el editor*. Nada de lo tuyo se envía.
-- **✨ Pregúntale a Claude, "Más como esto" (opcional, desactivado por defecto):** lo que escribiste y pequeñas copias de las imágenes de las plantillas a `api.anthropic.com`, con tu propia clave API de Claude.
-- **✂️ Borrar y recortar:** la primera vez, la app pregunta *"Esto descarga aproximadamente 72 MB una vez, desde huggingface.co. ¿Continuar?"*. Solo después de **Descargar** obtiene el removedor de fondo *briaai/RMBG-1.4* (aproximadamente 44 MB) y el borrador *MI-GAN* (aproximadamente 28 MB) de `huggingface.co` (servido desde su host de archivos `us.aws.cdn.hf.co`), los guarda y nunca vuelve a preguntar. **Cancelar** no descarga nada. El motor de IA en sí (ONNX Runtime Web) está integrado en la app. Tus imágenes permanecen en tu dispositivo.
-- **🔍 Copia más nítida:** solo cuando la presionas: **tu imagen** (una copia de hasta 1400 px) va solo a los motores de búsqueda que marcaste en Configuración (Yandex, Google Lens, Bing, TinEye (a través de su dirección de resultados, `tineye.com/api/v1/result_json/`), SauceNAO, IQDB; ninguno está marcado al principio). Luego se abren y descargan las páginas y las imágenes que encuentran para compararlas con la tuya.
-- **Comprobaciones de actualización:** `github.com`: donde apunta la dirección de "la última versión" de este repositorio (es decir, la última versión), y el enlace de descarga directa del archivo cuando presionas Actualizar. GitHub no cuenta ninguno de los dos para su límite por hora; si alguna vez dice "demasiados", la app te indica cuándo volver a intentarlo.
+- **Plantillas (apagado hasta que las actives):** `api.imgflip.com`, `i.imgflip.com`, `imgflip.com`: la lista popular y las imágenes con *Mostrar las plantillas populares*, y las plantillas relacionadas en el editor con *Mostrar plantillas relacionadas en el editor*. No se envía nada tuyo.
+- **La IA que elijas** (Ajustes → IA/Internet, empieza en Apagado), solo para **✨ Preguntar a la IA**, "Más como esto" y *Usar IA para "Más como esto" y plantillas relacionadas*: lo que escribiste y copias pequeñas de las imágenes de las plantillas, con tu clave. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Otro servicio:** la dirección que escribiste; **En este PC (Ollama):** `127.0.0.1:11434`, que nunca sale de tu ordenador.
+- **WebDAV / Nextcloud**, solo si activaste la copia de seguridad con un lugar WebDAV y el Internet está encendido: la copia de seguridad, a la dirección que escribiste.
+- **✂️ Borrar y recortar:** la primera vez, la app pregunta *"Esto descarga unos 72 MB una vez, desde huggingface.co. ¿Continuar?"*. Solo después de **Descargar** obtiene el eliminador de fondo *briaai/RMBG-1.4* (unos 44 MB) y el borrador *MI-GAN* (unos 28 MB) desde `huggingface.co` (servido desde su host de archivos `us.aws.cdn.hf.co`), los conserva y nunca vuelve a preguntar. **Cancelar** no descarga nada. El propio motor de IA (ONNX Runtime Web) está integrado en la app. Tus imágenes se quedan en tu dispositivo.
+- **🔍 Copia más nítida:** solo cuando la presionas: **tu imagen** (una copia de hasta 1400 px) va solo a los motores de búsqueda que marcaste en Ajustes (Yandex, Google Lens, Bing, TinEye (a través de su dirección de resultados, `tineye.com/api/v1/result_json/`), SauceNAO, IQDB; ninguno está marcado al principio). Las páginas e imágenes que encuentran se abren y descargan después para compararlas con las tuyas.
+- **Comprobaciones de actualización:** `github.com`: donde apunta la dirección de "última versión" de este repositorio (que es la versión más reciente), y el enlace de descarga directa del archivo cuando presionas Actualizar. GitHub no cuenta ninguno de los dos contra su límite horario; si alguna vez dice "demasiadas", la app te indica la hora para reintentar.
 
-- **La tarjeta y la barra de aGoldenHub** (Configuración → aGoldenHub): la tarjeta muestra una de las otras aplicaciones públicas de aGolden, con un enlace a
-  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Mostrar la barra de aGoldenHub en la parte inferior de la aplicación** (desactivada por defecto) añade una barra que recorre todas ellas. Ambos son
-  simples enlaces: no se carga ni se envía nada hasta que hagas clic en uno.
+- **La tarjeta y la barra de aGoldenHub** (Ajustes → aGoldenHub): la tarjeta muestra una de las otras apps públicas de aGolden, con un enlace a
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Mostrar la barra de aGoldenHub en la parte inferior de la app** (apagada al principio) añade una barra que recorre las apps. Ambas son
+  enlaces simples: no se carga ni se envía nada hasta que hagas clic en uno.
 
-Esa es la lista completa de direcciones en el código. No hay cuenta, no hay anuncios, no hay analíticas y no hay servidor de registro. Una clave de API de Claude, si añades una, se queda en tu dispositivo y va solo a `api.anthropic.com` (cada respuesta cuesta unos céntimos en tu propia cuenta de Consola de Claude). 🚀
+Esta es la lista completa de direcciones en el código. No hay cuenta, no hay anuncios, no hay analítica y no hay servidor de registros. Una clave de IA, si la agregas, permanece en tu dispositivo y solo se envía a la IA a la que pertenece.
 
-## Ventanas emergentes y ventanas de comando
+## Ventanas emergentes y ventanas de comandos
 
-Cada pregunta y mensaje es una ventana emergente propia de la app, con su propia apariencia. Una ventana de comando solo aparece en dos casos, y una ventana emergente dentro de la app lo indica primero, junto con lo que hace: durante la instalación de una actualización (**Actualizar a v…**, **Forzar actualización** o **Instalar inmediatamente al pulsar Comprobar actualizaciones**: el símbolo del sistema propio de Windows espera a que la app se cierre, coloca la nueva versión en lugar del .exe antiguo, abre la app de nuevo y se cierra a sí mismo), y para **Restablecer la app** / **Desinstalar** en la Zona de peligro (finaliza la tarea una vez que la app se ha cerrado).
+Every question and message is the app's own pop-up, in its own look. A command window shows only in two cases, and an in-app pop-up says so first, with what it does: while an update installs (**Update to v…**, **Force update**, or **Install right away when I press Check for updates**: Windows' own command prompt waits for the app to close, puts the new version in place of the old .exe, opens the app again and closes itself), and for **Reset the app** / **Uninstall** in the Danger zone (it finishes the job once the app has closed).
 
-**Cerrar forzadamente** (ofrecido al abrir una segunda copia mientras una ya está abierta): si la copia abierta se ejecuta como administrador y Windows se niega a cerrarla, aparece una ventana emergente que lo indica y pregunta primero. Solo después de **Sí** la app inicia Windows PowerShell una vez, sin ventana, para pedir a Windows derechos de administrador (Windows muestra su propia pregunta) y cerrar esa copia; no se ejecuta nada más. **No** deja todo como está.
+**Forzar cierre** (se ofrece al abrir una segunda copia cuando ya hay una abierta): si la copia abierta se ejecuta como administrador y Windows se niega a cerrarla, una ventana emergente lo indica y pregunta primero. Solo después de **Sí** la aplicación inicia Windows PowerShell una vez, sin ventana, para pedir a Windows permisos de administrador (Windows muestra su propia pregunta) y cerrar esa copia; no se ejecuta nada más. **No** deja todo como está.
 
-La pregunta **¿Salir…?** (mostrada cuando **Preguntar antes de salir** está activada) tiene una casilla **No volver a preguntar**: marcarla y pulsar **Salir** desactiva **Preguntar antes de salir**, y Configuración la vuelve a activar. Ninguna otra ventana emergente tiene dicha casilla; la Zona de peligro y cualquier cosa que mueva o elimine archivos pregunta cada vez.
+The **Quit …?** question (shown when **Ask before quitting** is on) has a **Don't ask again** box: ticking it and pressing **Quit** turns **Ask before quitting** off, and Ajustes turns it back on. No other pop-up has such a box; the Danger zone and anything that moves or deletes files ask every time.
 
-## Comprobarlo por ti mismo
+## Compruébalo tú mismo
 
 - **El código:** todo lo que ejecuta la app está en este repositorio (`desktop/` y `web/` para Windows y Linux, `android/` para Android).
-- **Construido por GitHub:** cada lanzamiento se realiza con GitHub Actions a partir de este código ([`.github/workflows/build.yml`](.github/workflows/build.yml)), en las propias máquinas de GitHub; nada se sube manualmente. Cada lanzamiento nombra el commit y enlaza al build exacto.
-- **Atestaciones firmadas:** GitHub firma un registro de qué build creó cada archivo. Con el [GitHub CLI](https://cli.github.com):
+- **Compilado por GitHub:** cada versión se genera mediante GitHub Actions a partir de este código ([`.github/workflows/build.yml`](.github/workflows/build.yml)), en las propias máquinas de GitHub; nada se sube manualmente. Cada versión indica el commit y enlaza a la compilación exacta.
+- **Atestaciones firmadas:** GitHub firma un registro de qué compilación generó cada archivo. Con la [GitHub CLI](https://cli.github.com):
 
   ```
   gh attestation verify aGoldenMeme.exe -R SirGoldenTaco/agoldenmeme-public
@@ -162,10 +168,10 @@ La pregunta **¿Salir…?** (mostrada cuando **Preguntar antes de salir** está 
   gh attestation verify aGoldenMeme.AppImage -R SirGoldenTaco/agoldenmeme-public
   ```
 
-- **SHA-256 y VirusTotal:** cada lanzamiento lista el SHA-256 de cada archivo y enlaza a su escaneo en VirusTotal (aproximadamente 70 motores antivirus).
-- **Sin servidor de registro:** la aplicación no tiene ninguna dirección a la que enviar registros o informes.
-- **La clave de firma de Android** pertenece únicamente a las ediciones públicas de aGolden; el nombre de su certificado no corresponde a ninguna persona (`CN=aGolden public edition`).
-- **Compílalo tú mismo:** bifurca el repositorio y ejecuta el flujo de trabajo *Build apps*, o en tu PC:
+- **SHA-256 y VirusTotal:** cada versión lista el SHA-256 de cada archivo y enlaza su análisis de VirusTotal (aproximadamente 70 motores antivirus).
+- **Sin servidor de registros:** la aplicación no tiene ninguna dirección a la que enviar registros o informes.
+- **La clave de firma de Android** pertenece únicamente a las ediciones públicas de aGolden; su certificado no nombra a ninguna persona (`CN=aGolden public edition`).
+- **Compílalo tú mismo:** haz un fork del repositorio y ejecuta el flujo de trabajo *Build apps*, o en tu PC:
 
   Windows (Node.js 22):
 
@@ -176,7 +182,7 @@ La pregunta **¿Salir…?** (mostrada cuando **Preguntar antes de salir** está 
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -185,57 +191,57 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   cd android
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Eliminarlo
 
-> ⚠️ **Restablecer la app** y **Desinstalar** no se pueden deshacer: borran tus borradores, **Mis memes**, **Mis plantillas**, favoritos, los modelos de IA descargados y su configuración, junto con tu clave de Claude. **Los archivos que guardaste permanecen** a menos que marques la casilla de abajo.
+> ⚠️ **Reset the app** y **Uninstall** no se pueden deshacer: eliminan tus borradores, **Mis memes**, **Mis plantillas**, los favoritos, los modelos de IA descargados y sus ajustes, junto con tus claves de IA y su registro de errores. **Los archivos que guardaste permanecen** a menos que marques la casilla de abajo, y también lo hacen las copias de Backup (`Backups`, y los lugares que elegiste): elimínalos tú mismo si quieres que desaparezcan.
 
-**Desde la app:** Configuración → **Zona de peligro** (rojo oscuro, plegada hasta que la abras). Pulsa un botón 3 veces, luego la app
-te pregunta una vez más y muestra exactamente qué se va y qué permanece; nada ocurre a menos que digas Sí.
+**Desde la app:** Ajustes → **Danger zone** (rojo oscuro, plegado hasta que lo abras). Presiona un botón 3 veces, luego la app
+pregunta una vez más y muestra exactamente qué se va y qué se queda; no pasa nada a menos que digas Sí.
 
-- **Restablecer la app** vacía su carpeta `Settings` y la abre de nuevo.
-- **Desinstalar** elimina sus carpetas `Settings` y `bin`, sus accesos directos y al inicio con Windows (Linux: al iniciar sesión), luego te
-  indica dónde está el .exe (también se elimina solo si está dentro de la carpeta de la app; de lo contrario, elimínalo tú mismo).
-  **Los memes que guardaste permanecen**, a menos que marques **También eliminar mis archivos guardados (N archivos, X MB)** (desmarcada por defecto). Una carpeta que
-  elegiste tú siempre permanece. La carpeta de la app solo se elimina si no queda nada en ella.
+- **Reset the app** vacía su carpeta `Settings` y la abre de nuevo.
+- **Uninstall** elimina sus carpetas `Settings` y `bin`, sus accesos directos y el inicio con Windows (Linux: al iniciar sesión), luego te indica
+  dónde está el .exe (se elimina también solo cuando está dentro de la carpeta de la app; de lo contrario, elimínalo tú mismo).
+  **Los memes que guardaste permanecen**, a menos que marques **Also delete my saved files (N files, X MB)** (desmarcado al principio). Una carpeta que
+  elegiste tú mismo siempre permanece. La carpeta de la app se elimina solo si no queda nada en ella.
 
 **Manualmente:**
 
-**Windows:** Cierra la app (también desde la bandeja del sistema) y elimina `aGoldenMeme.exe` donde lo hayas puesto, luego `C:\Users\<you>\aGolden\aGoldenMeme`
-(su carpeta `Files` contiene lo que guardaste: consérvala si la quieres). Si activaste *Iniciar con Windows*, desactívala primero.
+**Windows:** Ciérrala (también desde la bandeja) y elimina `aGoldenMeme.exe` donde lo hayas puesto, luego `C:\Users\<you>\aGolden\aGoldenMeme`
+(su carpeta `Files` contiene lo que guardaste: consérvala si la quieres). Si activaste *Start with Windows*, desactívalo primero.
 
-**Linux:** Cierra la app (también desde la bandeja del sistema) y elimina `aGoldenMeme.AppImage`, luego `~/aGolden/aGoldenMeme`. Si activaste *Iniciar al iniciar sesión*,
-desactívala primero (o elimina su archivo en `~/.config/autostart`). Una clave guardada en tu llavero del sistema permanece allí hasta que la elimines
-con la app de llavero de tu escritorio.
+**Linux:** Ciérrala (también desde la bandeja) y elimina `aGoldenMeme.AppImage`, luego `~/aGolden/aGoldenMeme`. Si activaste *Start when I sign in*,
+desactívalo primero (o elimina su archivo en `~/.config/autostart`). Una clave guardada en tu anillo de claves del sistema permanece allí hasta que la elimines
+con la app de anillo de claves de tu escritorio.
 
-**Android:** Configuración → Zona de peligro → **Desinstalar** (con la misma casilla: cuando está marcada, tus archivos guardados en
-`Documents/aGoldenApps/aGoldenMeme` se eliminan inmediatamente, incluso si luego cancelas la desinstalación propia de Android), o desinstálala
-como cualquier app (mantén pulsado su icono → Desinstalar): su configuración y claves se eliminan con ella; los archivos que guardaste en
+**Android:** Ajustes → Danger zone → **Uninstall** (con la misma casilla: cuando está marcada, tus archivos guardados en
+`Documents/aGoldenApps/aGoldenMeme` se eliminan de inmediato, incluso si luego cancelas la desinstalación propia de Android), o desinstálala
+como cualquier app (mantén pulsado su icono → Uninstall): sus ajustes y claves se van con ella; los archivos que guardaste en
 `Documents/aGoldenApps/aGoldenMeme` permanecen.
 
-## Notes
+## Notas
 
-- Windows 10 / 11 (64 bits), Linux (64 bits) y Android 10 o superior.
-- Las plantillas populares son imágenes de otras personas, mostradas desde imgflip.com; respeta sus derechos al compartirlas.
+- Windows 10 / 11 (64 bits), Linux (64 bits) y Android 10 o más reciente.
+- Las plantillas populares son fotos de otras personas, mostradas desde imgflip.com; respeta sus derechos al compartirlas.
 - Las fuentes en `web/fonts` son fuentes abiertas (Licencia de Fuente Abierta SIL, ver `web/fonts/LICENSES.txt`).
 - El motor de IA en `web/ort` es ONNX Runtime Web (licencia MIT, ver [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)).
-- Un proyecto personal, proporcionado tal cual, sin garantía.
-- ¿Encontraste un error? [Abrir un problema](../../issues/new/choose) (evita incluir información personal). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md).
+- Un proyecto de aficionado, proporcionado tal cual, sin garantía.
+- ¿Encontraste un error? [Abre un problema](../../issues/new/choose) (no incluyas detalles personales). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md).
 
-## ¿Qué ha cambiado
+## Qué cambió
 
-Consulta [CHANGELOG.md](CHANGELOG.md). Cada lanzamiento también enumera los archivos modificados desde el anterior, con un enlace a la comparación línea por línea.
+Consulta [CHANGELOG.md](CHANGELOG.md). Cada versión también enumera los archivos modificados desde la anterior, con un enlace a la comparación línea por línea.
 
-## Licence
+## Licencia
 
 [MIT](LICENSE).
 
-## About
+## Acerca de
 
-Crea memes en Windows, Linux y Android, al estilo del generador de imgflip: plantillas, texto, imágenes, dibujo. Sin cuenta, sin seguimiento.
+Crea memes en Windows, Linux y Android, con el estilo del generador de imgflip: plantillas, texto, imágenes, dibujo. Sin cuenta, sin seguimiento.

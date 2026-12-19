@@ -34,24 +34,30 @@ time: a menu you can fold, with a search box, each language written in its own n
 
 ## First start
 
-The first time you open it (and once after an update), a short **Start setup** goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
+The first time you open it (and once after an update), a short **Start setup** goes through every setting: a path of steps you can jump along, each step's settings as large cards with what you changed and **Undo**, Back and Next always in view. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
 
 ## What it does
 
 - **Start from anything:** a popular template (or 🎲 Random; the popular templates come from imgflip.com and are off until you turn on *Show the popular templates*), your own picture, a pasted or shared picture, a blank canvas (square, wide, tall or story, white or black) or a **Collage**. Keep any picture as one of **My templates**; ★ favorites.
-- **Find templates:** search by name, or describe the meme and **✨ Ask Claude** (optional, with your own Claude API key).
-- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
+- **Find templates:** search by name, or describe the meme and **✨ Ask AI** (optional, with the AI you pick in Settings → AI/Internet).
+- **AI and Internet stay off until you want them.** Settings → **AI/Internet**: **Who answers ✨** starts at **Off** (no ✨ button anywhere, nothing ever sent to an AI) and **Internet** starts off (while it is off, the popular templates, imgflip search and related templates, 🔍 Sharper copy and the first download of the eraser and background remover don't go online, and the app says why; update checks have their own switches). AI choices: **Claude** (your own key), **OpenRouter** (your own key), **Other service** (an OpenAI-compatible address and key you type) or **On this PC (Ollama)**, where nothing leaves your computer. Tick several and each ✨ asks which one answers.
 - **Text boxes:** drag to move, drag a corner or side to resize, the round handle to turn; the text shrinks to fit. Per box: font, colour, outline, ALL CAPS, shadow, alignment, see-through.
-- **More tools:** **+ Picture**, **Draw**, **Space** (an empty strip around the picture), **Turn** and mirror, undo / redo, zoom.
+- **More tools:** **+ Picture**, **Draw**, **Space** (an empty strip around the picture), **Turn** and mirror, **✂ Crop** (drag a frame, or pick Free, 1:1, 4:3, 16:9 or 9:16; **Cut off plain edges** trims empty borders), undo / redo, zoom.
 - **✂️ Erase & cut out:** remove the background or erase things, with two small open AI models that run **on your device**. The first time, the app asks before it downloads them (see *What it sends*); **Cancel** downloads nothing.
 - **🔍 Sharper copy:** finds the biggest, sharpest copy of your picture on the web, through the reverse image search engines you choose. None is ticked until you pick them (see *What it sends*). If an engine refuses the search, asks for a robot check or can't be reached, the app says so (for example *"TinEye refused the search (error 405)"*), never "nothing found".
 - **Out:** **⧉ New version**, **Save** (PNG or JPG), **Copy** (Windows and Linux), **Share** (Android).
-- **Drafts:** every change is kept, so an unfinished meme comes back after closing. Saved memes stay in **My memes**, ready to change again.
+- **Drafts:** every change is kept, so an unfinished meme comes back after closing. Saved memes stay in **My memes** (on a computer: a table with a big preview), ready to change again. Press a picture preview to see it bigger.
+- **Open a picture from outside:** open a picture with aGoldenMeme (or drop it on the .exe), also while the app is already open.
+- **On a computer:** templates on the left, the meme in the middle, the text boxes on the right. The tabs sit in the top row, with Settings and Check for updates on the right; with big text the top row stays one row (the app's own things shorten first, then Check for updates and Settings become icons).
+- **Settings:** on a wide window every group is a card, in 2 or 3 columns, with one search on top (it also finds near matches), and Updates and the Danger zone across the bottom. **Where the app is** shows the .exe (AppImage) with **Show** and **Move…** (Start with Windows and the shortcuts follow it).
+- **Backup (optional, off):** the save icon next to Settings. A copy of the app's settings (your keys only in a copy locked with a password) goes to the places you pick: **a folder** (OneDrive, Google Drive or Dropbox folders work too), **a USB key** (copied when it's plugged in) or **WebDAV / Nextcloud** (only while Internet is on), each change, once a day or only when you press. **Lock with a password** encrypts the copy (AES-256-GCM, key from your password with scrypt); **Compare** shows what differs, and bringing a copy back only writes the app's own setting names.
+- **Logs:** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB, one older file kept; Reset empties it). Nothing is sent. **Export my logs** saves a copy with personal details taken out first (your user name, this computer's name, your home folder, e-mail and internet addresses, keys) and shows it before you save it.
+- **Touch screens:** swipe left or right to change tabs (on Android also along the tab bar at the bottom).
 - **Updates:** *Check for updates* (Android: pull down); installed only when you press Update. *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
 - **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
 **Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
-Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes and the template suggestions start off too.
+Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes, the template suggestions and the "Made with" link start off too. **Settings → AI/Internet:** **Internet** starts off and **Who answers ✨** starts at **Off**. **Backup** is off. Logs are kept on this computer only.
 
 ## Download and run
 
@@ -78,7 +84,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 ## Where it keeps things
 
 - **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenMeme`:
-  `Settings` (drafts, My memes, My templates, favorites, its settings, the AI models once downloaded, your Claude key if you add one), `Files` (your saved memes, unless you pick another folder) and, if the app needs a helper program, `bin` (checked against its
+  `Settings` (drafts, My memes, My templates, favorites, its settings, the AI models once downloaded, your AI keys if you add any, `logs` with the app's own error list), `Files` (your saved memes, unless you pick another folder) and, if the app needs a helper program, `bin` (checked against its
   SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
   on a shared PC has its own.
 - **Linux:** the same, in `~/aGolden/aGoldenMeme`.
@@ -88,11 +94,11 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 - **Coming from an earlier version:** its settings are moved here once from `%APPDATA%\aGoldenMeme` (Linux `~/.config/aGoldenMeme`);
   the old folder is removed only after the copy is checked. A files folder an earlier version used that still holds
   files keeps being used (nothing moves by itself).
-- **Keys (your Claude API key) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
+- **Keys and passwords (your AI keys, and the WebDAV and Backup passwords) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
   system keyring (without a keyring: only while the app runs, so you enter it again next time), on Android in the Android Keystore.
   One an earlier version kept in plain text is encrypted the first time it's read.
 
-**Settings → Saving → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+**Settings → Saving → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **Where the app is** shows where the app itself is, with **Show** and **Move…**.
 
 ## What it touches on your PC
 
@@ -101,7 +107,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
 | **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
-| **Writes** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (saved memes) and `C:\Users\<you>\aGolden\aGoldenMeme\Settings` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one, encrypted). |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (saved memes) and `C:\Users\<you>\aGolden\aGoldenMeme\Settings` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your AI keys if you add any, encrypted, and `logs`: the app's own error list). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -109,7 +115,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 | | |
 |---|---|
 | **Reads** | The pictures you open, paste or drop in. |
-| **Writes** | `~/aGolden/aGoldenMeme/Settings` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your Claude key if you add one, encrypted), and `~/aGolden/aGoldenMeme/Files` (saved memes). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/aGolden/aGoldenMeme/Settings` (drafts, My memes, My templates, favorites, settings, the AI models once downloaded, your AI keys if you add any, encrypted, and `logs`: the app's own error list), and `~/aGolden/aGoldenMeme/Files` (saved memes). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -129,7 +135,8 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 Everything else happens only when you use the feature:
 
 - **Templates (off until you turn them on):** `api.imgflip.com`, `i.imgflip.com`, `imgflip.com`: the popular list and pictures with *Show the popular templates*, and related templates in the editor with *Show related templates in the editor*. Nothing of yours is sent.
-- **✨ Ask Claude, "More like this" (optional, off by default):** what you typed and small copies of template pictures to `api.anthropic.com`, with your own Claude API key.
+- **The AI you pick** (Settings → AI/Internet, starts at Off), only for **✨ Ask AI**, "More like this" and *Use AI for "More like this" and related templates*: what you typed and small copies of template pictures, with your key. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Other service:** the address you typed; **On this PC (Ollama):** `127.0.0.1:11434`, which never leaves your computer.
+- **WebDAV / Nextcloud**, only if you turned on Backup with a WebDAV place and Internet is on: the backup copy, to the address you typed.
 - **✂️ Erase & cut out:** the first time, the app asks *"This downloads about 72 MB once, from huggingface.co. Continue?"*. Only after **Download** it gets the background remover *briaai/RMBG-1.4* (about 44 MB) and the eraser *MI-GAN* (about 28 MB) from `huggingface.co` (served from its file host `us.aws.cdn.hf.co`), keeps them, and never asks again. **Cancel** downloads nothing. The AI engine itself (ONNX Runtime Web) is built into the app. Your pictures stay on your device.
 - **🔍 Sharper copy:** only when you press it: **your picture** (a copy up to 1400 px) goes only to the search engines you ticked in Settings (Yandex, Google Lens, Bing, TinEye (through its results address, `tineye.com/api/v1/result_json/`), SauceNAO, IQDB; none is ticked at first). The pages and pictures they find are then opened and downloaded to compare with yours.
 - **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you press Update. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
@@ -138,7 +145,7 @@ Everything else happens only when you use the feature:
   [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (off at first) adds a bar that goes through them. Both are
   plain links: nothing is loaded or sent until you click one.
 
-That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each answer costs a few cents on your own Claude Console account).
+That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. An AI key, if you add one, stays on your device and goes only to the AI it belongs to.
 
 ## Pop-ups and command windows
 
@@ -189,7 +196,7 @@ The **Quit …?** question (shown when **Ask before quitting** is on) has a **Do
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete your drafts, **My memes**, **My templates**, favorites, the downloaded AI models and its settings, with your Claude key. **Files you saved stay** unless you tick the box below.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete your drafts, **My memes**, **My templates**, favorites, the downloaded AI models and its settings, with your AI keys and its error log. **Files you saved stay** unless you tick the box below, and so do Backup's copies (`Backups`, and the places you picked): delete them yourself if you want them gone.
 
 **From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
 asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.

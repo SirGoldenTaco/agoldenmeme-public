@@ -26,22 +26,35 @@ async function blobToCanvas(blob, maxSide) {
    Your copy: ticked at first; public copies: not ticked (MADE_DEFAULT false). */
 const MADE = { app: "aGoldenMeme", link: "github.com/SirGoldenTaco/agoldenmeme-public" }, MADE_DEFAULT = false;
 const madeOn = () => { try { const v = localStorage.getItem("agMadeWith"); return v == null ? MADE_DEFAULT : v === "1"; } catch (e) { return MADE_DEFAULT; } };
-const madeSet = (on) => { try { localStorage.setItem("agMadeWith", on ? "1" : "0"); } catch (e) {} };
+const madeSet = (on) => { try { localStorage.setItem("agMadeWith", on ? "1" : "0"); } catch (e) {}      // Settings → Sharing and the tick box stay the same
+  const s = document.getElementById("sMadeWith"); if (s) s.checked = on; const bx = document.querySelector("#agMadeBox input"); if (bx) bx.checked = on; };
 const madeLine = () => "Made with " + MADE.app + " · " + MADE.link;
 const madeText = (t) => madeOn() ? String(t).replace(/\s+$/, "") + "\n\n" + madeLine() : t;
-/* the line in a small dark box in the bottom-right corner of a picture */
+/* the line on a small plate in the bottom-right corner of a picture, in the app's own look */
 async function madeStamp(blob, type) {
   if (!madeOn() || !blob || (blob.type && !/^image\/(png|jpeg|webp)$/.test(blob.type))) return blob;   // pictures only (an animated GIF or a video is left as it is)
   const bm = await createImageBitmap(blob), c = document.createElement("canvas"); c.width = bm.width; c.height = bm.height;
   const g = c.getContext("2d"); g.drawImage(bm, 0, 0);
-  const t = madeLine(); let fs = Math.max(10, Math.round(Math.min(c.width, c.height) * 0.022)), w;
-  const set = () => { g.font = "600 " + fs + "px system-ui,'Segoe UI',Roboto,sans-serif"; w = g.measureText(t).width; };
-  set(); while (w + fs * 2 > c.width && fs > 7) { fs--; set(); }
-  const pad = Math.round(fs * 0.45), x = c.width - w - pad * 3, y = c.height - fs - pad * 3;
-  g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(x, y, w + pad * 2, fs + pad * 2);
-  g.fillStyle = "rgba(255,255,255,.92)"; g.textBaseline = "top"; g.fillText(t, x + pad, y + pad + 1);
+  // In the app's own look (owner 12-09): a dark plate with a gold edge, the app's icon, its name in white and gold as in the
+  // top bar, then the link, dimmer.
+  const m = /^a(Golden)(.*)$/.exec(MADE.app), GOLD = "#e3b341", F = "system-ui,'Segoe UI',Roboto,sans-serif";
+  const parts = (fs) => [["Made with ", "500 " + fs + "px " + F, "rgba(255,255,255,.78)"]].concat(m ? [["a", "800 " + fs + "px " + F, "#fff"], [m[1], "800 " + fs + "px " + F, GOLD], [m[2], "800 " + fs + "px " + F, "#fff"]] : [[MADE.app, "800 " + fs + "px " + F, "#fff"]], [["  ·  ", "500 " + fs + "px " + F, "rgba(227,179,65,.75)"], [MADE.link, "500 " + Math.round(fs * 0.92) + "px " + F, "rgba(255,255,255,.72)"]]);
+  let fs = Math.max(10, Math.round(Math.min(c.width, c.height) * 0.024)), P, w;
+  const set = () => { P = parts(fs); w = 0; for (const p of P) { g.font = p[1]; p[3] = g.measureText(p[0]).width; w += p[3]; } };
+  set(); while (w + fs * 4 > c.width && fs > 7) { fs--; set(); }
+  // the app's icon from the top bar when the page has one; else a small gold-edged tile
+  let ic = null; try { const el = document.querySelector("#agname img, #agname svg"); if (el) { const src = el.tagName === "IMG" ? el.src : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(el)); const im = new Image(); im.src = src; await im.decode(); ic = im; } } catch (e) { ic = null; }
+  const pad = Math.round(fs * 0.55), isz = Math.round(fs * 1.35), gap = Math.round(fs * 0.45), h = isz + pad * 2, W = pad + isz + gap + w + pad * 1.4, mrg = Math.round(fs * 0.7);
+  const x = c.width - W - mrg, y = c.height - h - mrg, r = Math.round(h * 0.28);
+  const rr = (X, Y, Wd, Ht, R) => { g.beginPath(); g.moveTo(X + R, Y); g.arcTo(X + Wd, Y, X + Wd, Y + Ht, R); g.arcTo(X + Wd, Y + Ht, X, Y + Ht, R); g.arcTo(X, Y + Ht, X, Y, R); g.arcTo(X, Y, X + Wd, Y, R); g.closePath(); };
+  rr(x, y, W, h, r); g.fillStyle = "rgba(12,13,16,.86)"; g.fill(); g.lineWidth = Math.max(1, fs / 12); g.strokeStyle = "rgba(227,179,65,.85)"; g.stroke();
+  const ix = x + pad, iy = y + pad;
+  if (ic) { try { g.drawImage(ic, ix, iy, isz, isz); } catch (e) { ic = null; } }
+  if (!ic) { rr(ix, iy, isz, isz, isz * 0.24); g.fillStyle = "#1a150c"; g.fill(); g.lineWidth = Math.max(1, fs / 10); g.strokeStyle = GOLD; g.stroke(); g.fillStyle = GOLD; g.font = "800 " + Math.round(isz * 0.62) + "px " + F; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText("a", ix + isz / 2, iy + isz / 2 + 1); g.textAlign = "left"; }
+  let tx = ix + isz + gap; g.textBaseline = "middle"; g.textAlign = "left";
+  for (const p of P) { g.font = p[1]; g.fillStyle = p[2]; g.fillText(p[0], tx, y + h / 2 + 1); tx += p[3]; }
   const out = type || blob.type || "image/png";
-  return await new Promise((r) => c.toBlob((b) => r(b || blob), out, 0.92));
+  return await new Promise((r2) => c.toBlob((b) => r2(b || blob), out, 0.92));
 }
 /* the tick box, put after a row of share buttons */
 function madeBox(after) {
@@ -114,7 +127,7 @@ function defaultBoxes(n) {
 const snap = () => ({ base: P.base, layers: JSON.parse(JSON.stringify(P.layers)) });
 function push() { undo.push(snap()); if (undo.length > 80) undo.shift(); redo = []; touch(); }
 function touch() { dirty = true; draftSoon(); keepSoon(); edButtons(); }
-function restore(s) { P.base = s.base; P.layers = s.layers; P.sel = -1; openStyle = null; fit(); drawBoxes(); draw(); touch(); }
+function restore(s) { P.base = s.base; P.layers = s.layers; P.sel = -1; openStyle = null; if (tool === "crop") { CR = { x: 0, y: 0, w: W(), h: H() }; cropRatio = 0; drawCropOpts(); } fit(); drawBoxes(); draw(); touch(); }
 function edButtons() { $("eUndo").disabled = !undo.length; $("eRedo").disabled = !redo.length; }
 
 /* ------------------------------------------------------------------ drawing */
@@ -135,7 +148,7 @@ function setRender(k) { RK = k; cv.width = Math.round(W() * k); cv.height = Math
 function fit() {
   // as large as fits: the stage is sticky, so it never takes more than about half of a phone screen
   // wide windows: the picture has the whole left side to itself (the editing column is on the right)
-  const st0 = $("edStage"), wide = innerWidth >= 900 && st0.clientHeight > 100;
+  const st0 = $("edStage"), wide = innerWidth / (parseFloat(document.documentElement.style.zoom) || 1) >= 900 && st0.clientHeight > 100;
   const availW = wide ? st0.clientWidth - 20 : Math.min(document.documentElement.clientWidth - 20, 1100), availH = wide ? st0.clientHeight - 20 : Math.max(180, innerHeight * (innerWidth < 700 ? 0.46 : 0.62));
   const k = Math.min(availW / W(), availH / H(), wide ? 4 : 1.6);
   const cw = Math.round(W() * k * Z), ch = Math.round(H() * k * Z);
@@ -163,7 +176,7 @@ function zoomStep(d, cx, cy) {
   if (d > 0 && ZSTEPS[i] <= Z + 0.001) i++; else if (d < 0 && ZSTEPS[i] >= Z - 0.001) i--;
   zoomTo(ZSTEPS[Math.max(0, Math.min(ZSTEPS.length - 1, i))], cx, cy);
 }
-const editing = () => !!P && !$("editor").hidden;
+const editing = () => !!P && !$("editor").hidden && !$("editor").classList.contains("away");
 // while a meme is open, the zoom keys and Ctrl + wheel zoom the picture instead of changing the text size
 window.agZoomWheel = (e) => { if (!editing()) return false; zoomTo(Z * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); return true; };
 // the wheel alone zooms too, right where the pointer is, when the picture has its own side of the window (wide windows)
@@ -249,6 +262,7 @@ function draw(forExport) {
   g.clearRect(0, 0, W(), H()); g.drawImage(P.base, 0, 0);
   for (const L of P.layers) if (!(forExport && L.mask)) drawLayer(L);      // erase marks never go into the meme
   if (forExport) return;
+  if (tool === "crop" && CR) { drawCrop(); return; }
   const s = scale();
   // empty text boxes show where they are
   P.layers.forEach((L, i) => {
@@ -290,6 +304,7 @@ function start(e) {
   try { cv.setPointerCapture(e.pointerId); } catch (x) {}
   if (tool === "draw") { push(); const L = { t: "pen", id: uid(), pts: [[p.x, p.y]], color: pen.color, size: pen.size }; P.layers.push(L); drag = { type: "pen", L }; draw(); return; }
   if (tool === "erase" && eraseMode === "wand") { wandAt(p); return; }
+  if (tool === "crop") { cropStart(p); return; }
   if (tool === "erase") { const L = { t: "pen", mask: true, id: uid(), pts: [[p.x, p.y]], color: "rgba(255,59,48,.55)", size: eraseSize }; P.layers.push(L); drag = { type: "pen", L }; draw(); return; }
   const S = P.layers[P.sel];
   if (S && S.t !== "pen") {
@@ -308,6 +323,7 @@ function move(e) {
   if (!drag) return;
   const p = pos(e), L = drag.L, f = drag.from;
   if (drag.type === "pen") { L.pts.push([p.x, p.y]); draw(); return; }
+  if (drag.type === "crop") { cropDrag(p); const z = $("cropSize"); if (z) z.textContent = Math.round(CR.w) + " × " + Math.round(CR.h) + " px"; return; }
   if (!drag.moved) { if (Math.hypot(p.x - drag.at.x, p.y - drag.at.y) < 3 * scale()) return; push(); drag.moved = true; }
   if (drag.type === "move") {
     L.x = f.x + p.x - drag.at.x; L.y = f.y + p.y - drag.at.y;
@@ -478,13 +494,16 @@ function drawBoxes() {
 function setTool(t) {
   tool = tool === t ? "" : t;
   if (tool !== "erase" && P && P.layers.some((L) => L.mask)) { P.layers = P.layers.filter((L) => !L.mask); draw(); }      // leaving the eraser drops unused marks
-  for (const [id, k] of [["tDraw", "draw"], ["tSpace", "space"], ["tTurn", "turn"], ["tBig", "big"], ["tErase", "erase"]]) $(id).classList.toggle("on", tool === k);
-  $("drawOpts").hidden = tool !== "draw"; $("spaceOpts").hidden = tool !== "space"; $("turnOpts").hidden = tool !== "turn"; $("bigOpts").hidden = tool !== "big"; $("eraseOpts").hidden = tool !== "erase";
+  const was = cropWas; cropWas = tool === "crop";
+  for (const [id, k] of [["tDraw", "draw"], ["tSpace", "space"], ["tTurn", "turn"], ["tCrop", "crop"], ["tBig", "big"], ["tErase", "erase"]]) $(id).classList.toggle("on", tool === k);
+  $("drawOpts").hidden = tool !== "draw"; $("spaceOpts").hidden = tool !== "space"; $("turnOpts").hidden = tool !== "turn"; $("cropOpts").hidden = tool !== "crop"; $("bigOpts").hidden = tool !== "big"; $("eraseOpts").hidden = tool !== "erase";
   cv.style.cursor = tool === "draw" || tool === "erase" ? "crosshair" : "default";
   if (tool === "erase") { const L0 = P.layers[P.sel]; eraseTarget = L0 && L0.t === "img" ? L0.id : ""; select(-1); drawEraseOpts(); draw(); }
   if (tool === "draw") { select(-1); drawDrawOpts(); draw(); }
   if (tool === "space") drawSpaceOpts();
   if (tool === "turn") drawTurnOpts();
+  if (tool === "crop") { CR = { x: 0, y: 0, w: W(), h: H() }; cropRatio = 0; cropMsg = ""; select(-1); drawCropOpts(); draw(); }
+  else if (was && P) draw();                      // the crop frame goes away
   if (tool === "big") bigOpen();
 }
 function drawDrawOpts() {
@@ -544,6 +563,103 @@ function drawTurnOpts() {
   for (const [how, label] of [["left", "↺ Turn left"], ["right", "↻ Turn right"], ["flip", "⇋ Mirror"]]) { const x = el("button", "", label); x.type = "button"; x.onclick = () => turnBase(how); c.appendChild(x); }
   b.appendChild(c);
 }
+/* ---- Crop: a frame on the picture (drag its corners or sides, drag inside to move it, drag outside for a new one) */
+let CR = null, cropRatio = 0, cropMsg = "", cropWas = false;
+const CROP_SHAPES = [[0, "Free"], [1, "1:1"], [4 / 3, "4:3"], [16 / 9, "16:9"], [9 / 16, "9:16"]];
+function cropShape(r) {                              // the biggest frame of that shape around the current frame's middle
+  cropRatio = r; if (!r) return;
+  const cx = CR.x + CR.w / 2, cy = CR.y + CR.h / 2;
+  let w = CR.w, h = w / r; if (h > CR.h) { h = CR.h; w = h * r; }
+  if (w < 16) { w = Math.min(W(), H() * r); h = w / r; }
+  CR = cropFit({ x: cx - w / 2, y: cy - h / 2, w, h });
+}
+function cropFit(c) {                                // keeps the frame on the picture (and its shape, by shrinking)
+  let { x, y, w, h } = c;
+  if (w > W()) { const k = W() / w; w *= k; h *= k; } if (h > H()) { const k = H() / h; w *= k; h *= k; }
+  x = Math.max(0, Math.min(W() - w, x)); y = Math.max(0, Math.min(H() - h, y));
+  return { x, y, w, h };
+}
+function cropDrag(p) {
+  const d = drag, f = d.from, dx = p.x - d.at.x, dy = p.y - d.at.y, min = Math.max(8, 24 * scale());
+  if (d.h === "move") { CR = cropFit({ x: f.x + dx, y: f.y + dy, w: f.w, h: f.h }); draw(); return; }
+  const [sx, sy] = d.h;
+  let l = f.x, t = f.y, r = f.x + f.w, b = f.y + f.h;
+  if (sx < 0) l += dx; if (sx > 0) r += dx; if (sy < 0) t += dy; if (sy > 0) b += dy;
+  l = Math.max(0, Math.min(W(), l)); r = Math.max(0, Math.min(W(), r)); t = Math.max(0, Math.min(H(), t)); b = Math.max(0, Math.min(H(), b));
+  if (r - l < min) { if (sx < 0) l = r - min; else r = l + min; } if (b - t < min) { if (sy < 0) t = b - min; else b = t + min; }
+  let w = r - l, h = b - t;
+  if (cropRatio) {
+    if (sx && (!sy || w / h > cropRatio)) h = w / cropRatio; else w = h * cropRatio;
+    if (sx < 0) l = r - w; else if (!sx) l = (f.x + f.w / 2) - w / 2;
+    if (sy < 0) t = b - h; else if (!sy) t = (f.y + f.h / 2) - h / 2;
+  }
+  CR = cropFit({ x: l, y: t, w, h }); draw();
+}
+function cropStart(p) {
+  const reach = 16 * scale();
+  const pts = HANDLES.map((h) => [h, CR.x + ((h[0] + 1) / 2) * CR.w, CR.y + ((h[1] + 1) / 2) * CR.h]);
+  let best = null, bd = reach;
+  for (const [h, x, y] of pts) { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = h; } }
+  if (!best && p.x > CR.x && p.x < CR.x + CR.w && p.y > CR.y && p.y < CR.y + CR.h) best = "move";
+  if (!best) { CR = { x: p.x, y: p.y, w: 0, h: 0 }; best = [1, 1]; }        // outside: a new frame from here
+  drag = { type: "crop", h: best, from: Object.assign({}, CR), at: p };
+}
+function drawCrop() {
+  const s = scale(), c = CR;
+  g.save(); g.fillStyle = "rgba(0,0,0,.55)";
+  g.fillRect(0, 0, W(), c.y); g.fillRect(0, c.y + c.h, W(), H() - c.y - c.h); g.fillRect(0, c.y, c.x, c.h); g.fillRect(c.x + c.w, c.y, W() - c.x - c.w, c.h);
+  g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = s;
+  for (const k of [1, 2]) { g.beginPath(); g.moveTo(c.x + (c.w * k) / 3, c.y); g.lineTo(c.x + (c.w * k) / 3, c.y + c.h); g.moveTo(c.x, c.y + (c.h * k) / 3); g.lineTo(c.x + c.w, c.y + (c.h * k) / 3); g.stroke(); }
+  g.strokeStyle = "#e3b341"; g.lineWidth = 2 * s; g.strokeRect(c.x, c.y, c.w, c.h);
+  const hs = 12 * s; g.fillStyle = "#e3b341"; g.strokeStyle = "#14161a"; g.lineWidth = s;
+  for (const [hx, hy] of HANDLES) { const x = c.x + ((hx + 1) / 2) * c.w, y = c.y + ((hy + 1) / 2) * c.h; g.beginPath(); g.rect(x - hs / 2, y - hs / 2, hs, hs); g.fill(); g.stroke(); }
+  g.restore();
+}
+/** Cut off plain edges: the borders of one colour around a screenshot or a pasted picture. */
+function cropTrim() {
+  const w = W(), h = H(); let d;
+  try { d = P.base.getContext("2d").getImageData(0, 0, w, h).data; } catch (e) { cropMsg = "This picture can't be read for that; drag the frame instead."; return; }
+  const at = (x, y) => (y * w + x) * 4, bg = [d[0], d[1], d[2]], tol = 26;
+  const plain = (x, y) => { const i = at(x, y); return Math.abs(d[i] - bg[0]) <= tol && Math.abs(d[i + 1] - bg[1]) <= tol && Math.abs(d[i + 2] - bg[2]) <= tol; };
+  const rowPlain = (y) => { let n = 0; for (let x = 0; x < w; x++) if (!plain(x, y) && ++n > w * 0.01) return false; return true; };
+  const colPlain = (x, t, b) => { let n = 0; for (let y = t; y < b; y++) if (!plain(x, y) && ++n > (b - t) * 0.01) return false; return true; };
+  let t = 0, b = h; while (t < b - 1 && rowPlain(t)) t++; while (b - 1 > t && rowPlain(b - 1)) b--;
+  let l = 0, r = w; while (l < r - 1 && colPlain(l, t, b)) l++; while (r - 1 > l && colPlain(r - 1, t, b)) r--;
+  if (r - l < 8 || b - t < 8 || (l === 0 && t === 0 && r === w && b === h)) { cropMsg = "No plain edges found around this picture."; return; }
+  cropRatio = 0; CR = { x: l, y: t, w: r - l, h: b - t }; cropMsg = "";
+}
+function cropApply() {
+  const x = Math.round(CR.x), y = Math.round(CR.y), w = Math.max(1, Math.round(CR.w)), h = Math.max(1, Math.round(CR.h));
+  if (x <= 0 && y <= 0 && w >= W() && h >= H()) { setTool("crop"); return; }       // nothing cut: just close
+  push();
+  const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(P.base, -x, -y);
+  const before = P.layers.length;
+  P.layers = P.layers.filter((L) => {                                   // text, pictures and drawings keep their place on the picture
+    if (L.pts) { L.pts = L.pts.map((q) => [q[0] - x, q[1] - y]); return L.pts.some((q) => q[0] > 0 && q[0] < w && q[1] > 0 && q[1] < h); }
+    L.x -= x; L.y -= y; return L.x + L.w > 0 && L.y + L.h > 0 && L.x < w && L.y < h;
+  });
+  P.base = c; P.sel = -1;
+  setTool("crop"); fit(); drawBoxes(); draw();
+  if (P.layers.length < before) toast("What was outside the frame was removed (Undo brings it back).");
+}
+function drawCropOpts() {
+  const b = $("cropOpts"); b.textContent = "";
+  b.appendChild(el("div", "kv", "Drag the corners or sides of the frame on the picture, drag inside it to move it, or drag across the picture for a new one."));
+  const l = el("div", "lbl", "Shape"); l.style.cssText = "font-size:12px;color:var(--dim);margin:8px 0 4px"; b.appendChild(l);
+  b.appendChild(chips(CROP_SHAPES, cropRatio, (v) => { cropShape(v); drawCropOpts(); draw(); }));
+  const r = el("div", "chips"); r.style.marginTop = "8px";
+  const trim = el("button", "", "Cut off plain edges"); trim.type = "button"; trim.title = "Finds the borders of one colour around a screenshot or a pasted picture";
+  trim.onclick = () => { cropTrim(); drawCropOpts(); draw(); };
+  const all = el("button", "", "Whole picture"); all.type = "button"; all.onclick = () => { CR = { x: 0, y: 0, w: W(), h: H() }; cropRatio = 0; cropMsg = ""; drawCropOpts(); draw(); };
+  r.append(trim, all); b.appendChild(r);
+  if (cropMsg) { const m = el("div", "kv", cropMsg); m.style.marginTop = "6px"; b.appendChild(m); }
+  const a = el("div", "chips"); a.style.marginTop = "10px";
+  const ok = el("button", "on", "✂ Crop"); ok.type = "button"; ok.onclick = cropApply;
+  const no = el("button", "", "Cancel"); no.type = "button"; no.onclick = () => setTool("crop");
+  a.append(ok, no); b.appendChild(a);
+  const sz = el("div", "kv", Math.round(CR.w) + " × " + Math.round(CR.h) + " px"); sz.id = "cropSize"; sz.style.cssText = "margin-top:6px;opacity:.75"; b.appendChild(sz);
+}
+$("tCrop").onclick = () => setTool("crop");
 $("tText").onclick = () => { if (tool === "draw") setTool("draw"); push(); const n = P.layers.filter((x) => x.t === "text").length; const L = newText({ y: Math.min(H() * 0.78, H() * (0.1 + 0.2 * (n % 4))) }); P.layers.push(L); P.sel = P.layers.length - 1; drawBoxes(); draw(); const ta = $("boxes").querySelectorAll("textarea"); if (ta.length && !PHONE) ta[ta.length - 1].focus(); };
 $("tImg").onclick = () => $("pickLayer").click();
 /* ---- 🔍 Sharper copy: the biggest, sharpest copy of the picture on the web (bigfind.js). "Use this" swaps it in under
@@ -563,6 +679,7 @@ async function bigStart() {
 function bigDraw() {
   const b = $("bigOpts"); b.textContent = "";
   if (!NATIVE.kind) { b.appendChild(el("div", "kv", "Looking for a sharper copy works in the Windows and Android apps.")); return; }
+  if (!AGC.net()) { b.appendChild(el("div", "kv", "Internet is off in this app (Settings → AI/Internet): Sharper copy looks on the web.")); return; }
   const run = BIG.run, cur = run && bigFor === P.base;
   b.appendChild(el("div", "kv", "Looks on the web (Yandex, Google Lens, Bing, TinEye… as chosen in Settings) for bigger copies of this picture. Yours is " + W() + " × " + H() + "."));
   if (!cur) { const go = el("button", "", "Look again"); go.type = "button"; go.onclick = bigStart; b.appendChild(go); return; }
@@ -747,6 +864,7 @@ $("pickLayer").onchange = async () => { const f = $("pickLayer").files[0]; $("pi
 /* ------------------------------------------------------------------ opening and closing the editor */
 async function openProject(base, name, opts) {
   opts = opts || {};
+  if (P && !$("editor").hidden && dirty && !swapping) { await keepMeme(true); toast("Your last meme is kept as a draft in My memes.", false, 4000); }      // starting another one from the left column (Make A)
   P = { id: opts.id || uid(), name: name || "meme", base, layers: [], imgs: opts.imgs || {}, sel: -1 };
   favButtons();                                 // the editor's ☆ only shows for a template (set right after by useTemplate)
   relatedDraw();
@@ -816,8 +934,8 @@ let draftTimer = 0, draftBase = null, draftBusy = false, draftAgain = false;
 async function packProject(withThumb) {
   const imgs = {};
   for (const L of P.layers) if (L.t === "img" && P.imgs[L.img] && !imgs[L.img]) imgs[L.img] = await canvasBlob(P.imgs[L.img]);
-  const o = { id: P.id, name: P.name, at: Date.now(), layers: JSON.parse(JSON.stringify(P.layers)), imgs };
-  if (withThumb) { const k = 240 / Math.max(W(), H()), t = document.createElement("canvas"); t.width = Math.max(1, Math.round(W() * k)); t.height = Math.max(1, Math.round(H() * k)); const sel = P.sel; P.sel = -1; draw(true); t.getContext("2d").drawImage(cv, 0, 0, t.width, t.height); P.sel = sel; draw(); o.thumb = t.toDataURL("image/jpeg", 0.8); }
+  const o = { id: P.id, name: P.name, at: Date.now(), layers: JSON.parse(JSON.stringify(P.layers)), imgs, tplName: P.tplName || (P.tpl ? P.tpl.name : "") };
+  if (withThumb) { const k = 480 / Math.max(W(), H()), t = document.createElement("canvas"); t.width = Math.max(1, Math.round(W() * k)); t.height = Math.max(1, Math.round(H() * k)); const sel = P.sel; P.sel = -1; draw(true); t.getContext("2d").drawImage(cv, 0, 0, t.width, t.height); P.sel = sel; draw(); o.thumb = t.toDataURL("image/jpeg", 0.8); }
   return o;
 }
 function draftSoon() { if (!P) return; clearTimeout(draftTimer); draftTimer = setTimeout(draftSave, 700); }
@@ -844,7 +962,7 @@ async function draftRestore() {
     const o = await DB.get("kv", "draft"), b = await DB.get("kv", "draftBase");
     if (!o || !b || !$("editor").hidden) return;
     const u = await unpack(o, b);
-    await openProject(u.base, o.name, { id: o.id, layers: o.layers, imgs: u.imgs, dirty: true, kind: "draft" });
+    await openProject(u.base, o.name, { id: o.id, layers: o.layers, imgs: u.imgs, dirty: true, kind: "draft" }); P.tplName = o.tplName || "";
     draftBase = P.base;
     toast("Your unfinished meme is back.", false, 5000);
   } catch (e) {}
@@ -895,6 +1013,7 @@ async function duplicateMeme(m) {
 }
 async function drawMine() {
   let all = []; try { all = (await DB.all("memes")).sort((a, b) => b.at - a.at); } catch (e) {}
+  const wideD = mkWide(); $("mineD").hidden = !wideD; $("mine").hidden = wideD; if (wideD) { $("mineMsg").hidden = true; mineTable(all); return; }
   const box = $("mine"); box.textContent = ""; $("mineMsg").hidden = all.length > 0;
   for (const m of all) {
     const t = el("button", "tile"); t.type = "button";
@@ -903,7 +1022,7 @@ async function drawMine() {
     if (m.draft) t.appendChild(el("span", "dr", "Draft"));
     const x = el("span", "x", "✕"); x.title = "Delete"; x.onclick = async (e) => { e.stopPropagation(); await DB.del("memes", m.id); drawMine(); }; t.appendChild(x);
     const cp = el("span", "cp", "⧉"); cp.title = "Make a copy (a new version to edit)"; cp.onclick = async (e) => { e.stopPropagation(); try { await duplicateMeme(m); } catch (x2) { toast(plain(x2), true); } }; t.appendChild(cp);
-    t.onclick = async () => { try { const u = await unpack(m, m.base); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, kind: "saved" }); } catch (e) { toast(plain(e), true); } };
+    t.onclick = async () => { try { const u = await unpack(m, m.base); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, kind: "saved" }); P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } };
     box.appendChild(t);
   }
 }
@@ -934,6 +1053,14 @@ async function copyMeme() {
 }
 const guard = (fn) => async (e) => { const b = e && e.currentTarget; if (b) b.disabled = true; try { await fn(); } catch (x) { toast(plain(x), true, 6000); } finally { if (b) b.disabled = false; } };
 madeBox($("eUp"));
+/* Settings → AI/Internet (owner 12-08): who answers ✨, the Internet switch, and what each one stops in this app */
+try {
+  AGC.mount($("agcBox"));
+  AGC.aiUses(["✨ Ask beside the search box: describe a meme and the AI finds the template", "\"More like this\" and related templates picked by the AI (Use AI switch below)"]);
+  AGC.netUses(["The popular templates and their pictures (imgflip.com)", "Searching imgflip's templates and the related templates in the editor", "🔍 Sharper copy (looks on the web)", "Downloading the background remover and the eraser the first time (✨ Erase & cut out)"]);
+  window.addEventListener("agclaude-change", () => { try { relatedDraw(); } catch (e) {} });
+} catch (e) {}
+{ const sm = $("sMadeWith"); if (sm) { sm.checked = madeOn(); sm.onchange = () => madeSet(sm.checked); } }
 $("eSave").onclick = guard(() => saveMeme()); $("eShare").onclick = guard(shareMeme); $("eCopy").onclick = guard(copyMeme);
 function mainButton() {
   $("eShare").hidden = !PHONE; $("eCopy").hidden = PHONE;
@@ -1007,21 +1134,10 @@ async function relatedFind(t) {
 /* ---- "Use Claude" (Settings): Claude looks at the template and at the candidates' pictures and keeps the ones that
    really are other versions of it or the same kind of meme. Two requests per template: one for what to search for,
    one to pick from the thumbnails. Answers are kept, so asking again for the same template costs nothing.
-   The key is your own Claude API key; it stays on this device and goes only to api.anthropic.com. */
-const aiKey = () => String(store.get("aiKey", "") || "").trim();
-const aiOn = () => !!OPT.ai && !!aiKey() && OPT.popular;
+   Who answers is set in Settings → AI/Internet. */
+const aiOn = () => !!OPT.ai && AGC.ready() && OPT.popular;
 async function claude(body) {
-  if (!aiKey()) throw new Error("Add a Claude API key (Settings → AI) to use Claude.");
-  const headers = { "content-type": "application/json", "x-api-key": aiKey(), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" };
-  const url = "https://api.anthropic.com/v1/messages", text = JSON.stringify(body);
-  let r;
-  if (DESK && window.native.httpPost) r = await window.native.httpPost(url, headers, text);
-  else if (PHONE && window.AndroidNative.httpPost) r = await callAndroid("httpPost", [url, JSON.stringify(headers), text], 200000);
-  else { const f = await fetch(url, { method: "POST", headers, body: text }); r = { ok: true, status: f.status, body: await f.text() }; }
-  if (!r || !r.ok) throw new Error("Couldn't reach Claude. Check the internet connection.");
-  let j = null; try { j = JSON.parse(r.body); } catch (e) {}
-  if (r.status !== 200) throw new Error(r.status === 401 ? "That Claude API key isn't accepted. Check it in Settings." : r.status === 429 || r.status === 529 ? "Claude is busy right now. Try again in a minute." : /credit balance/i.test((j && j.error && j.error.message) || "") ? "Your Claude API balance is empty (Claude Console > Billing)." : (j && j.error && j.error.message) || "Claude answered with an error (" + r.status + ").");
-  return j;
+  return AGC.ask("agoldenmeme", body);          // Settings → AI/Internet: who answers (owner 12-08)
 }
 /** Claude answers through a form (a "tool") it has to fill in, so the answer is always readable data, never prose. */
 const claudeForm = (name, props) => ({ tools: [{ name, description: "Report the answer.", input_schema: { type: "object", properties: props, required: Object.keys(props) } }], tool_choice: { type: "auto" }, system: "Answer only by calling the " + name + " tool, with nothing else." });
@@ -1108,13 +1224,13 @@ function relatedDraw() {
   part("Other versions of this template", got.same.slice(0, 9)); part("Related memes", got.near.slice(0, 9));
   if (!got.same.length && !got.near.length) { box.appendChild(el("h3", "", "Related templates")); box.appendChild(el("div", "hint", "Nothing related was found for this one.")); }
   else box.appendChild(el("div", "hint", "Pick one to switch the picture. The text you typed comes along."));
-  if (REL.aiBusy[t.id]) box.appendChild(el("div", "hint", "✨ Claude is picking better matches…")); else if (got.ai) box.appendChild(el("div", "hint", "✨ Picked by Claude."));
+  if (REL.aiBusy[t.id]) box.appendChild(el("div", "hint", "✨ The AI is picking better matches…")); else if (got.ai) box.appendChild(el("div", "hint", "✨ Picked by Claude."));
 }
 /* ---- "✨ Ask Claude" (beside the search box): describe the meme you have in mind ("guy looking back at another girl",
    "dog in a burning room saying this is fine") and Claude pinpoints it. 1. Claude names the templates it thinks you mean
    and what to search for; 2. those are looked up (the popular list and imgflip's template search); 3. Claude looks at
    the candidates' pictures and keeps the ones that fit your description, best first. Answers are kept for 30 days. */
-const aiReady = () => !!aiKey();
+const aiReady = () => AGC.ready();
 let aiFind = null;                                // { q, busy, list, close, err }
 async function aiFindRun(q) {
   const model = OPT.aiModel || "claude-haiku-5-5";
@@ -1146,7 +1262,7 @@ async function askClaude() {
   const q = $("q").value.trim();
   if (!q) { toast("Type what the meme looks like (or what happens in it), then press ✨ Ask Claude.", false, 6000); $("q").focus(); return; }
   if (!OPT.popular) { toast("The popular templates are switched off in Settings: Claude searches them.", true, 6000); return; }
-  if (!aiReady()) { toast("Add a Claude API key under Settings → AI to ask Claude.", true, 7000); return; }
+  if (!aiReady()) { toast(AGC.on() ? "Finish setting up AI first: Settings → AI/Internet." : "AI is off: Settings → AI/Internet.", true, 7000); return; }
   moreLike = null;
   const key = q.toLowerCase(), kept = store.get("aiFind", {})[key];
   if (kept && Date.now() - kept.at < 30 * 86400000) { aiFind = { q, list: kept.list, close: kept.close }; drawTemplates(); return; }
@@ -1161,11 +1277,12 @@ async function askClaude() {
 }
 /* Switch to another template from inside the editor: the text you typed goes into the new template's boxes.
    Pictures and drawings on top would be lost, so it asks first if there are any. */
+let swapping = false;
 async function swapTemplate(t) {
   if (!P) return;
   const texts = P.layers.filter((L) => L.t === "text" && (L.text || "").trim()).map((L) => L.text), wasRandom = !!P.random;
   if (P.layers.some((L) => L.t !== "text") && !(await leaveAsk("the pictures and drawings on this meme"))) return;
-  await useTemplate(t);
+  swapping = true; try { await useTemplate(t); } finally { swapping = false; }
   if (wasRandom) { P.random = true; $("eRandom").hidden = false; }
   if (texts.length) {
     const boxes = P.layers.filter((L) => L.t === "text");
@@ -1211,7 +1328,7 @@ function tplTile(t, fav) {
   const ml = el("span", "ml"); ml.title = "More like this"; ml.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 4H6.5A2.5 2.5 0 0 0 4 6.5V16"/></svg>';
   ml.onclick = (e) => { e.stopPropagation(); showMoreLike(t); };
   b.appendChild(ml);
-  b.onclick = guard(() => useTemplate(t));
+  b.onclick = guard(() => (document.body.classList.contains("mkA") && P ? swapTemplate(t) : useTemplate(t)));      // with a meme open beside the list: your text goes into the new template
   return b;
 }
 /* "More like this" (the icon on a template): the Make tab lists other versions of that template and memes close to it. */
@@ -1410,8 +1527,75 @@ addEventListener("keydown", (e) => {
   else if (k.startsWith("arrow") && P.sel >= 0 && P.layers[P.sel].t !== "pen") { e.preventDefault(); push(); const L = P.layers[P.sel], d = (e.shiftKey ? 10 : 1) * unit(); if (k === "arrowleft") L.x -= d; if (k === "arrowright") L.x += d; if (k === "arrowup") L.y -= d; if (k === "arrowdown") L.y += d; draw(); }
 });
 
+/* ------------------------------------------------------------------ a wide computer window (owner 12-10 picks)
+   Make A: with a meme open, the Make tab's templates sit in a column on the left, the meme in the middle with its tools
+   above it and Copy / Save / Upload under it, the text boxes on the right; the app's top row and tabs stay in view.
+   My memes D: a table (picture, name, template, when) and the clicked one big beside it. Phones and narrow windows
+   keep the layout they had. */
+const mkZ = () => parseFloat(document.documentElement.style.zoom) || 1;      // Settings → Text size zooms the page
+const mkWide = () => !PHONE && innerWidth / mkZ() >= 1200;
+const OUTB = ["eCopy", "eShare", "eNew", "eSave", "eUp", "agMadeBox"];
+function mkLayout() {
+  const ed = $("editor"), on = mkWide() && !ed.hidden && !ed.classList.contains("away") && !$("tab-make").hidden;
+  document.body.classList.toggle("mkA", on);
+  const tb = $("edToolBar"), ob = $("edOutBar"), moved = tb.contains($("tools"));
+  if (on) {
+    const row = document.getElementById("agname") || $("tabs").parentElement, hb = document.documentElement.classList.contains("ag-hb-on") ? 44 : 0;
+    const z = mkZ(); document.body.style.setProperty("--mkTop", Math.round(Math.max(row.getBoundingClientRect().bottom, $("tabs").getBoundingClientRect().bottom) / z + 8) + "px");
+    document.body.style.setProperty("--mkBot", hb + "px"); document.body.style.setProperty("--mkSide", Math.round(Math.min(340, Math.max(280, innerWidth / z * 0.2))) + "px");
+    if (!moved) { tb.appendChild($("tools")); for (const id of OUTB) { const x = document.getElementById(id); if (x) ob.appendChild(x); } }
+  } else if (moved) {
+    $("edPanel").insertBefore($("tools"), $("edPanel").firstChild);
+    for (const id of OUTB) { const x = document.getElementById(id); if (x) $("edTop").appendChild(x); }
+  }
+  if (P && !ed.hidden) { fit(); draw(); }
+}
+new MutationObserver(mkLayout).observe($("editor"), { attributes: true, attributeFilter: ["hidden", "class"] });
+addEventListener("resize", () => { const was = !$("mineD").hidden; mkLayout(); if (!$("tab-mine").hidden && was !== mkWide()) drawMine(); else mdFit(); });
+let mdSel = null, mdQ = "", mdDrafts = false;
+function mineTable(all) {
+  const box = $("mineD"); box.textContent = "";
+  const bar = el("div", "mdBar"), q = el("input"); q.type = "text"; q.placeholder = "Search my memes…"; q.value = mdQ; q.spellcheck = false;
+  const nd = all.filter((m) => m.draft).length, dr = el("button", "ghost" + (mdDrafts ? " on" : ""), "Drafts · " + nd); dr.type = "button";
+  q.oninput = () => { mdQ = q.value; mineTable(all); const n = $("mineD").querySelector("input"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
+  dr.onclick = () => { mdDrafts = !mdDrafts; mineTable(all); };
+  bar.append(q, dr); box.appendChild(bar);
+  const k = mdQ.trim().toLowerCase(), list = all.filter((m) => (!mdDrafts || m.draft) && (!k || ((m.name || "") + " " + (m.tplName || "")).toLowerCase().includes(k)));
+  if (!list.some((m) => m.id === mdSel)) mdSel = list.length ? list[0].id : null;
+  const L = el("div", "mdList"), head = el("div", "mdRow mdHead"); head.append(el("span"), el("span", "", "Name"), el("span", "", "Template"), el("span", "", "When")); L.appendChild(head);
+  const when = (t) => { const d = new Date(t), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString([], { month: "short", day: "numeric" }); };
+  for (const m of list) {
+    const r = el("button", "mdRow" + (m.id === mdSel ? " on" : "")); r.type = "button";
+    let pic; if (m.thumb) { pic = el("img"); pic.src = m.thumb; pic.alt = ""; } else pic = el("span", "ph");
+    const nm = el("b", "", m.name || "meme"); if (m.draft) nm.appendChild(el("span", "dr", "Draft"));
+    r.append(pic, nm, el("small", "", m.tplName || "—"), el("small", "", when(m.at)));
+    r.onclick = () => { mdSel = m.id; mineTable(all); };
+    r.ondblclick = () => openMine(m);
+    L.appendChild(r);
+  }
+  if (!list.length) L.appendChild(el("div", "mdNone", all.length ? "Nothing matches." : "Every meme you make is kept here as you edit it, with its text boxes and pictures, so you can open it again, change it and save it."));
+  box.appendChild(L);
+  const V = el("div", "mdPrev"), m = list.find((x) => x.id === mdSel);
+  if (m) {
+    const big = el("div", "big"); if (m.thumb) { const im = el("img"); im.src = m.thumb; im.alt = ""; big.appendChild(im); } V.appendChild(big);
+    V.appendChild(el("b", "", m.name || "meme")); V.appendChild(el("small", "", (m.tplName ? m.tplName + " · " : "") + new Date(m.at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + (m.draft ? " · draft" : "")));
+    const a = el("div", "acts"), op = el("button", "", "Open and change"), cp = el("button", "ghost", "⧉ New version"), dl = el("button", "ghost", "Delete");
+    op.type = cp.type = dl.type = "button"; dl.style.color = "#ff7b72";
+    op.onclick = () => openMine(m);
+    cp.onclick = guard(async () => { await duplicateMeme(m); });
+    dl.onclick = async () => { if (!(await agConfirm("Delete " + (m.name || "this meme") + " from My memes?"))) return; await DB.del("memes", m.id); drawMine(); };
+    a.append(op, cp, dl); V.appendChild(a);
+  } else V.appendChild(el("div", "mdNone", "Pick a meme on the left."));
+  box.appendChild(V); mdFit();
+}
+function mdFit() {      // as tall as the window under the top row (the page itself never scrolls); Text size zooms the page
+  const box = $("mineD"); if (box.hidden) return; const z = mkZ(), hb = document.documentElement.classList.contains("ag-hb-on") ? 44 : 0;
+  box.style.height = Math.max(300, Math.floor(innerHeight / z - box.getBoundingClientRect().top / z - hb - 12)) + "px";
+}
+async function openMine(m) { try { const u = await unpack(m, m.base); show("make"); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, kind: "saved" }); if (P) P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } }
+
 /* ------------------------------------------------------------------ tabs, settings, start-up */
-function show(tab) { for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.tab === tab); for (const t of ["make", "mine", "set"]) $("tab-" + t).hidden = t !== tab; if (tab === "mine") drawMine(); if (tab === "set") drawAccount(); }
+function show(tab) { $("editor").classList.toggle("away", tab !== "make"); for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.tab === tab); for (const t of ["make", "mine", "set"]) $("tab-" + t).hidden = t !== tab; if (tab === "mine") drawMine(); if (tab === "set") drawAccount(); mkLayout(); }
 for (const b of $("tabs").children) b.onclick = () => show(b.dataset.tab);
 function drawAccount() {}
 for (const [id, k] of [["oCaps", "caps"], ["oOutline", "outline"], ["oShadow", "shadow"], ["oJpg", "jpg"], ["oPopular", "popular"], ["oSharp", "sharp"], ["oRelated", "related"], ["oAi", "ai"]]) {
@@ -1427,11 +1611,15 @@ function drawBigSettings() {
   $("oBigLoose").checked = o.loose; $("oBigLoose").onchange = () => save((b) => { b.loose = $("oBigLoose").checked; });
 }
 drawBigSettings();
-$("aiKey").value = store.get("aiKey", ""); $("aiKey").onchange = () => { store.set("aiKey", $("aiKey").value.trim()); REL.got = {}; };
-$("aiModel").value = OPT.aiModel || "claude-haiku-5-5"; $("aiModel").onchange = () => { OPT.aiModel = $("aiModel").value; saveOpt(); store.set("relAi", {}); REL.got = {}; };
 $("aiForget").onclick = () => { store.set("relAi", {}); REL.got = {}; toast("Claude's earlier picks were cleared."); };
 }
 (async function () {
+  // a picture the app was started with (dropped on its file, "Open with", or handed over by another program)
+  const takeHanded = async () => { if (!DESK || !window.native.handedFiles) return; try { const L = await window.native.handedFiles(); const f = L && L[L.length - 1]; if (!f) return;
+    const bin = atob(f.data), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    await openBlob(new Blob([u], { type: f.type }), f.name.replace(/\.[^.]+$/, "")); } catch (e) { toast(plain(e), true); } };
+  if (DESK && window.native.onOpenFile) window.native.onOpenFile(takeHanded);
+  takeHanded();
   initUpdates();
   ["dragover", "drop"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault()));
 

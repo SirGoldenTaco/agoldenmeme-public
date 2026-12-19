@@ -1,156 +1,166 @@
-<!-- source-sha256: b27367153dd1f5dca47d83ebcba23bef2948785e5b0d5a867fd521d37c8d4fdc -->
+<!-- source-sha256: 629dbc620327d8e82e33ce5dbefcb1b5e00bb537ae65c651cdbcca4268d4cd8a -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenMeme
 
 Maakt memes op Windows, Linux en Android, in de stijl van de generator van imgflip.
 
-Gratis en open source. De downloads worden gebouwd vanuit de code in deze repository door GitHub, en je kunt dat zelf controleren (zie [Checking it yourself](#checking-it-yourself)).
+Vrij en open source. De downloads worden gebouwd vanuit de code in deze repository door GitHub, en je kunt dat zelf controleren (zie [Zelf controleren](#checking-it-yourself)).
 
-## Languages
+## Talen
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 talen: Engels, Frans, Spaans, Duits, Portugees (Brazilië), Italiaans, Nederlands, Pools, Russisch,
-Oekraïens, Turks, Japans, Koreaans, Vereenvoudigd Chinees en Traditioneel Chinees. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en vervolgens gecontroleerd: enkele regels kunnen in het Engels blijven of een beetje stijf lezen. Correcties zijn welkom (open een issue).
+15 talen: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en vervolgens
+gecontroleerd: een paar regels kunnen in het Engels blijven of wat stijf overkomen. Correcties zijn welkom (open een issue).
 
-De app opent in de taal van je apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat je kunt inklappen, met een zoekvak, waarbij elke taal in zijn eigen naam wordt weergegeven. Alle tekst bevindt zich in de app zelf (`web/lang/`): er wordt niets online vertaald en niets gedownload.
+De app opent in de taal van je apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat je kunt vouwen, met een zoekvak, waarbij elke taal in zijn eigen naam is geschreven. Alle tekst zit in de app zelf (`web/lang/`): er wordt niets online vertaald en er wordt niets gedownload.
 
 ## Speciale dank
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): hersenen, testen & ideeën
-- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): hersenen, testen & ideeën
-- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): hersenen, testen & ideeën
-- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): hersenen, testen & ideeën
+- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): menselijk brein, testen & ideeën
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): menselijk brein, testen & ideeën
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): menselijk brein, testen & ideeën
+- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): menselijk brein, testen & ideeën
 
 ## Voorbeeld
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="The editor"></a><br><b>De editor</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="Light theme"></a><br><b>Licht thema</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>Instellingen (alle opties)</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>Op Android (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="De editor"></a><br><b>De editor</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="Licht thema"></a><br><b>Licht thema</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="Instellingen (elke optie)"></a><br><b>Instellingen (elke optie)</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="Op Android (AMOLED)"></a><br><b>Op Android (AMOLED)</b></td></tr>
 </table>
 
-<sub>De screenshots zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* / *Android* label naast de naam geeft de preview-modus aan waarin ze zijn gemaakt). Er wordt een blanco canvas weergegeven in plaats van een populaire template, omdat die afbeeldingen van anderen zijn.</sub>
+<sub>De schermafbeeldingen zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* / *Android*-label naast de naam is de voorschouwmodus waarin ze zijn gemaakt). Een leeg canvas wordt getoond in plaats van een populaire sjabloon, omdat die afbeeldingen aan anderen toebehoren.</sub>
 
 ## Eerste start
 
-De eerste keer dat je het opent (en één keer na een update), doorloopt een korte **Start configuratie** elke instelling, één scherm per keer. Er verandert niets tenzij je het zelf wijzigt; **Sla de start configuratie over** laat alles zoals het is, en Instellingen → Start configuratie → **Voer de start configuratie opnieuw uit** toont het opnieuw. **Vraag voor het afsluiten** (Instellingen, uit) zorgt ervoor dat de X en Afsluiten eerst om bevestiging vragen.
+De eerste keer dat je het opent (en een keer na een update), loopt een korte **Startopstelling** door alle instellingen: een pad van stappen waar je doorheen kunt springen, met de instellingen van elke stap als grote kaarten met wat je hebt gewijzigd en **Ongedaan maken**, Terug en Volgende altijd in beeld. Er verandert niets tenzij jij het wijzigt; **Startopstelling overslaan** laat alles zoals het is, en Instellingen → Startopstelling → **Startopstelling opnieuw uitvoeren** toont het opnieuw. **Vragen bij afsluiten** (Instellingen, uit) zorgt ervoor dat de X en Afsluiten eerst vragen.
 
 ## Wat het doet
 
-- **Start from anything:** een populaire template (of 🎲 Random; de populaire templates komen van imgflip.com en zijn uitgeschakeld totdat je *Show the popular templates* inschakelt), je eigen foto, een gekopieerde of gedeelde foto, een blanco canvas (vierkant, breed, hoog of story, wit of zwart) of een **Collage**. Bewaar elke foto als een van **My templates**; ★ favorieten.
-- **Find templates:** zoek op naam, of beschrijf de meme en **✨ Ask Claude** (optioneel, met je eigen Claude API key).
-- **AI stays out of sight until you want it.** Settings → **Show AI features** staat standaard uit: totdat je het inschakelt, verschijnt er nergens in de app iets over AI, staat elke AI-instelling uit en wordt er nooit iets naar een AI gestuurd.
-- **Text boxes:** sleep om te verplaatsen, sleep een hoek of zijkant om te vergroten/verkleinen, het ronde handvat om te draaien; de tekst past zich aan. Per vak: lettertype, kleur, omtrek, ALLE HOOFDLETTERS, schaduw, uitlijning, transparantie.
-- **More tools:** **+ Picture**, **Draw**, **Space** (een lege strook rond de foto), **Turn** en spiegelen, ongedoen / opnieuw doen, zoomen.
-- **✂️ Erase & cut out:** verwijder de achtergrond of wis dingen weg, met twee kleine open AI-modellen die **op je apparaat** draaien. De eerste keer vraagt de app om toestemming voordat het ze downloadt (zie *What it sends*); **Cancel** downloadt niets.
-- **🔍 Sharper copy:** vindt de grootste, scherpste kopie van je foto op het web, via de omgekeerde beeldzoekmachines die je kiest. Geen enkele is aangevinkt totdat je ze selecteert (zie *What it sends*). Als een zoekmachine de zoekopdracht weigert, om een robotcheck vraagt of niet bereikbaar is, laat de app dit weten (bijvoorbeeld *"TinEye refused the search (error 405)"*), nooit "niets gevonden".
-- **Out:** **⧉ New version**, **Save** (PNG of JPG), **Copy** (Windows en Linux), **Share** (Android).
-- **Drafts:** elke wijziging wordt bewaard, dus een onvoltooide meme komt terug na het sluiten. Opgeslagen memes blijven in **My memes**, klaar om opnieuw te bewerken.
-- **Updates:** *Check for updates* (Android: omlaag trekken); geïnstalleerd alleen wanneer je Update indrukt. *Check for updates when the app opens* is optioneel. *Install right away when I press Check for updates* (Settings → Updates, uit) installeert een versie die een controle die je bent gestart vindt.
-- **Your look:** Licht, Donker en AMOLED thema's, tekstgrootte, systeemvakopties en *Start with Windows* (Linux: *Start when I sign in*), allemaal uit. Op Linux heeft het systeemvakpictogram AppIndicator-ondersteuning nodig (op GNOME, een extensie).
+- **Begin met wat dan ook:** een populair sjabloon (of 🎲 Willekeurig; de populaire sjablonen komen van imgflip.com en zijn uit totdat je *Populaire sjablonen tonen* aanzet), je eigen afbeelding, een geplakte of gedeelde afbeelding, een leeg canvas (vierkant, breed, hoog of story, wit of zwart) of een **Collage**. Bewaar elke afbeelding als een van **Mijn sjablonen**; ★ favorieten.
+- **Zoek sjablonen:** zoek op naam, of beschrijf de meme en **✨ Vraag AI** (optioneel, met de AI die je kiest in Instellingen → AI/Internet).
+- **AI en Internet blijven uit totdat je ze wilt.** Instellingen → **AI/Internet**: **Wie antwoordt ✨** begint op **Uit** (geen ✨-knop ergens, niets wordt ooit naar een AI gestuurd) en **Internet** begint uit (terwijl het uit is, gaan de populaire sjablonen, imgflip-zoekopdrachten en gerelateerde sjablonen, 🔍 Scherper kopiëren en de eerste download van de gum en achtergrondverwijderaar niet online, en de app zegt waarom; updatecontroles hebben hun eigen schakelaars). AI-opties: **Claude** (je eigen sleutel), **OpenRouter** (je eigen sleutel), **Andere dienst** (een OpenAI-compatibel adres en sleutel die je intypt) of **Op deze pc (Ollama)**, waar niets je computer verlaat. Vink er meerdere aan en elke ✨ vraagt welke er antwoordt.
+- **Tekstvakken:** sleep om te verplaatsen, sleep een hoek of zijde om te wijzigen, de ronde handgreep om te draaien; de tekst krimpt om te passen. Per vak: lettertype, kleur, omlijning, HOOFDLETTERS, schaduw, uitlijning, doorzichtig.
+- **Meer gereedschappen:** **+ Afbeelding**, **Tekenen**, **Spatie** (een lege strook rond de afbeelding), **Draai** en spiegelen, **✂️ Bijsnijden** (sleep een kader, of kies Vrij, 1:1, 4:3, 16:9 of 9:16; **Knipt effen randen af** trimt lege randen), ongedaan maken / opnieuw doen, zoomen.
+- **✂️ Wis & knip uit:** verwijder de achtergrond of wis dingen, met twee kleine open AI-modellen die **op je apparaat** draaien. De eerste keer vraagt de app voor het downloaden (zie *Wat het stuurt*); **Annuleren** downloadt niets.
+- **🔍 Scherper kopiëren:** vindt de grootste, scherpste kopie van je afbeelding op het web, via de omgekeerde afbeeldingszoekmachines die je kiest. Geen enkele is aangevinkt totdat je ze kiest (zie *Wat het stuurt*). Als een zoekmachine de zoekopdracht weigert, om een robotcheck vraagt of niet bereikbaar is, zegt de app dat (bijvoorbeeld *"TinEye weigerde de zoekopdracht (fout 405)"*), nooit "niets gevonden".
+- **Uitgang:** **⧉ Nieuwe versie**, **Opslaan** (PNG of JPG), **Kopiëren** (Windows en Linux), **Delen** (Android).
+- **Concepten:** elke wijziging wordt bewaard, dus een onafgemaakte meme komt terug na het sluiten. Opgeslagen memes blijven in **Mijn memes** (op een computer: een tabel met een grote preview), klaar om opnieuw te wijzigen. Druk op een afbeeldingspreview om het groter te zien.
+- **Open een afbeelding van buitenaf:** open een afbeelding met aGoldenMeme (of sleep het naar de .exe), ook als de app al open is.
+- **Op een computer:** sjablonen links, de meme in het midden, de tekstvakken rechts. De tabs zitten in de bovenste rij, met Instellingen en Controleer op updates rechts; met grote tekst blijft de bovenste rij één rij (de eigen dingen van de app worden eerst verkort, dan worden Controleer op updates en Instellingen iconen).
+- **Instellingen:** in een breed venster is elke groep een kaart, in 2 of 3 kolommen, met één zoekbalk bovenaan (vindt ook bijna-overeenkomsten), en Updates en het Gevaarzone over de hele onderkant. **Waar de app staat** toont de .exe (AppImage) met **Tonen** en **Verplaatsen…** (Start met Windows en de snelkoppelingen volgen het).
+- **Back-up (optioneel, uit):** het opslaan-icoon naast Instellingen. Een kopie van de instellingen van de app (je sleutels alleen in een kopie vergrendeld met een wachtwoord) gaat naar de locaties die je kiest: **een map** (OneDrive-, Google Drive- of Dropbox-mappen werken ook), **een USB-stick** (gekopieerd wanneer deze is aangesloten) of **WebDAV / Nextcloud** (alleen terwijl Internet aan is), elke wijziging, een keer per dag of alleen wanneer je drukt. **Vergrendelen met een wachtwoord** versleutelt de kopie (AES-256-GCM, sleutel uit je wachtwoord met scrypt); **Vergelijken** toont wat verschilt, en het terugbrengen van een kopie schrijft alleen de eigen instellingsnamen van de app.
+- **Logboeken:** de app houdt een korte lijst van zijn eigen fouten bij, alleen op deze computer (`Settings\logs\errors.txt`, maximaal 512 KB, één oudere bestand bewaard; Reset leegt het). Er wordt niets gestuurd. **Exporteer mijn logboeken** bewaart een kopie met eerst persoonlijke gegevens eruit gehaald (je gebruikersnaam, de naam van deze computer, je thuismap, e-mail- en internetadressen, sleutels) en toont deze voordat je het opslaat.
+- **Touchscreens:** veeg naar links of rechts om van tab te wisselen (op Android ook langs de tabbalk onderaan).
+- **Updates:** *Controleer op updates* (Android: omtrekken); geïnstalleerd alleen wanneer je op Bijwerken drukt. *Controleer op updates wanneer de app opent* is optioneel. *Installeer direct wanneer ik op Controleer op updates druk* (Instellingen → Updates, uit) installeert een versie die een controle die je start vindt.
+- **Je uiterlijk:** Lichte, Donkere en AMOLED-thema's, tekstgrootte, systeemvakopties en *Start met Windows* (Linux: *Start wanneer ik me aanmeld*), allemaal uit. Op Linux heeft het systeemvakicoon AppIndicator-ondersteuning nodig (op GNOME, een extensie).
 
-**Alles begint helemaal opnieuw.** Elke schakelaar in Instellingen staat uit de eerste keer dat je de app opent, en de app gaat pas online als je op iets drukt. Het thema volgt de licht/donker instelling van je apparaat totdat je er zelf een kiest.
-Tekstvakstijlen (HOOFDLETTERS, omtrek, schaduw), Opslaan als JPG, Scherpere kleine memes en de sjabloonsuggesties beginnen ook uitgeschakeld.
+**Alles begint uitgeschakeld.** Elke schakelaar in Instellingen staat de eerste keer dat je de app opent uit, en de app gaat niet online totdat je iets indrukt. Het thema volgt de licht/donker-instelling van je apparaat totdat je er een kiest.
+Tekstvakstijlen (HOOFDLETTERS, omlijning, schaduw), Opslaan als JPG, Scherpere kleine memes, de sjabloonvoorstellingen en de "Gemaakt met"-link staan ook uitgeschakeld. **Instellingen → AI/Internet:** **Internet** staat uitgeschakeld en **Wie antwoordt ✨** staat op **Uit**. **Backup** staat uit. Logs worden alleen op deze computer bewaard.
 
 ## Downloaden en uitvoeren
 
 ### Windows 10 / 11 (64-bit)
 1. Download **`aGoldenMeme.exe`** van de [laatste release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
 2. Voer het uit. Er hoeft niets geïnstalleerd te worden.
-3. Het bestand is niet code-ondertekend (dat kost elk jaar geld), dus Windows kan zeggen *"Windows heeft je PC beschermd"*: klik **Meer informatie → Desondanks uitvoeren**. Om er zeker van te zijn dat het bestand daadwerkelijk van deze code is gebouwd, bekijk [Het zelf controleren](#checking-it-yourself).
+3. Het bestand is niet code-ondertekend (dat kost elk jaar geld), dus Windows kan *"Windows heeft je pc beschermd"* tonen: klik op **Meer info → Alsnog uitvoeren**. Om zeker te weten dat het bestand echt is gebouwd uit deze code, zie [Zelf controleren](#checking-it-yourself).
 
 ### Linux (64-bit)
-1. Download **`aGoldenMeme.AppImage`** van de [laatste versie](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
-2. Maak het uitvoerbaar: rechtsklik → Eigenschappen → *Sta toe dat het bestand als programma wordt uitgevoerd*, of `chmod +x aGoldenMeme.AppImage`.
-3. Open het. Er is niets te installeren, geen beheerdersrechten nodig. Als het niet opent, start het dan vanaf een terminal om te zien waarom; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).
+1. Download **`aGoldenMeme.AppImage`** van de [laatste release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest).
+2. Maak het uitvoerbaar: rechtermuisknop → Eigenschappen → *Bestand als programma uitvoeren*, of `chmod +x aGoldenMeme.AppImage`.
+3. Open het. Er hoeft niets geïnstalleerd te worden, geen beheerdersrechten nodig. Als het niet opent, start het dan vanuit een terminal om de reden te zien; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).
 
 ### Android 10 of nieuwer
-1. Download **`aGoldenMeme.apk`** van de [laatste release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) op je telefoon.
-2. Open het en sta je browser toe apps te installeren wanneer Android dit vraagt.
-3. Installeer. Updates komen enkel van deze repo.
+1. Download **`aGoldenMeme.apk`** van de [nieuwste release](https://github.com/SirGoldenTaco/agoldenmeme-public/releases/latest) op je telefoon.
+2. Open het en geef je browser toestemming om apps te installeren wanneer Android dit vraagt.
+3. Installeer. Updates komen uitsluitend uit deze repo.
 
-Of installeer het via [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), dat elke aGolden app installeert en bijwerkt.
+Of installeer het via [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), die elke aGolden-app installeert en bijwerkt.
 
-De .exe en de AppImage draaien vanaf elke map waarin je ze plaatst, en je kunt ze op elk moment verplaatsen: de app bewaart alles in
+De .exe en de AppImage worden uitgevoerd vanuit elke map waarin je ze plaatst, en je kunt ze op elk moment verplaatsen: wat de app bewaart, staat in
 zijn eigen map (zie [Waar het dingen bewaart](#where-it-keeps-things)), nooit ernaast.
 
 ## Waar het dingen bewaart
 
 - **Windows:** alles wat de app bewaart, staat in één map van je eigen Windows-account, `C:\Users\<you>\aGolden\aGoldenMeme`:
-  `Settings` (concepten, Mijn memes, Mijn sjablonen, favorieten, de instellingen, de AI-modellen zodra ze zijn gedownload, je Claude-sleutel als je die toevoegt), `Files` (je opgeslagen memes, tenzij je een andere map kiest) en, als de app een hulpprogramma nodig heeft, `bin` (gecontroleerd aan de hand van de
-  SHA-256 vóór elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan het openen, dus elk account
-  op een gedeelde pc heeft zijn eigen.
+  `Settings` (concepten, Mijn memes, Mijn sjablonen, favorieten, de instellingen ervan, de AI-modellen zodra gedownload, je AI-sleutels als je er enige toevoegt, `logs` met de eigen foutenlijst van de app), `Files` (je opgeslagen memes, tenzij je een andere map kiest) en, als de app een hulpprogramma nodig heeft, `bin` (gecontroleerd op basis van de
+  SHA-256 voor elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan het openen, dus elk account
+  op een gedeelde PC heeft het zijne.
 - **Linux:** hetzelfde, in `~/aGolden/aGoldenMeme`.
-- **Android:** instellingen en sleutels blijven binnen de app; bestanden die je opslaat, gaan naar `Documents/aGoldenApps/aGoldenMeme` (oudere mappen worden daar één keer naartoe verplaatst; een bestand dat Android niet laat verplaatsen, blijft waar het is).
-- **De .exe (of AppImage) kan in elke map staan** en je kunt hem op elk moment verplaatsen: er hangt niets af van waar hij staat. Hij verplaatst zichzelf nooit.
-- **Van een eerdere versie:** de instellingen worden hier één keer naartoe verplaatst vanuit `%APPDATA%\aGoldenMeme` (Linux `~/.config/aGoldenMeme`);
-  de oude map wordt pas verwijderd nadat de kopie is gecontroleerd. Een bestandenmap die een eerdere versie gebruikte en nog bestanden bevat, blijft in gebruik (er wordt niets automatisch verplaatst).
-- **Sleutels (je Claude API-sleutel) worden versleuteld bewaard:** op Windows met de eigen beveiliging van Windows voor je account (DPAPI), op Linux in de
-  systeem keyring (zonder keyring: alleen terwijl de app draait, dus je voert hem de volgende keer opnieuw in), op Android in de Android Keystore.
-  Een sleutel die een eerdere versie in platte tekst bewaarde, wordt de eerste keer dat hij wordt gelezen versleuteld.
+- **Android:** instellingen en sleutels blijven binnen de app; bestanden die je opslaat gaan naar `Documents/aGoldenApps/aGoldenMeme` (oudere mappen worden één keer daarheen verplaatst; een bestand dat Android niet verplaatst, blijft waar het is).
+- **De .exe (of AppImage) kan in elke map staan** en je kunt hem op elk moment verplaatsen: niets hangt af van waar hij staat. Hij verplaatst
+  zichzelf nooit.
+- **Kom je van een eerdere versie:** de instellingen ervan worden één keer hierheen verplaatst vanuit `%APPDATA%\aGoldenMeme` (Linux `~/.config/aGoldenMeme`);
+  de oude map wordt alleen verwijderd nadat de kopie is gecontroleerd. Een bestandenmap die een eerdere versie gebruikte en nog steeds
+  bestanden bevat, blijft in gebruik (niets verplaatst zichzelf).
+- **Sleutels en wachtwoorden (je AI-sleutels, en de WebDAV- en Backup-wachtwoorden) worden versleuteld bewaard:** op Windows met de eigen bescherming van Windows voor je account (DPAPI), op Linux in de
+  systeemkeyring (zonder keyring: alleen terwijl de app draait, dus je voert het de volgende keer opnieuw in), op Android in de Android Keystore.
+  Eén die een eerdere versie in platte tekst bewaarde, wordt versleuteld de eerste keer dat het wordt gelezen.
 
-**Instellingen → Opslaan → Wijzigen…** kiest een andere map; **Standaard gebruiken** keert terug. Wanneer je het wijzigt, vraagt de app of je wilt verplaatsen wat er al is opgeslagen: er wordt niets verplaatst vanuit een map die je hebt gekozen (alleen vanuit de eigen Files-map); alles anders in die map blijft staan, en als er niets van zijn eigen is, wordt er niets gevraagd. Instellingen → **Map van deze app** → **Openen** laat zien waar de app zelf staat.
+**Instellingen → Bezig met opslaan → Wijzig…** kiest een andere map; **Gebruik de standaard** gaat terug. Als je het wijzigt, vraagt de app of wat al is opgeslagen moet worden verplaatst: niets verplaatst vanuit een map die je hebt gekozen (alleen vanuit de eigen Files-map); alles anders in die map blijft, en als er niets van de app zelf is, wordt er niets gevraagd. Instellingen → **Waar de app staat** toont waar de app zelf staat, met **Toon** en **Verplaats…**.
 
-## Wat het op je PC aanraakt
+## Wat het op je PC raakt
 
 ### Windows
 | | |
 |---|---|
-| **Leest** | De afbeeldingen die je opent, plakt of sleept. |
-| **Notities van aGoldenHub** | Terwijl de app draait, zoekt hij ongeveer twee keer per seconde naar twee kleine notitiebestanden in zijn eigen `Settings` map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat hij de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer je **Forceer sluiten** kiest (de geopende kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je daar op de app klikt terwijl deze al open is (hij komt naar voren). De app verwijdert de notitie en leest er niets uit; hij verwijdert ook een achtergebleven notitie bij het opstarten. Er gaat niets online. |
-| **Schrijft** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (opgeslagen memes) en `C:\Users\<you>\aGolden\aGoldenMeme\Settings` (concepten, Mijn memes, Mijn sjablonen, favorieten, instellingen, de AI-modellen zodra ze zijn gedownload, je Claude sleutel als je die toevoegt, versleuteld). |
-| **Wijzigingen aan Windows** | Alleen als je *Opstarten met Windows* inschakelt: één vermelding in de opstartlijst van je gebruiker (Taakbeheer → Opstartapps), verwijderd wanneer je het uitschakelt. |
-| **Administratorrechten** | Nooit gevraagd. |
+| **Leest** | De afbeeldingen die je opent, plakt of erin sleept. |
+| **Notities van aGoldenHub** | Terwijl de app draait, kijkt het ongeveer twee keer per seconde naar twee kleine notitiebestanden in de eigen `Instellingen`-map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat het de app bijwerkt, deinstalleert of sluit, of door een tweede exemplaar van deze app als je **Force close** kiest (het open exemplaar sluit dan op de gewone manier), en `raise.txt`, achtergelaten door aGoldenHub als je de app daar klikt terwijl deze al open is (die komt dan naar voren). De app verwijdert de notitie en leest er niets uit; het verwijdert ook een overgebleven exemplaar bij het opstarten. Er gaat niets online. |
+| **Schrijft** | `C:\Users\<you>\aGolden\aGoldenMeme\Files` (opgeslagen memes) en `C:\Users\<you>\aGolden\aGoldenMeme\Settings` (concepten, Mijn memes, Mijn sjablonen, favorieten, instellingen, de AI-modellen zodra gedownload, je AI-sleutels als je er welke toevoegt, versleuteld, en `logs`: de eigen foutenlijst van de app). |
+| **Wijzigingen aan Windows** | Alleen als je *Start with Windows* inschakelt: één item in de opstartlijst van je gebruiker (Taakbeheer → Opstartprogramma's), verwijderd als je het uitschakelt. |
+| **Beheerdersrechten** | Worden nooit gevraagd. |
 
 ### Linux
 | | |
 |---|---|
-| **Leest** | De afbeeldingen die je opent, plakt of sleept. |
-| **Schrijft** | `~/aGolden/aGoldenMeme/Settings` (concepten, Mijn memes, Mijn sjablonen, favorieten, instellingen, de AI-modellen zodra ze zijn gedownload, je Claude-sleutel als je die toevoegt, versleuteld), en `~/aGolden/aGoldenMeme/Files` (opgeslagen memes). Tijdens een update die je kiest: de nieuwe `.AppImage` wordt naast de huidige gedownload en over deze heen geschreven. |
-| **Wijzigingen aan je systeem** | Alleen als je *Starten bij inloggen* inschakelt: één bestand in `~/.config/autostart`, verwijderd wanneer je het uitschakelt. |
-| **Administratorrechten** | Nooit gevraagd. |
+| **Leest** | De afbeeldingen die je opent, plakt of erin sleept. |
+| **Schrijft** | `~/aGolden/aGoldenMeme/Settings` (concepten, Mijn memes, Mijn sjablonen, favorieten, instellingen, de AI-modellen zodra gedownload, je AI-sleutels als je er enige toevoegt, versleuteld, en `logs`: de eigen foutenlijst van de app), en `~/aGolden/aGoldenMeme/Files` (opgeslagen memes). Tijdens een door jou gekozen update: de nieuwe `.AppImage` wordt gedownload naast de versie die je draait en daarover hernoemd. |
+| **Wijzigingen aan je systeem** | Alleen als je *Start wanneer ik inlog* inschakelt: één bestand in `~/.config/autostart`, verwijderd wanneer je het uitschakelt. |
+| **Beheerdersrechten** | Worden nooit gevraagd. |
 
 ### Android
 | | |
 |---|---|
-| **Leest** | De afbeeldingen die je opent, plakt of deelt naar de app. |
-| **Schrijft** | `Documents/aGoldenApps/aGoldenMeme` (opgeslagen memes) en zijn eigen privéopslag. |
-| **Rechten** | Internet; installeert zelf updates (Android vraagt dit). |
+| **Leest** | De afbeeldingen die u opent, plakt of ermee deelt. |
+| **Schrijft** | `Documents/aGoldenApps/aGoldenMeme` (opgeslagen memes) en zijn eigen privé-opslag. |
+| **Machtigingen** | Internet; eigen updates installeren (Android vraagt hierom). |
 
-## Wat het via het internet verstuurt
+## Wat het via internet verstuurt
 
-**Op zichzelf:** niets. Het controleert alleen op updates wanneer je op *Controleer op updates* drukt (Windows en Linux; of omlaag trekt op Android), of elke keer dat het opent als je *Controleer op updates bij het openen van de app* inschakelt. Het installeert nooit vanzelf: je drukt op Bijwerken, tenzij je *Direct installeren wanneer ik op Controleer op updates druk* inschakelt (dan installeert een controle die je start wat het vindt).
+**Op zichzelf:** niets. Het controleert alleen op updates wanneer je op *Controleer op updates* drukt (Windows en Linux; of naar beneden veegt op Android), of elke keer dat het opent als je *Controleer op updates wanneer de app opent* inschakelt. Het installeert nooit vanzelf: je drukt op Bijwerken, tenzij je *Installeer direct wanneer ik op Controleer op updates druk* inschakelt (dan installeert een controle die je start wat het vindt).
 
-- **Op Windows** is de ingebouwde spellingscontrole uitgeschakeld, dus wordt er geen spellingwoordenboek gedownload wanneer de app opent.
+- **Op Windows** is de ingebouwde spellingscontrole uit, dus er wordt geen spellingwoordenboek gedownload wanneer de app opent.
 
 Alles anders gebeurt alleen wanneer je de functie gebruikt:
 
-- **Sjablonen (uitgeschakeld totdat je ze inschakelt):** `api.imgflip.com`, `i.imgflip.com`, `imgflip.com`: de populaire lijst en afbeeldingen met *Toon de populaire sjablonen*, en gerelateerde sjablonen in de editor met *Toon gerelateerde sjablonen in de editor*. Niets van jou wordt verzonden.
-- **✨ Vraag Claude, "Meer zoals dit" (optioneel, standaard uitgeschakeld):** wat je hebt getypt en kleine kopieën van sjabloonafbeeldingen naar `api.anthropic.com`, met je eigen Claude API-sleutel.
-- **✂️ Wis & knip uit:** de eerste keer vraagt de app *"Dit downloadt ongeveer 72 MB één keer, van huggingface.co. Doorgaan?"*. Pas na **Downloaden** krijgt het de achtergrondverwijderaar *briaai/RMBG-1.4* (ongeveer 44 MB) en de gum *MI-GAN* (ongeveer 28 MB) van `huggingface.co` (aangeboden vanaf de bestandshost `us.aws.cdn.hf.co`), bewaart ze, en vraagt het nooit meer. **Annuleren** downloadt niets. De AI-engine zelf (ONNX Runtime Web) is ingebouwd in de app. Je afbeeldingen blijven op je apparaat.
-- **🔍 Scherpe kopie:** alleen wanneer je erop drukt: **je afbeelding** (een kopie tot 1400 px) gaat alleen naar de zoekmachines die je hebt aangevinkt in Instellingen (Yandex, Google Lens, Bing, TinEye (via het resultaatadres, `tineye.com/api/v1/result_json/`), SauceNAO, IQDB; er is er geen aangevinkt in het begin). De pagina's en afbeeldingen die ze vinden worden vervolgens geopend en gedownload om met de jouwe te vergelijken.
-- **Updatecontroles:** `github.com`: waar het adres van de "nieuwste release" van deze repo naar verwijst (dat is de nieuwste versie), en de directe downloadlink van het bestand wanneer je op Bijwerken drukt. GitHub telt geen van beide mee voor de uurgrens; als het ooit zegt "te veel", laat de app je weten wanneer je het opnieuw kunt proberen.
+- **Sjablonen (uit totdat je ze aanzet):** `api.imgflip.com`, `i.imgflip.com`, `imgflip.com`: de populaire lijst en afbeeldingen met *Populaire sjablonen tonen*, en gerelateerde sjablonen in de editor met *Gerelateerde sjablonen tonen in de editor*. Er wordt niets van jou verzonden.
+- **De AI die je kiest** (Instellingen → AI/Internet, begint op Uit), alleen voor **✨ Vraag AI**, "Meer als dit" en *Gebruik AI voor "Meer als dit" en gerelateerde sjablonen*: wat je typte en kleine kopieën van sjabloonafbeeldingen, met je sleutel. **Claude:** `api.anthropic.com`; **OpenRouter:** `openrouter.ai`; **Andere dienst:** het adres dat je typte; **Op deze pc (Ollama):** `127.0.0.1:11434`, wat nooit je computer verlaat.
+- **WebDAV / Nextcloud**, alleen als je Backup met een WebDAV-locatie en Internet hebt aangezet: de back-upkopie, naar het adres dat je typte.
+- **✂️ Wis & knip uit:** de eerste keer vraagt de app *"Dit downloadt ongeveer 72 MB een keer, van huggingface.co. Doorgaan?"*. Pas na **Download** haalt het de achtergrondverwijderaar *briaai/RMBG-1.4* (ongeveer 44 MB) en de gum *MI-GAN* (ongeveer 28 MB) van `huggingface.co` (geleverd via diens bestandshost `us.aws.cdn.hf.co`), bewaart ze en vraagt nooit opnieuw. **Annuleren** downloadt niets. De AI-engine zelf (ONNX Runtime Web) is in de app ingebouwd. Je afbeeldingen blijven op je apparaat.
+- **🔍 Scherper kopiëren:** alleen als je erop drukt: **je afbeelding** (een kopie tot 1400 px) gaat alleen naar de zoekmachines die je in Instellingen hebt aangevinkt (Yandex, Google Lens, Bing, TinEye (via diens resultatenadres, `tineye.com/api/v1/result_json/`), SauceNAO, IQDB; er is er aanvankelijk geen aangevinkt). De pagina's en afbeeldingen die ze vinden, worden dan geopend en gedownload om ze met de jouwe te vergelijken.
+- **Bijwerkcontroles:** `github.com`: waar het adres van de "nieuwste release" van deze repo naar wijst (dat is de nieuwste versie), en de gewone downloadlink van het bestand als je op Bijwerken drukt. GitHub telt geen van beide mee in het per uur limiet; als het ooit "te veel" zegt, vertelt de app je het tijdstip om het opnieuw te proberen.
 
-- **De aGoldenHub kaart en balk** (Instellingen → aGoldenHub): de kaart toont een van de andere publieke aGolden apps, met een link naar
-  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub balk onderin de app** (standaard uitgeschakeld) voegt een balk toe die door ze heen gaat. Beide zijn
-  gewone links: er wordt niets geladen of verzonden totdat je op een ervan klikt.
+- **De aGoldenHub-kaart en balk** (Instellingen → aGoldenHub): de kaart toont een van de andere openbare aGolden-apps, met een link naar
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **De aGoldenHub-balk onderaan de app tonen** (aanvankelijk uit) voegt een balk toe die door ze heen gaat. Beide zijn
+  gewone links: er wordt niets geladen of verzonden totdat je erop klikt.
 
-Dit is de volledige lijst met adressen in de code. Er is geen account, geen advertenties, geen analyses en geen logserver. Een Claude API sleutel, als je die toevoegt, blijft op je apparaat en gaat alleen naar `api.anthropic.com` (elk antwoord kost een paar cent op je eigen Claude Console account).
+Dit is de volledige lijst van adressen in de code. Er is geen account, geen advertenties, geen analytics en geen logserver. Een AI-sleutel, als je er een toevoegt, blijft op je apparaat en gaat alleen naar de AI waartoe deze behoort.
 
 ## Pop-ups en opdrachtvensters
 
-Elke vraag en bericht is een eigen pop-up van de app, met een eigen uitstraling. Een opdrachtvenster verschijnt slechts in twee gevallen, en een pop-up in de app kondigt dit eerst aan, met wat het doet: tijdens de installatie van een update (**Update naar v…**, **Geforceerde update**, of **Direct installeren wanneer ik op Controleer op updates druk**: de eigen opdrachtprompt van Windows wacht tot de app sluit, plaatst de nieuwe versie in plaats van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **Reset de app** / **Verwijderen** in de Gevaarzone (het voltooit de taak zodra de app is gesloten).
+Elke vraag en bericht is een eigen pop-up van de app, in de eigen uitstraling ervan. Een command window wordt alleen in twee gevallen getoond, en een in-app pop-up zegt dat eerst, met wat het doet: terwijl een update wordt geïnstalleerd (**Update to v…**, **Force update**, of **Install right away when I press Check for updates**: het eigen command prompt van Windows wacht tot de app is gesloten, plaatst de nieuwe versie ter vervanging van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **Reset the app** / **Uninstall** in de Danger zone (het voltooit de klus zodra de app is gesloten).
 
-**Geforceerd sluiten** (aangeboden wanneer je een tweede exemplaar opent terwijl er al één open staat): als het open exemplaar als administrator wordt uitgevoerd en Windows weigert het te sluiten, geeft een pop-up dit aan en vraagt het eerst. Pas na **Ja** start de app één keer Windows PowerShell zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en dat exemplaar te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
+**Force close** (aangeboden als je een tweede kopie opent terwijl er al één open is): als de open kopie als beheerder draait en Windows het sluiten weigert, zegt een pop-up dat en vraagt eerst. Pas na **Yes** start de app Windows PowerShell één keer, zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en die kopie te sluiten; er wordt niets anders uitgevoerd. **No** laat alles zoals het is.
 
-De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is ingeschakeld) heeft een vakje **Niet nogmaals vragen**: het aanvinken en drukken op **Sluiten** schakelt **Vraag voor het sluiten** uit, en Instellingen schakelt het weer in. Geen andere pop-up heeft zo'n vakje; de Gevaarzone en alles wat bestanden verplaatst of verwijdert, vragen elke keer.
+De vraag **Quit …?** (getoond als **Ask before quitting** aan staat) heeft een **Don't ask again**-vakje: als je dat aanvinkt en **Quit** drukt, wordt **Ask before quitting** uitgeschakeld, en Instellingen schakelt het weer in. Geen andere pop-up heeft zo’n vakje; de Danger zone en alles wat bestanden verplaatst of verwijdert, vraagt elke keer.
 
-## Controleer het zelf
+## Zelf controleren
 
-- **De code:** alles wat de app uitvoert, staat in deze repo (`desktop/` en `web/` voor Windows en Linux, `android/` voor Android).
-- **Gebouwd door GitHub:** elke release wordt gemaakt door GitHub Actions van deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op de eigen machines van GitHub; er wordt niets handmatig geüpload. Elke release noemt de commit en linkt naar de exacte build.
-- **Ondertekende verklaringen:** GitHub ondertekent een overzicht van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
+- **De code:** alles wat de app uitvoert staat in deze repo (`desktop/` en `web/` voor Windows en Linux, `android/` voor Android).
+- **Gebouwd door GitHub:** elke release wordt door GitHub Actions gemaakt uit deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op de eigen machines van GitHub; er wordt niets handmatig geüpload. Elke release noemt de commit en bevat een link naar de exacte build.
+- **Ondertekende attestaties:** GitHub ondertekent een record van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
 
   ```
   gh attestation verify aGoldenMeme.exe -R SirGoldenTaco/agoldenmeme-public
@@ -158,10 +168,10 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   gh attestation verify aGoldenMeme.AppImage -R SirGoldenTaco/agoldenmeme-public
   ```
 
-- **SHA-256 en VirusTotal:** bij elke release wordt de SHA-256 van elk bestand vermeld en een link naar de VirusTotal scan (ongeveer 70 antivirus engines).
-- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden gestuurd.
-- **De Android signing key** is alleen voor de aGolden publieke edities; het certificaat vermeldt geen persoon (`CN=aGolden public edition`).
-- **Zelf bouwen:** fork de repo en voer de *Build apps* workflow uit, of op je PC:
+- **SHA-256 en VirusTotal:** elke release bevat de SHA-256 van elk bestand en een link naar de VirusTotal-scan (ongeveer 70 antivirus-engines).
+- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden verzonden.
+- **De Android-ondertekeningskey** is uitsluitend bestemd voor de openbare edities van aGolden; het certificaat noemt geen persoon (`CN=aGolden public edition`).
+- **Bouw het zelf:** fork de repo en voer de *Build apps*-workflow uit, of op je PC:
 
   Windows (Node.js 22):
 
@@ -172,7 +182,7 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -181,54 +191,57 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   cd android
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Het verwijderen
 
-> ⚠️ **Reset the app** en **Verwijderen** kunnen niet ongedaan worden: ze verwijderen je concepten, **My memes**, **My templates**, favorieten, de gedownloade AI-modellen en de instellingen, inclusief je Claude-sleutel. **Bestanden die je hebt opgeslagen blijven behouden** tenzij je de onderstaande vakje aanvinkt.
+> ⚠️ **De app resetten** en **Verwijderen** kunnen niet ongedaan worden gemaakt: ze verwijderen je concepten, **Mijn memes**, **Mijn sjablonen**, favorieten, de gedownloade AI-modellen en de bijbehorende instellingen, inclusief je AI-sleutels en de foutlog. **Bestanden die je hebt opgeslagen blijven behouden**, tenzij je het vakje hieronder aanvinkt, en ook de kopieën van Backup (`Backups`, en de locaties die je hebt gekozen): verwijder deze zelf als je ze weg wilt.
 
-**Vanuit de app:** Instellingen → **Gevaarlijke zone** (donkerrood, ingeklapt tot je het opent). Druk 3 keer op een knop, dan vraagt de app het nog een keer en laat precies zien wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
+**Via de app:** Instellingen → **Gevarenzone** (donkerrood, ingeklapt totdat je het opent). Druk drie keer op een knop, waarna de app
+nogmaals vraagt en precies toont wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
 
-- **Reset the app** leegt de `Settings` map en opent deze opnieuw.
-- **Uninstall** verwijdert de `Settings` en `bin` mappen, de snelkoppelingen en bij het opstarten met Windows (Linux: bij inloggen), en vertelt je
-  waar de .exe zich bevindt (die wordt ook verwijderd als hij zich in de map van de app bevindt; anders moet je hem zelf verwijderen).
-  **Memes die je hebt opgeslagen blijven behouden**, tenzij je **Ook mijn opgeslagen bestanden verwijderen (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die je zelf hebt gekozen blijft altijd behouden. De map van de app verdwijnt alleen als er niets meer in zit.
+- **De app resetten** leegt de `Settings`-map en opent deze opnieuw.
+- **Verwijderen** verwijdert de `Settings`- en `bin`-map, de snelkoppelingen en het opstarten met Windows (Linux: bij het inloggen), en vertelt je
+  waar de .exe staat (deze wordt alleen ook verwijderd als deze zich in de map van de app bevindt; anders verwijder je deze zelf).
+  **Memes die je hebt opgeslagen blijven behouden**, tenzij je **Verwijder ook mijn opgeslagen bestanden (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die
+  je zelf hebt gekozen, blijft altijd behouden. De map van de app wordt alleen verwijderd als er niets meer in overblijft.
 
 **Handmatig:**
 
-**Windows:** Sluit het (ook vanuit het systeemvak) en verwijder `aGoldenMeme.exe` waar je het ook hebt geplaatst, en vervolgens `C:\Users\<you>\aGolden\aGoldenMeme`
-(de `Files` map bevat wat je hebt opgeslagen: bewaar deze als je hem wilt behouden). Als je *Start with Windows* hebt ingeschakeld, schakel het dan eerst uit.
+**Windows:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenMeme.exe` waar je deze ook hebt geplaatst, en daarna `C:\Users\<you>\aGolden\aGoldenMeme`
+(de `Files`-map hierin bevat wat je hebt opgeslagen: behoud deze als je dat wilt). Als je *Start met Windows* hebt ingeschakeld, schakel dit dan eerst uit.
 
-**Linux:** Sluit het (ook vanuit het systeemvak) en verwijder `aGoldenMeme.AppImage`, en vervolgens `~/aGolden/aGoldenMeme`. Als je *Start when I sign in* hebt ingeschakeld,
-schakel het dan eerst uit (of verwijder het bestand in `~/.config/autostart`). Een sleutel die in je systeem keyring is opgeslagen, blijft daar totdat je
-hem verwijdert met de keyring-app van je desktop.
+**Linux:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenMeme.AppImage`, en daarna `~/aGolden/aGoldenMeme`. Als je *Start wanneer ik inlog* hebt ingeschakeld,
+schakel dit dan eerst uit (of verwijder het bijbehorende bestand in `~/.config/autostart`). Een sleutel die in je systeemkeyring is opgeslagen, blijft daar totdat je deze
+verwijdert met de keyring-app van je desktop.
 
-**Android:** Instellingen → Gevaarlijke zone → **Uninstall** (met hetzelfde vakje: wanneer aangevinkt, worden je opgeslagen bestanden in
-`Documents/aGoldenApps/aGoldenMeme` direct verwijderd, zelfs als je vervolgens de eigen uninstall van Android annuleert), of verwijder het zoals elke app (houd het pictogram ingedrukt → Uninstall): de instellingen en sleutels verdwijnen ermee; bestanden die je hebt opgeslagen in
+**Android:** Instellingen → Gevarenzone → **Verwijderen** (met hetzelfde vakje: als dit is aangevinkt, worden je opgeslagen bestanden in
+`Documents/aGoldenApps/aGoldenMeme` direct verwijderd, zelfs als je de eigen verwijdering van Android daarna annuleert), of verwijder de app
+zoals elke andere app (lang op het icoon drukken → Verwijderen): de instellingen en sleutels gaan er mee weg; bestanden die je hebt opgeslagen in
 `Documents/aGoldenApps/aGoldenMeme` blijven behouden.
 
-## Notes
+## Opmerkingen
 
-- Windows 10 / 11 (64-bits), Linux (64-bits) en Android 10 of nieuwer.
-- De populaire sjablonen zijn afbeeldingen van anderen, weergegeven van imgflip.com; respecteer hun rechten wanneer je ze deelt.
-- Lettertypen in `web/fonts` zijn open lettertypen (SIL Open Font License, zie `web/fonts/LICENSES.txt`).
-- De AI-engine in `web/ort` is ONNX Runtime Web (MIT licentie, zie [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)).
-- Een hobbyproject, geleverd zoals het is, zonder garantie.
+- Windows 10 / 11 (64-bit), Linux (64-bit) en Android 10 of nieuwer.
+- De populaire templates zijn foto's van anderen, afkomstig van imgflip.com; respecteer hun rechten wanneer je ze deelt.
+- De lettertypen in `web/fonts` zijn open lettertypen (SIL Open Font License, zie `web/fonts/LICENSES.txt`).
+- De AI-engine in `web/ort` is ONNX Runtime Web (MIT-licentie, zie [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)).
+- Een hobbyproject, verstrekt zoals het is, zonder garantie.
 - Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md).
 
-## Wat er veranderd is
+## Wat is er veranderd
 
-Bekijk [CHANGELOG.md](CHANGELOG.md). Elke release bevat ook een lijst met de gewijzigde bestanden ten opzichte van de vorige versie, met een link naar de regel-voor-regel vergelijking.
+Zie [CHANGELOG.md](CHANGELOG.md). Elke release bevat ook een lijst met de bestanden die sinds de vorige release zijn gewijzigd, met een link naar de regel-voor-regelvergelijking.
 
-## Licence
+## Licentie
 
 [MIT](LICENSE).
 
-## About
+## Over
 
-Maakt memes op Windows, Linux en Android, in de stijl van de generator van imgflip: sjablonen, tekst, afbeeldingen, tekenen. Geen account, geen tracking.
+Maakt memes op Windows, Linux en Android, in de stijl van de generator van imgflip: templates, tekst, afbeeldingen, tekenen. Geen account, geen tracking.
