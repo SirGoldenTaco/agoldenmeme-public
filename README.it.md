@@ -1,4 +1,4 @@
-<!-- source-sha256: 629dbc620327d8e82e33ce5dbefcb1b5e00bb537ae65c651cdbcca4268d4cd8a -->
+<!-- source-sha256: 465104d56072ccfc1b3ce81c644a1c712888e28c17427ca04863eb6f501cc55d -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
 
 # aGoldenMeme
@@ -19,7 +19,7 @@ L'app si apre nella lingua del tuo dispositivo, se disponibile, altrimenti in in
 
 ## Ringraziamenti speciali
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): cervello umano, test e idee
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): cervello umano, test e idee
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): cervello umano, test e idee
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): cervello umano, test e idee
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): cervello umano, test e idee

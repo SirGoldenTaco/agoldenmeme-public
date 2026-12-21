@@ -1,4 +1,4 @@
-<!-- source-sha256: 629dbc620327d8e82e33ce5dbefcb1b5e00bb537ae65c651cdbcca4268d4cd8a -->
+<!-- source-sha256: 465104d56072ccfc1b3ce81c644a1c712888e28c17427ca04863eb6f501cc55d -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenMeme
@@ -19,7 +19,7 @@ Uygulama, cihazınızın diline sahipse o dilde, yoksa İngilizce olarak açıl�
 
 ## Özel teşekkürler
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): insan beyni, test ve fikirler
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): insan beyni, test ve fikirler
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): insan beyni, test ve fikirler
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): insan beyni, test ve fikirler
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): insan beyni, test ve fikirler

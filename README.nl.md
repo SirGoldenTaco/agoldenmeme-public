@@ -1,4 +1,4 @@
-<!-- source-sha256: 629dbc620327d8e82e33ce5dbefcb1b5e00bb537ae65c651cdbcca4268d4cd8a -->
+<!-- source-sha256: 465104d56072ccfc1b3ce81c644a1c712888e28c17427ca04863eb6f501cc55d -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenMeme
@@ -19,7 +19,7 @@ De app opent in de taal van je apparaat als deze beschikbaar is, anders in het E
 
 ## Speciale dank
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): menselijk brein, testen & ideeën
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): menselijk brein, testen & ideeën
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): menselijk brein, testen & ideeën
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): menselijk brein, testen & ideeën
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): menselijk brein, testen & ideeën
