@@ -2,6 +2,9 @@
  * Everything is drawn at the picture's real size on one canvas; the screen shows it scaled to fit. */
 "use strict";
 const DESK = NATIVE.kind === "e", PHONE = NATIVE.kind === "a";
+// phone + tablet round (owner 12-19, pick B): the phone's width classes; text size zooms the page, and a page wider than the screen widens innerWidth, so the screen's width counts too
+function mFit() { if (!PHONE) return; const z = parseFloat(document.documentElement.style.zoom) || 1, w = Math.min(innerWidth, screen.width || innerWidth) / z, c = document.documentElement.classList; c.toggle("mN", w < 360); c.toggle("mT", w >= 700); }
+mFit(); addEventListener("resize", mFit); setTimeout(mFit, 500); new MutationObserver(mFit).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
 if (DESK) { const wc = document.getElementById("winCard"); if (wc) wc.hidden = false; }      // Settings → Window: the tray, start and quit switches (computer only)
 
 /* ------------------------------------------------------------------ small helpers */
@@ -148,8 +151,10 @@ function setRender(k) { RK = k; cv.width = Math.round(W() * k); cv.height = Math
 function fit() {
   // as large as fits: the stage is sticky, so it never takes more than about half of a phone screen
   // wide windows: the picture has the whole left side to itself (the editing column is on the right)
-  const st0 = $("edStage"), wide = innerWidth / (parseFloat(document.documentElement.style.zoom) || 1) >= 900 && st0.clientHeight > 100;
-  const availW = wide ? st0.clientWidth - 20 : Math.min(document.documentElement.clientWidth - 20, 1100), availH = wide ? st0.clientHeight - 20 : Math.max(180, innerHeight * (innerWidth < 700 ? 0.46 : 0.62));
+  // a tablet (html.mT) has the picture beside the editing column too; when the top row takes more than a fifth of the screen
+  // (big text on a small phone; phones only, the computer keeps its picked look) the picture keeps to about half of what is left under it, so the tools and text boxes can still be reached (12-19)
+  const st0 = $("edStage"), wide = (innerWidth / (parseFloat(document.documentElement.style.zoom) || 1) >= 900 || document.documentElement.classList.contains("mT")) && st0.clientHeight > 100;
+  const availW = wide ? st0.clientWidth - 20 : Math.min(document.documentElement.clientWidth - 20, 1100), sh = $("edScroll").clientHeight || innerHeight, availH = wide ? st0.clientHeight - 20 : Math.max(120, Math.min(innerHeight * (innerWidth < 700 ? 0.46 : 0.62), PHONE && sh < innerHeight * 0.8 ? sh * 0.55 : Infinity));
   const k = Math.min(availW / W(), availH / H(), wide ? 4 : 1.6);
   const cw = Math.round(W() * k * Z), ch = Math.round(H() * k * Z);
   cv.style.width = cw + "px"; cv.style.height = ch + "px";
