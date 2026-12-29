@@ -15,7 +15,6 @@ contextBridge.exposeInMainWorld("native", {
   openFolder: () => ipcRenderer.invoke("open-folder"),
   handedFiles: () => ipcRenderer.invoke("handed-files"),          // pictures the app was started with
   onOpenFile: (cb) => ipcRenderer.on("open-file", () => cb()),
-  httpPost: (url, headers, body) => ipcRenderer.invoke("http-post", url, headers, body),
   grab: (url, opts) => ipcRenderer.invoke("grab", url, opts),
   engineSearch: (id, job) => ipcRenderer.invoke("engine-search", id, job),
   engineShow: (id) => ipcRenderer.invoke("engine-show", id),

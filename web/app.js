@@ -32,7 +32,6 @@ const madeOn = () => { try { const v = localStorage.getItem("agMadeWith"); retur
 const madeSet = (on) => { try { localStorage.setItem("agMadeWith", on ? "1" : "0"); } catch (e) {}      // Settings → Sharing and the tick box stay the same
   const s = document.getElementById("sMadeWith"); if (s) s.checked = on; const bx = document.querySelector("#agMadeBox input"); if (bx) bx.checked = on; };
 const madeLine = () => "Made with " + MADE.app + " · " + MADE.link;
-const madeText = (t) => madeOn() ? String(t).replace(/\s+$/, "") + "\n\n" + madeLine() : t;
 /* the line on a small plate in the bottom-right corner of a picture, in the app's own look */
 async function madeStamp(blob, type) {
   if (!madeOn() || !blob || (blob.type && !/^image\/(png|jpeg|webp)$/.test(blob.type))) return blob;   // pictures only (an animated GIF or a video is left as it is)
@@ -77,7 +76,7 @@ async function copyText(t) {
 }
 
 /* ------------------------------------------------------------------ settings (all on/off options live in Settings) */
-const OPT = Object.assign({ caps: false, outline: false, shadow: false, jpg: false, keep: false, upMain: false, popular: false, sharp: false, related: false, ai: false, aiModel: "claude-haiku-5-5" }, store.get("opt", {}));
+const OPT = Object.assign({ caps: false, outline: false, shadow: false, jpg: false, keep: false, upMain: false, popular: false, sharp: false, related: false, ai: false }, store.get("opt", {}));
 const saveOpt = () => store.set("opt", OPT);
 
 /* ------------------------------------------------------------------ storage: the draft, My memes, My templates */
@@ -876,7 +875,7 @@ async function openProject(base, name, opts) {
   P.layers = opts.layers || defaultBoxes(opts.boxes == null ? 2 : opts.boxes);
   undo = []; redo = []; dirty = !!opts.dirty; drag = null; openStyle = null; tool = ""; setTool(""); Z = 1; TX = TY = 0;
   { const me = P; DB.get("memes", me.id).then((o) => { if (me.orig === undefined) me.orig = o || null; }).catch(() => { if (me.orig === undefined) me.orig = null; }); }   // how My memes had it before this edit
-  $("editor").hidden = false; document.body.style.overflow = "hidden"; $("eRandom").hidden = true;
+  $("editor").hidden = false; $("eRandom").hidden = true;
   fit(); drawBoxes(); draw(); edButtons();
   try { await document.fonts.load('40px "Anton"'); await document.fonts.load('700 40px "Oswald"'); await document.fonts.load('700 40px "Comic Neue"'); } catch (e) {}
   draw();
@@ -925,7 +924,7 @@ async function closeEditor() {
         try { if (P.orig) await DB.put("memes", P.id, P.orig); else if (P.orig === null) await DB.del("memes", P.id); } catch (e) {}
       }
     }
-    dirty = false; $("editor").hidden = true; document.body.style.overflow = ""; P = null; draftClear(); await drawMine();
+    dirty = false; $("editor").hidden = true; P = null; draftClear(); await drawMine();
   } finally { closing = false; }
 }
 window.__agBack = () => { if ($("editor").hidden) return false; closeEditor(false); return true; };
@@ -1025,7 +1024,7 @@ async function drawMine() {
     const pv = el("div", "pv"); if (m.thumb) { const im = el("img"); im.src = m.thumb; im.alt = ""; pv.appendChild(im); } t.appendChild(pv);
     t.appendChild(el("div", "n", m.name || "meme"));
     if (m.draft) t.appendChild(el("span", "dr", "Draft"));
-    const x = el("span", "x", "✕"); x.title = "Delete"; x.onclick = async (e) => { e.stopPropagation(); await DB.del("memes", m.id); drawMine(); }; t.appendChild(x);
+    const x = el("span", "x", "✕"); x.title = "Delete"; x.onclick = async (e) => { e.stopPropagation(); if (!(await agConfirm("Delete " + (m.name || "this meme") + " from My memes?"))) return; await DB.del("memes", m.id); drawMine(); }; t.appendChild(x);
     const cp = el("span", "cp", "⧉"); cp.title = "Make a copy (a new version to edit)"; cp.onclick = async (e) => { e.stopPropagation(); try { await duplicateMeme(m); } catch (x2) { toast(plain(x2), true); } }; t.appendChild(cp);
     t.onclick = async () => { try { const u = await unpack(m, m.base); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, kind: "saved" }); P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } };
     box.appendChild(t);
@@ -1061,9 +1060,11 @@ madeBox($("eUp"));
 /* Settings → AI/Internet (owner 12-08): who answers ✨, the Internet switch, and what each one stops in this app */
 try {
   AGC.mount($("agcBox"));
-  AGC.aiUses(["✨ Ask beside the search box: describe a meme and the AI finds the template", "\"More like this\" and related templates picked by the AI (Use AI switch below)"]);
+  AGC.aiUses(["✨ Ask beside the search box: describe a meme and the AI finds the template", "\"More like this\" and related templates picked by the AI (Use AI switch below)", "✨ Make a look and ✨ AI surprise in Lists: a new design for your list (the names and the title are not sent)"]);
   AGC.netUses(["The popular templates and their pictures (imgflip.com)", "Searching imgflip's templates and the related templates in the editor", "🔍 Sharper copy (looks on the web)", "Downloading the background remover and the eraser the first time (✨ Erase & cut out)"]);
-  window.addEventListener("agclaude-change", () => { try { relatedDraw(); } catch (e) {} });
+  // the search box only speaks of the AI while one is picked
+  const askHint = () => { $("q").placeholder = tl(AGC.on() ? "Search templates, or describe the meme and ask the AI" : "Search templates"); };
+  askHint(); window.addEventListener("agclaude-change", () => { askHint(); try { relatedDraw(); } catch (e) {} });
 } catch (e) {}
 { const sm = $("sMadeWith"); if (sm) { sm.checked = madeOn(); sm.onchange = () => madeSet(sm.checked); } }
 $("eSave").onclick = guard(() => saveMeme()); $("eShare").onclick = guard(shareMeme); $("eCopy").onclick = guard(copyMeme);
@@ -1543,6 +1544,7 @@ const OUTB = ["eCopy", "eShare", "eNew", "eSave", "eUp", "agMadeBox"];
 function mkLayout() {
   const ed = $("editor"), on = mkWide() && !ed.hidden && !ed.classList.contains("away") && !$("tab-make").hidden;
   document.body.classList.toggle("mkA", on);
+  document.body.style.overflow = !ed.hidden && !ed.classList.contains("away") ? "hidden" : "";      // the page stands still only under the editor; the other tabs scroll with a meme open
   const tb = $("edToolBar"), ob = $("edOutBar"), moved = tb.contains($("tools"));
   if (on) {
     const row = document.getElementById("agname") || $("tabs").parentElement, hb = document.documentElement.classList.contains("ag-hb-on") ? 44 : 0;
@@ -1600,12 +1602,12 @@ function mdFit() {      // as tall as the window under the top row (the page its
 async function openMine(m) { try { const u = await unpack(m, m.base); show("make"); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, kind: "saved" }); if (P) P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } }
 
 /* ------------------------------------------------------------------ tabs, settings, start-up */
-function show(tab) { $("editor").classList.toggle("away", tab !== "make"); for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.tab === tab); for (const t of ["make", "mine", "set"]) $("tab-" + t).hidden = t !== tab; if (tab === "mine") drawMine(); if (tab === "set") drawAccount(); mkLayout(); }
+function show(tab) { $("editor").classList.toggle("away", tab !== "make"); for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.tab === tab); for (const t of ["make", "mine", "list", "set"]) $("tab-" + t).hidden = t !== tab; if (tab === "mine") drawMine(); if (tab === "list") LISTS.draw(); if (tab === "set") drawAccount(); mkLayout(); }
 for (const b of $("tabs").children) b.onclick = () => show(b.dataset.tab);
 function drawAccount() {}
 for (const [id, k] of [["oCaps", "caps"], ["oOutline", "outline"], ["oShadow", "shadow"], ["oJpg", "jpg"], ["oPopular", "popular"], ["oSharp", "sharp"], ["oRelated", "related"], ["oAi", "ai"]]) {
   $(id).checked = !!OPT[k];
-  $(id).onchange = () => { OPT[k] = $(id).checked; saveOpt(); if (k === "popular") loadTemplates(false); if (k === "related" || k === "popular") relatedDraw(); if (k === "ai") { if (OPT.ai && !aiKey()) { toast("Add your Claude API key just below.", false, 5000); $("aiKey").focus(); } REL.got = {}; relatedDraw(); if (moreLike) drawTemplates(); } };
+  $(id).onchange = () => { OPT[k] = $(id).checked; saveOpt(); if (k === "popular") loadTemplates(false); if (k === "related" || k === "popular") relatedDraw(); if (k === "ai") { if (OPT.ai && !AGC.ready()) { toast("Pick who answers first: AI/Internet, at the top of Settings.", false, 5000); $("agcBox").scrollIntoView({ block: "center", behavior: "smooth" }); } REL.got = {}; relatedDraw(); if (moreLike) drawTemplates(); } };
 function drawBigSettings() {
   const o = BIG.opt(), save = (fn) => { const b = Object.assign({}, OPT.big || {}); b.eng = Object.assign({}, o.eng, b.eng || {}); fn(b); OPT.big = b; saveOpt(); drawBigSettings(); };
   const eb = $("bigEng"); eb.textContent = "";

@@ -83,6 +83,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0xFF000000);
         web.addJavascriptInterface(new Danger(this, web), "AGDanger");      // Settings → Danger zone (reset / uninstall)
         web.addJavascriptInterface(new Vault(this, web), "agVault");        // secrets (keys, tokens) encrypted with the Android Keystore; the page uses window.agVault
+        web.addJavascriptInterface(new Backup(this, web), "AGBackup");      // Settings â†’ Backup (kit backup.html)
         web.addJavascriptInterface(new Bridge(), "AndroidNative");
         web.addJavascriptInterface(new SaveDir.Bridge(this, web, APP), "AGSaveDir");      // Settings → Where files are saved
         // the page says which theme is on (Dark, Light, AMOLED) and its background colour: the phone's bars match it
@@ -224,8 +225,8 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         takeShared(getIntent());
-        if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl("file:///android_asset/index.html");
+        // nothing to bring back when Android restarted the screen before the page was ever loaded: then load it (it stayed black)
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl("file:///android_asset/index.html");
         harvestJs = asset("harvest.js");
         postJs = asset("post.js").trim();
     }
@@ -505,38 +506,6 @@ public class MainActivity extends Activity {
             try { URL x = new URL(u); if (publicUrl(x)) runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception ignored) { } }); } catch (Exception ignored) { }
         }
 
-        /** Claude (Settings > AI): the page's request goes out from here; only ever to Anthropic's API. */
-        @JavascriptInterface
-        public void httpPost(final String url, final String headersJson, final String body, final String id) {
-            new Thread(() -> {
-                JSONObject out = new JSONObject();
-                HttpURLConnection c = null;
-                try {
-                    if (url == null || !url.startsWith("https://api.anthropic.com/")) {
-                        out.put("ok", false).put("error", "not-allowed");
-                    } else {
-                        c = (HttpURLConnection) new URL(url).openConnection();
-                        c.setRequestMethod("POST");
-                        c.setConnectTimeout(20000);
-                        c.setReadTimeout(180000);
-                        c.setDoOutput(true);
-                        JSONObject h = new JSONObject(headersJson == null ? "{}" : headersJson);
-                        for (java.util.Iterator<String> it = h.keys(); it.hasNext(); ) { String k = it.next(); c.setRequestProperty(k, h.getString(k)); }
-                        byte[] data = (body == null ? "" : body).getBytes(StandardCharsets.UTF_8);
-                        c.getOutputStream().write(data);
-                        c.getOutputStream().close();
-                        int code = c.getResponseCode();
-                        InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
-                        out.put("ok", true).put("status", code).put("body", in == null ? "" : readAll(in));
-                    }
-                } catch (Exception e) {
-                    try { out.put("ok", false).put("error", "network"); } catch (Exception ignored) { }
-                } finally {
-                    if (c != null) c.disconnect();
-                }
-                callback(id, true, out.toString());
-            }).start();
-        }
 
         @JavascriptInterface
         public String version() {
