@@ -1,5 +1,7 @@
-<!-- source-sha256: 705dd36588aadfe31af0d4883cdf5091c77ab23e27493406a7663931267a7979 -->
+<!-- source-sha256: c1add89e77b8ad08a844bc9ac0256113990db242ca3660656a09ca005f8ba61f -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenMeme" width="100%"></p>
 
 # aGoldenMeme
 
@@ -27,7 +29,7 @@
 <table>
 <tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="編輯器"></a><br><b>編輯器</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="淺色主題"></a><br><b>淺色主題</b></td></tr>
 <tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="設定 （所有選項）"></a><br><b>設定 （所有選項）</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="在 Android（AMOLED）上"></a><br><b>在 Android（AMOLED）上</b></td></tr>
-<tr><td align="center" valign="top" colspan="2"><a href="docs/screenshots/meme-lists-dark.png"><img src="docs/screenshots/meme-lists-dark.png" width="640" alt="清單"></a><br><b>清單</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-gif-dark.png"><img src="docs/screenshots/meme-gif-dark.png" width="420" alt="動態迷因（GIF）"></a><br><b>動態迷因（GIF）</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-lists-dark.png"><img src="docs/screenshots/meme-lists-dark.png" width="420" alt="清單"></a><br><b>清單</b></td></tr>
 </table>
 
 <sub>這些截圖是應用程式自身的介面，由這段程式碼生成（名稱旁邊的小字 *Web* / *Android* 標籤表示截圖時的預覽模式）。畫面中顯示的是空白畫布，而非熱門範本，因為那些圖片屬於他人。</sub>
@@ -43,10 +45,11 @@
 - **AI 和網際網路在您想要之前保持關閉。** 設定 → **AI/網際網路**：**誰來回答 ✨** 預設為 **關閉**（任何地方都沒有 ✨ 按鈕，永遠不會將任何內容發送給 AI），且 **網際網路** 預設為關閉（當它關閉時，熱門範本、imgflip 搜尋和相關範本、🔍 更清晰的複製以及橡皮擦和背景移除工具的首次下載都不會連線到網路，且應用程式會說明原因；更新檢查有各自的開關）。AI 選項：**Claude**（您自己的金鑰）、**OpenRouter**（您自己的金鑰）、**其他服務**（您輸入的 OpenAI 相容位址和金鑰）或 **在此電腦上 (Ollama)**，在此情況下沒有任何內容離開您的電腦。勾選多個選項，每個 ✨ 都會詢問由哪一個來回答。
 - **文字框：** 拖曳以移動，拖曳角落或側邊以調整大小，圓形手柄以旋轉；文字會縮小以適應。每個框可設定：字型、顏色、輪廓、全部大寫、陰影、對齊方式、透明度。
 - **更多工具：** **+ 圖片**、**繪圖**、**間距**（圖片周圍的空白條）、**旋轉** 和鏡像、**✂ 裁剪**（拖曳框選，或選擇自由、1:1、4:3、16:9 或 9:16；**切掉純色邊緣** 會修剪空白邊界）、復原 / 重做、縮放。
+- **動態迷因：** GIF（以及動態 WebP 和 PNG）在編輯器中會繼續播放，可以作為圖片本身，也可以疊加在上面。**GIF** 中有播放、開始與結束、速度、大小（**小於 10 MB** 適合 Discord）以及 **變成靜止圖片**；文字可以只在一段時間內顯示。**儲存 GIF** 在你的裝置上產生檔案。**複製**會把它放到剪貼簿，可直接貼到聊天中（Windows；Linux 需要 `wl-clipboard` 或 `xclip`）。
 - **✂️ 擦除與剪切：** 移除背景或擦除物件，使用兩個在 **您的裝置上** 運行的小型開放 AI 模型。第一次時，應用程式會在下載前詢問（見 *它發送什麼*）；**取消** 不會下載任何內容。
 - **🔍 更清晰的複製：** 透過您選擇的反向圖片搜尋引擎，在網路上找到您圖片最大、最清晰的複製版本。在您選擇之前不會勾選任何引擎（見 *它發送什麼*）。如果引擎拒絕搜尋、要求機器人檢查或無法連線，應用程式會說明（例如 *"TinEye 拒絕了搜尋 (錯誤 405)"*），而不是「未找到」。
-- **清單：** 把清單變成適合聊天的小而清晰的圖片。輸入各行，或使用 **貼上清單**（每行一個名稱，或整篇貼文：會讀取標題、小標題、名稱、小字、數量、順序和備註）。各區段可以上下排列或並排，每個區段有自己的符號和顏色。選擇版面（單行、兩行、卡片、標籤、僅名稱）、1 到 4 欄、字型、顏色和外框，或按 **🎲 給我驚喜** 使用 100 種現成設計之一（不用 AI，不連網）。**複製圖片**、**儲存** 或 **複製為文字**；**復原** 也能找回已刪除的清單，**保留此外觀** 會把樣式留給下一個清單。選擇了 AI 後，**✨ 產生外觀** 和 **✨ AI 驚喜** 會為您設計。
-- **輸出：** **⧉ 新版本**、**儲存**（PNG 或 JPG）、**複製**（Windows 和 Linux）、**分享**（Android）。
+- **清單：** 把清單變成適合聊天的小而清晰的圖片。輸入各行，或使用 **貼上…**（每行一個名稱，或整篇貼文：會讀取標題、小標題、名稱、小字、數量、順序和備註）。各區段可以上下排列或並排，每個區段有自己的符號和顏色。選擇版面（單行、兩行、卡片、標籤、僅名稱）、1 到 4 欄、字型、顏色和外框，或按 **🎲 給我驚喜** 使用 100 種現成設計之一（不用 AI，不連網）。**複製圖片**、**儲存** 或 **複製為文字**；**復原** 也能找回已刪除的清單，**保留此外觀** 會把樣式留給下一個清單。選擇了 AI 後，**✨ 產生外觀** 和 **✨ AI 驚喜** 會為您設計。**+ 行**、**+ 子行** 和 **+ 區段** 可以手動建立清單，拖曳 ⋮⋮ 可以把任何內容移到別處，**每行長度** 決定何時換行。
+- **輸出：** **⧉ 新版本**、**儲存**（PNG、JPG 或 GIF）、**複製**（Windows 和 Linux）、**分享**（Android）。
 - **草稿：** 每個變更都會保留，因此未完成的迷因在關閉後會回來。已儲存的迷因保留在 **我的迷因** 中（在電腦上：帶有大型預覽的表格），隨時可以再次修改。按圖片預覽以放大查看。
 - **從外部開啟圖片：** 使用 aGoldenMeme 開啟圖片（或將其拖曳到 .exe 上），即使應用程式已經開啟也可以。
 - **在電腦上：** 範本在左側，迷因在中間，文字框在右側。分頁位於頂部列，設定和應用程式開啟時檢查更新在右側；當文字較大時，頂部列保持為一行（應用程式自有的項目會先縮短，然後應用程式開啟時檢查更新和設定變成圖示）。
@@ -55,7 +58,7 @@
 - **記錄：** 應用程式僅在本機保留一份簡短的自身錯誤清單（`Settings\logs\errors.txt`，最多 512 KB，保留一個較舊的檔案；重設會清空它）。不會發送任何內容。**匯出我的記錄** 會先移除個人詳細資訊（您的使用者名稱、此電腦的名稱、您的主資料夾、電子郵件和網際網路位址、金鑰）後儲存副本，並在儲存前顯示它。
 - **觸控螢幕：** 向左或向右滑動以切換分頁（在 Android 上也可沿著底部的分頁列滑動）。
 - **更新：** *應用程式開啟時檢查更新*（Android：向下拉）；僅在您按下更新時安裝。*應用程式開啟時檢查更新* 是選填的。*當我按下應用程式開啟時檢查更新時立即安裝*（設定 → 更新，關閉）會安裝您啟動的檢查所找到的版本。
-- **您的外觀：** 淺色、深色和 AMOLED 主題、文字大小、系統匣選項和 *使用 Windows 啟動*（Linux：*登入時啟動*），全部關閉。在 Linux 上，系統匣圖示需要 AppIndicator 支援（在 GNOME 上，需要擴充功能）。
+- **您的外觀：** 淺色、深色和 AMOLED 主題、文字大小、動態效果、系統匣選項和 *使用 Windows 啟動*（Linux：*登入時啟動*），全部關閉。在 Linux 上，系統匣圖示需要 AppIndicator 支援（在 GNOME 上，需要擴充功能）。
 
 **一切預設為關閉。** 設定中的每個開關在您首次開啟應用程式時皆為關閉狀態，且除非您按下某個項目，否則應用程式不會連線至網路。主題會遵循您裝置的淺色／深色設定，直到您自行選擇為止。
 文字框樣式（全部大寫、外框、陰影）、儲存為 JPG、更銳利的小迷因、範本建議以及「Made with」連結也預設為關閉。**設定 → AI/網際網路：** **網際網路** 預設為關閉，而 **誰來回答 ✨** 預設為 **關閉**。**備份** 為關閉。日誌僅儲存於此電腦上。
@@ -135,6 +138,7 @@
 - **WebDAV / Nextcloud**，僅當您開啟了使用 WebDAV 位置的備份且網際網路已開啟時：備份副本，傳送至您輸入的地址。
 - **✂️ 擦除與剪切：** 第一次時，應用程式會詢問 *「這會從 huggingface.co 下載約 72 MB，僅需一次。繼續嗎？」*。只有在按下 **下載** 後，它才會從 `huggingface.co`（由其檔案主機 `us.aws.cdn.hf.co` 提供）取得背景移除工具 *briaai/RMBG-1.4*（約 44 MB）和橡皮擦 *MI-GAN*（約 28 MB），並保留它們，之後不再詢問。**取消** 不會下載任何內容。AI 引擎本身（ONNX Runtime Web）已內建於應用程式中。您的圖片會保留在您的裝置上。
 - **🔍 更清晰的複製：** 僅在您按下時：**您的圖片**（最多 1400 px 的副本）只會傳送至您在設定中勾選的搜尋引擎（Yandex、Google Lens、Bing、TinEye（透過其結果地址，`tineye.com/api/v1/result_json/`）、SauceNAO、IQDB；最初未勾選任何項目）。然後會開啟並下載它們找到的頁面和圖片，以與您的進行比較。
+- **網頁上的 GIF：** 當你貼上或拖入在瀏覽器中複製的 GIF 或其連結，並且網際網路已開啟時，圖片會從該網頁的位址取得。不會傳送你的任何內容。
 - **更新檢查：** `github.com`：此儲存庫的「最新發布」地址指向的位置（即最新版本），以及當您按下更新時的檔案純下載連結。GitHub 不會將這兩者計入其每小時限制；如果它顯示「過多」，應用程式會告訴您何時可以重試。
 
 - **aGoldenHub 卡片和列**（設定 → aGoldenHub）：卡片顯示另一個公開的 aGolden 應用程式，並附有一個連結至
@@ -217,7 +221,7 @@
 - `web/fonts` 中的字體為開放字體（SIL Open Font License，請參閱 `web/fonts/LICENSES.txt`）。
 - `web/ort` 中的 AI 引擎為 ONNX Runtime Web（MIT 授權條款，請參閱 [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)）。
 - 這是一個業餘專案，原樣提供，不附帶任何保證。
-- 發現錯誤？[開啟一個 issue](../../issues/new/choose)（請不要包含個人資訊）。有安全問題？請參閱 [SECURITY.md](.github/SECURITY.md)。
+- 發現錯誤？[開啟一個 issue](../../issues/new/choose)（請不要包含個人資訊）。有安全問題？請參閱 [SECURITY.md](.github/SECURITY.md)。在應用程式中：**設定 → 提出建議或回報錯誤**（會開啟此頁面；應用程式本身不傳送任何內容）。
 
 ## 變更內容
 

@@ -1,5 +1,7 @@
-<!-- source-sha256: 705dd36588aadfe31af0d4883cdf5091c77ab23e27493406a7663931267a7979 -->
+<!-- source-sha256: c1add89e77b8ad08a844bc9ac0256113990db242ca3660656a09ca005f8ba61f -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenMeme" width="100%"></p>
 
 # aGoldenMeme
 
@@ -27,7 +29,7 @@
 <table>
 <tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="编辑器"></a><br><b>编辑器</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="浅色主题"></a><br><b>浅色主题</b></td></tr>
 <tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="设置 （所有选项）"></a><br><b>设置 （所有选项）</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="在 Android（AMOLED）上"></a><br><b>在 Android（AMOLED）上</b></td></tr>
-<tr><td align="center" valign="top" colspan="2"><a href="docs/screenshots/meme-lists-dark.png"><img src="docs/screenshots/meme-lists-dark.png" width="640" alt="列表"></a><br><b>列表</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-gif-dark.png"><img src="docs/screenshots/meme-gif-dark.png" width="420" alt="动态表情包（GIF）"></a><br><b>动态表情包（GIF）</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-lists-dark.png"><img src="docs/screenshots/meme-lists-dark.png" width="420" alt="列表"></a><br><b>列表</b></td></tr>
 </table>
 
 <sub>这些截图是该应用基于此代码生成的自身界面（其名称旁的小号 *Web* / *Android* 标签表示截图时所使用的预览模式）。图中显示的是空白画布，而非流行模板，因为这些图片属于他人。</sub>
@@ -43,10 +45,11 @@
 - **AI 和互联网在您想要之前保持关闭。** 设置 → **AI/互联网**：**谁回答 ✨** 初始为 **关闭**（任何地方都没有 ✨ 按钮，永远不会向 AI 发送任何内容），**互联网** 初始为关闭（当它关闭时，热门模板、imgflip 搜索和相关模板、🔍 更清晰的复制以及橡皮擦和背景移除器的首次下载都不会联网，并且应用会说明原因；更新检查有各自的开关）。AI 选项：**Claude**（您自己的密钥），**OpenRouter**（您自己的密钥），**其他服务**（您输入的 OpenAI 兼容地址和密钥）或 **在此电脑上 (Ollama)**，在此模式下没有任何数据离开您的电脑。勾选多个后，每个 ✨ 都会询问由哪一个回答。
 - **文本框：** 拖动以移动，拖动角落或边缘以调整大小，拖动圆形手柄以旋转；文本会自动缩小以适应。每个框可设置：字体、颜色、轮廓、全部大写、阴影、对齐方式、透明度。
 - **更多工具：** **+ 图片**，**绘制**，**间距**（图片周围的空白条），**旋转** 和镜像，**✂ 裁剪**（拖动框架，或选择自由、1:1、4:3、16:9 或 9:16；**裁掉纯色边缘** 会修剪空白边框），撤销 / 重做，缩放。
+- **动态表情包：** GIF（以及动态 WebP 和 PNG）在编辑器中会继续播放，可以作为图片本身，也可以叠加在上面。**GIF** 中有播放、开始和结束、速度、大小（**小于 10 MB** 适合 Discord）以及 **变成静止图片**；文字可以只在一段时间内显示。**保存 GIF** 在你的设备上生成文件。**复制**会把它放到剪贴板，可直接粘贴到聊天中（Windows；Linux 需要 `wl-clipboard` 或 `xclip`）。
 - **✂️ 擦除与抠图：** 移除背景或擦除物体，使用两个在 **您的设备上** 运行的小型开放 AI 模型。首次使用时，应用会在下载前询问（参见 *它发送什么*）；**取消** 则不下载任何内容。
 - **🔍 更清晰的复制：** 通过您选择的反向图片搜索引擎，在网络上找到您图片最大、最清晰的副本。在您选择之前，没有任何引擎被勾选（参见 *它发送什么*）。如果引擎拒绝搜索、要求机器人验证或无法连接，应用会说明（例如 *"TinEye 拒绝了搜索 (错误 405)"*），而不会显示“未找到”。
-- **列表：** 把列表变成适合聊天的小而清晰的图片。输入各行，或使用 **粘贴列表**（每行一个名称，或整篇帖子：会读取标题、小标题、名称、小字、数量、顺序和备注）。各部分可以上下排列或并排，每部分有自己的符号和颜色。选择布局（单行、两行、卡片、标签、仅名称）、1 到 4 列、字体、颜色和边框，或按 **🎲 给我惊喜** 使用 100 种现成设计之一（不用 AI，不联网）。**复制图片**、**保存** 或 **复制为文字**；**撤销** 也能找回已删除的列表，**保留此外观** 会把样式留给下一个列表。选择了 AI 后，**✨ 生成外观** 和 **✨ AI 惊喜** 会为您设计。
-- **输出：** **⧉ 新版本**，**保存**（PNG 或 JPG），**复制**（Windows 和 Linux），**分享**（Android）。
+- **列表：** 把列表变成适合聊天的小而清晰的图片。输入各行，或使用 **粘贴…**（每行一个名称，或整篇帖子：会读取标题、小标题、名称、小字、数量、顺序和备注）。各部分可以上下排列或并排，每部分有自己的符号和颜色。选择布局（单行、两行、卡片、标签、仅名称）、1 到 4 列、字体、颜色和边框，或按 **🎲 给我惊喜** 使用 100 种现成设计之一（不用 AI，不联网）。**复制图片**、**保存** 或 **复制为文字**；**撤销** 也能找回已删除的列表，**保留此外观** 会把样式留给下一个列表。选择了 AI 后，**✨ 生成外观** 和 **✨ AI 惊喜** 会为您设计。**+ 行**、**+ 子行** 和 **+ 部分** 可以手动搭建列表，拖动 ⋮⋮ 可以把任何内容移到别处，**每行长度** 决定何时换行。
+- **输出：** **⧉ 新版本**，**保存**（PNG、JPG 或 GIF），**复制**（Windows 和 Linux），**分享**（Android）。
 - **草稿：** 所有更改都会保留，因此未完成的表情包在关闭后仍可恢复。已保存的表情包保留在 **我的表情包** 中（在电脑上：带有大预览的表格），随时可以再次修改。点击图片预览可放大查看。
 - **从外部打开图片：** 使用 aGoldenMeme 打开图片（或将其拖放到 .exe 上），即使应用已经打开也可以这样做。
 - **在电脑上：** 模板在左侧，表情包在中间，文本框在右侧。标签页位于顶行，右侧有 设置 和 应用启动时检查更新；当文本较大时，顶行保持为一行（应用自身的项目会先缩短，然后 应用启动时检查更新 和 设置 变为图标）。
@@ -55,7 +58,7 @@
 - **日志：** 应用仅在本机上保留一份简短的自身错误列表（`Settings\logs\errors.txt`，最多 512 KB，保留一个较旧的文件；重置会清空它）。不会发送任何内容。**导出我的日志** 会先移除个人详细信息（您的用户名、此电脑的名称、您的主文件夹、电子邮件和互联网地址、密钥）后保存副本，并在您保存前显示它。
 - **触摸屏：** 向左或向右滑动以切换标签页（在 Android 上也可沿底部的标签栏滑动）。
 - **更新：** *应用启动时检查更新*（Android：下拉）；仅当您按下 更新 时安装。*应用启动时检查更新* 是可选的。*当我按下应用启动时检查更新时立即安装*（设置 → 更新，默认关闭）会安装您发起的检查所发现的版本。
-- **您的外观：** 浅色、深色和 AMOLED 主题，文本大小，托盘选项和 *在 Windows 上启动*（Linux：*当我登录时启动*），全部默认关闭。在 Linux 上，托盘图标需要 AppIndicator 支持（在 GNOME 上，需要扩展）。
+- **您的外观：** 浅色、深色和 AMOLED 主题，文本大小、动效，托盘选项和 *在 Windows 上启动*（Linux：*当我登录时启动*），全部默认关闭。在 Linux 上，托盘图标需要 AppIndicator 支持（在 GNOME 上，需要扩展）。
 
 **所有功能默认均为关闭状态。** 首次打开应用时，设置中的每个开关都处于关闭状态，且在你点击任何操作之前，应用不会连接网络。主题将跟随你设备的浅色 / 深色设置，直到你手动选择为止。
 文本框样式（全部大写、描边、阴影）、另存为 JPG、更清晰的小表情包、模板建议以及“Made with”链接也默认处于关闭状态。**设置 → AI/互联网：** **互联网** 默认关闭，**Who answers ✨** 初始状态为 **关闭**。**备份** 处于关闭状态。日志仅保存在此计算机上。
@@ -132,6 +135,7 @@
 - **WebDAV / Nextcloud**，仅当您开启了使用 WebDAV 位置的备份且互联网已连接时：备份副本，发送至您输入的地址。
 - **✂️ 擦除与抠图：** 首次使用时，应用会询问*“这将一次性从 huggingface.co 下载约 72 MB。继续吗？”*。只有在点击 **下载** 后，才会从 `huggingface.co`（由其文件主机 `us.aws.cdn.hf.co` 提供服务）获取背景移除工具 *briaai/RMBG-1.4*（约 44 MB）和橡皮擦工具 *MI-GAN*（约 28 MB），并保留它们，之后不再询问。**取消** 则不下载任何内容。AI 引擎本身（ONNX Runtime Web）已内置在应用中。您的图片保留在您的设备上。
 - **🔍 更清晰的复制：** 仅当您按下该按钮时：**您的图片**（最大 1400 px 的副本）仅发送至您在设置中勾选的搜索引擎（Yandex、Google Lens、Bing、TinEye（通过其结果地址 `tineye.com/api/v1/result_json/`）、SauceNAO、IQDB；初始状态下均未勾选）。随后，它们找到的页面和图片会被打开并下载，以便与您的图片进行比较。
+- **网页上的 GIF：** 当你粘贴或拖入在浏览器中复制的 GIF 或其链接，并且互联网已开启时，图片会从该网页的地址获取。不会发送你的任何内容。
 - **更新检查：** `github.com`：指向此仓库“最新发行版”地址的地方（即最新版本），以及当您按下更新时的文件直接下载链接。GitHub 不会将这两者计入其每小时限制；如果它显示“太多”，应用会告诉您可以重试的时间。
 
 - **aGoldenHub 卡片和栏**（设置 → aGoldenHub）：卡片显示其他公开的 aGolden 应用之一，并带有指向
@@ -223,7 +227,7 @@
 - `web/fonts` 中的字体为开放字体（SIL 开放字体许可证，参见 `web/fonts/LICENSES.txt`）。
 - `web/ort` 中的 AI 引擎为 ONNX Runtime Web（MIT 许可证，参见 [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)）。
 - 这是一个业余项目，按原样提供，不提供任何保修。
-- 发现 bug？[提交 issue](../../issues/new/choose)（请勿包含个人详细信息）。存在安全问题？请参见 [SECURITY.md](.github/SECURITY.md)。
+- 发现 bug？[提交 issue](../../issues/new/choose)（请勿包含个人详细信息）。存在安全问题？请参见 [SECURITY.md](.github/SECURITY.md)。在应用中：**设置 → 提出建议或报告错误**（会打开此页面；应用本身不发送任何内容）。
 
 ## 变更内容
 

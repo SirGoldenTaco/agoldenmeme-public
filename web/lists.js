@@ -1,4 +1,4 @@
-/* aGoldenMeme → Lists: type or paste a list (a title, a heading, names with a small text and a count, a note) and get a
+/* aGoldenMeme → Lists: type or paste a list (a title, sections, names with a small text, a count and sub-lines, a note) and get a
  * compact picture of it. Every list is kept, every part of it can be changed later. Uses app.js's helpers. */
 "use strict";
 const LISTS = (() => {
@@ -13,19 +13,27 @@ const LISTS = (() => {
   const ALIGN = [["left", "Left"], ["center", "Centre"]], FRAMES = [["none", "None"], ["line", "Line"], ["double", "Double"], ["band", "Top band"]];
   const SEPS = [["none", "None"], ["line", "Line"], ["double", "Double line"], ["dash", "Dashes"], ["dots", "Dots"], ["fade", "Fading line"], ["text", "Symbols or text"]], HEADS = [["plain", "Plain"], ["under", "Underlined"], ["fill", "Banner"], ["pill", "Pill"]];
   const MARKS = [["dot", "Dots"], ["num", "Numbers"], ["char", "Symbol"], ["none", "None"]], COUNTS = { after: (n) => n + "x", before: (n) => "×" + n, bare: (n) => String(n) };
-  const STYLE = { box: "plain", radius: 8, dense: "normal", align: "left", titleSize: 25, frame: "none", rule: false, char: "★", sep: "none", sepText: "★ ★ ★", headStyle: "plain", headSize: 15, nameSize: 18, flow: "below", countAs: "after", total: false };
-  const YOURS = ["headSize", "nameSize", "flow", "countAs", "total"];      // your own choices: a new look from the AI or 🎲 leaves them alone
-  const blankRow = () => ({ name: "", info: "", n: 1 });
-  const fresh = () => ({ id: uid(), at: Date.now(), title: "", head: "", note: "", rows: [], smark: "", scolor: "", more: [], layout: "line", cols: 0, font: "clean", count: "multi", mark: "dot", look: Object.assign({}, LOOKS[0][1]), st: Object.assign({}, STYLE) });
+  const STYLE = { box: "plain", radius: 8, dense: "normal", align: "left", titleSize: 25, frame: "none", rule: false, char: "★", sep: "none", sepText: "★ ★ ★", headStyle: "plain", headSize: 15, nameSize: 18, flow: "below", countAs: "after", total: false, wrap: "auto", wrapAt: 60, sub: "list" };
+  const YOURS = ["headSize", "nameSize", "flow", "countAs", "total", "wrap", "wrapAt", "sub"];      // your own choices: a new look from the AI or 🎲 leaves them alone
+  const SUBS = [["list", "Under each other"], ["tags", "Tags"], ["text", "In one line"]], WRAPS = [["auto", "Auto"], ["none", "No limit"], ["own", "Your own"]];
+  // a small text can hold several entries: "one | two | three"
+  const entries = (t) => String(t).split(/\s*[|•·\n]\s*/).map((x) => x.trim()).filter(Boolean);
+  const blankRow = () => ({ name: "", info: "", n: 1, subs: [] }), subsOf = (r) => (r.subs || []).map((x) => x.trim()).filter(Boolean);
+  const fresh = () => ({ v: 2, id: uid(), at: Date.now(), title: "", head: "", note: "", rows: [], smark: "", scolor: "", more: [], layout: "line", cols: 0, font: "clean", count: "multi", mark: "dot", look: Object.assign({}, LOOKS[0][1]), st: Object.assign({}, STYLE) });
   let D = store.get("lists", null);
   if (!D || !Array.isArray(D.all) || !D.all.length) { D = { cur: "", all: [fresh()] }; }
+  for (const l of D.all) if (!l.v) {      // before 12-29 sub-lines were written in the small text
+    const st = l.st || {}; for (const s of [l].concat(l.more || [])) for (const x of s.rows || []) if (!x.subs) { const e = st.sub === "list" || st.sub === "tags" ? entries(x.info || "") : []; x.subs = e; if (e.length) x.info = ""; }
+    if (st.sub === "text") st.sub = "list"; l.v = 2;
+  }
+  for (const k of D.looks || []) if (k.d && k.d.st && !k.v) { if (k.d.st.sub === "text") k.d.st.sub = "list"; k.v = 2; }
   D.all = D.all.map((l) => { const f = fresh(); return Object.assign(f, l, { look: Object.assign(f.look, l.look), st: Object.assign(f.st, l.st) }); });
   if (!Array.isArray(D.looks)) D.looks = [];      // looks kept to use again: { id, name, d }
   const cur = () => D.all.find((l) => l.id === D.cur) || D.all[0];
   D.cur = cur().id;
   // sections: the first is the list's own head + rows, the ones below it are in l.more
-  const secs = (l) => [l].concat(l.more), filled = (r) => r.name.trim() || r.info.trim(), allRows = (l) => secs(l).flatMap((s) => s.rows).filter(filled);
-  const secCopy = (s) => ({ head: s.head, rows: s.rows, smark: s.smark || "", scolor: s.scolor || "" });      // smark, scolor: this section's own marker and colour ("" = the list's)
+  const secs = (l) => [l].concat(l.more), filled = (r) => r.name.trim() || r.info.trim() || subsOf(r).length, allRows = (l) => secs(l).flatMap((s) => s.rows).filter(filled);
+  const secCopy = (s) => ({ head: s.head, rows: s.rows.map((x) => Object.assign(blankRow(), x, { subs: (x.subs || []).slice() })), smark: s.smark || "", scolor: s.scolor || "" });      // smark, scolor: this section's own marker and colour ("" = the list's)
   const setSecs = (l, a) => { if (!a.length) a = [{ head: "", rows: [] }]; const c = a.map(secCopy); Object.assign(l, c[0]); l.more = c.slice(1); };
   const label = (l) => l.title.trim() || l.head.trim() || "Untitled list";
 
@@ -39,8 +47,15 @@ const LISTS = (() => {
   function undoLast() { if (!hist.length) return; D = JSON.parse(hist.pop()); lastKey = ""; store.set("lists", D); fill(); }
 
   /* ---- pasted text → a list. Reads a plain list (one per line), and posts with a title, "Name" + "(tag / 2x)" lines ---- */
+  const SUB = "\u0001";
   function parse(text) {
-    const L = String(text).split(/\r?\n/).map((s) => s.replace(/[\u00ad\u200b-\u200f\u2060-\u2064\ufeff](?!\p{Extended_Pictographic})/gu, "").trim())
+    const deep = (x) => /^[ \t]*/.exec(x)[0].replace(/\t/g, "    ").length, base = [];
+    for (const raw of String(text).split(/\r?\n/)) {      // set in by 2 or more under a name: an entry of its sub-list (not a "(tag / 2x)" line, a note or a divider)
+      const t = raw.trim(), up = base[base.length - 1];
+      if (t && up && deep(raw) >= up.d + 2 && !/^(?:\(|-#|#{1,3}\s)/.test(t) && !/^[=\-_*~─━—═\s]{3,}$/.test(t)) { up.sub.push(t.replace(/^(?:[•●◦▪‣·]|[-*+](?=\s)|\d+[.)](?=\s))\s*/, "").replace(/\*\*|__|~~/g, "").trim()); }
+      else if (t) base.push({ t: raw, d: deep(raw), sub: [] });
+    }
+    const L = base.flatMap((b) => (b.sub.length ? [b.t, SUB + b.sub.filter(Boolean).join(SUB)] : [b.t])).map((s) => s.replace(/[\u00ad\u200b-\u200f\u2060-\u2064\ufeff](?!\p{Extended_Pictographic})/gu, "").trim())
       .map((s) => s.replace(/\s*\(edited\)$/i, "")).filter((s) => s && !/^(?:[•●◦▪‣·>#*+-]+\s*)*[=\-_*~─━—═\s]{3,}$/.test(s));      // divider lines (=====), with a bullet or a # in front too
     const bullet = /^(?:[•●◦▪‣·]|[-*+](?=\s)|\d+[.)](?=\s))\s*/, clean = (s) => s.replace(/^(?:-#|#{1,3})\s+/, "").replace(/\*\*|__|~~/g, "").trim();
     const detail = (s) => { const m = /^\((.*?)(?:\s*\/\s*(\d+)\s*x)\)$/i.exec(clean(s)); return m && { info: m[1].trim(), n: +m[2] }; };
@@ -49,6 +64,7 @@ const LISTS = (() => {
     const out = { title: "", note: "", secs: [{ head: "", rows: [] }] }, heading = (s) => /^(#{1,3}\s|\*\*.+\*\*:?$)/.test(s) || /[:：]$/.test(clean(s)), posted = L.some((s) => bullet.test(s) || detail(s) || /^#{1,3}\s/.test(s));
     for (let i = 0; i < L.length; i++) {
       const s = L[i], d = detail(s), S = out.secs[out.secs.length - 1], last = S.rows[S.rows.length - 1];
+      if (s[0] === SUB) { if (last) last.subs = (last.subs || []).concat(s.split(SUB).filter(Boolean)); continue; }
       if (d) { if (last && !last.info) Object.assign(last, d); else S.rows.push({ name: d.info, info: "", n: d.n }); continue; }
       if (!posted && heading(s)) { if (S.rows.length || S.head) out.secs.push({ head: clean(s), rows: [] }); else S.head = clean(s); continue; }
       if (!posted || bullet.test(s) || (L[i + 1] && detail(L[i + 1]))) { if (s.replace(bullet, "").trim()) S.rows.push(one(s)); continue; }
@@ -61,7 +77,9 @@ const LISTS = (() => {
     return out;
   }
   const times = (r) => (r.n === "" || r.n == null || !isFinite(+r.n) ? 1 : Math.max(0, Math.round(+r.n)));
-  const asText = (l) => [l.title && "# " + l.title, ...secs(l).flatMap((s) => [s.head && "**" + s.head + "**", s.rows.filter(filled).map((r) => "- " + (r.name || r.info) + (r.name && r.info ? " (" + r.info + " / " + times(r) + "x)" : times(r) !== 1 ? " x" + times(r) : "")).join("\n")]), l.note && l.note.split("\n").map((x) => "-# " + x).join("\n")].filter(Boolean).join("\n");
+  const rowText = (l, r) => { const n = times(r), name = r.name || r.info || "…";
+    return "- " + name + (r.name && r.info ? " (" + r.info + " / " + n + "x)" : n !== 1 ? " x" + n : "") + subsOf(r).map((x) => "\n  - " + x).join(""); };
+  const asText = (l) => [l.title && "# " + l.title, ...secs(l).flatMap((s) => [s.head && "**" + s.head + "**", s.rows.filter(filled).map((r) => rowText(l, r)).join("\n")]), l.note && l.note.split("\n").map((x) => "-# " + x).join("\n")].filter(Boolean).join("\n");
 
   /* ---- looks: only how a list is drawn, never what is in it ---- */
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (a) => "#" + a.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
@@ -85,7 +103,7 @@ const LISTS = (() => {
   const lookOf = (l) => JSON.parse(JSON.stringify({ layout: l.layout, cols: +l.cols, font: l.font, mark: l.mark, look: l.look, st: l.st }));
   const wear = (l, d) => { const mine = {}; for (const k of YOURS) mine[k] = l.st[k]; d = JSON.parse(JSON.stringify(d)); return Object.assign(l, d, { st: Object.assign({}, STYLE, mine, d.st) }); };
   D.looks.forEach((k) => { k.d.st = Object.assign({}, STYLE, k.d.st); });
-  const keepLook = (name, d) => { D.looks.unshift({ id: uid(), name: String(name || "").trim().slice(0, 40) || tl("Look {1}", D.looks.length + 1), d }); D.looks.length = Math.min(D.looks.length, 30); };
+  const keepLook = (name, d) => { D.looks.unshift({ v: 2, id: uid(), name: String(name || "").trim().slice(0, 40) || tl("Look {1}", D.looks.length + 1), d }); D.looks.length = Math.min(D.looks.length, 30); };
   async function aiLook(want) {
     const l = cur(), rows = allRows(l), long = (k) => Math.max(0, ...rows.map((r) => r[k].trim().length)), e = (list) => ({ type: "string", enum: list.map(([k]) => k) }), c = { type: "string", description: "#rrggbb" };
     const a = claudeJson(await claude({ model: OPT.aiModel || "claude-haiku-5-5", max_tokens: 900, ...claudeForm("list_look", {
@@ -134,40 +152,77 @@ const LISTS = (() => {
     const n = wrapTo(g, text, w).length; let a = w / 2, b = w; if (n < 2 || text.includes("\n")) return wrapTo(g, text, w);
     for (let i = 0; i < 9; i++) { const m = (a + b) / 2; if (wrapTo(g, text, m).length > n) a = m; else b = m; } return wrapTo(g, text, b);
   }
+  function wrapInfo(g, text, w) {      // "one | two | three" breaks between two entries when it can; a break takes the place of the mark
+    const out = []; let line = "";
+    for (const part of text.split(/(?<=\s[|•·])\s+/)) {
+      if (line && g.measureText(line + " " + part).width > w) { out.push(line.replace(/\s+[|•·]$/, "")); line = ""; }
+      if (g.measureText(part).width > w) { const cut = wrapTo(g, line ? line + " " + part : part, w); line = cut.pop() || ""; out.push(...cut); } else line += (line ? " " : "") + part;
+    }
+    if (line) out.push(line); return out;
+  }
+  // Auto: as long as the lines like, unless that makes the picture much wider than it is tall
   function render(l) {
+    if (l.st.wrap === "none") return draw(l, 0); if (l.st.wrap === "own") return draw(l, +l.st.wrapAt || 60);
+    const fits = (n) => { const z = draw(l, n, true); return z.w <= Math.max(560, z.h * 1.35); }; if (fits(0)) return draw(l, 0);
+    let a = 24, b = 200; while (b - a > 4) { const m = Math.round((a + b) / 2); if (fits(m)) a = m; else b = m; } return draw(l, a);
+  }
+  function draw(l, letters, dry) {      // letters: the longest a line gets, in letters of a name (0: no limit). dry: only says how large the picture gets
     const K = 2, PAD = 22, c = document.createElement("canvas"), g = c.getContext("2d"), F = LFONTS.find((f) => f.id === l.font) || LFONTS[0], O = l.look, S = l.st;
-    const NS = S.nameSize, q = NS / 18, IS = Math.round(13 * q), MS = Math.round(16 * q), BH = Math.round(18 * q), HS = S.headSize, HL = Math.round(HS * 1.34);
+    const NS = S.nameSize, q = NS / 18, IS = Math.round(13 * q), MS = Math.round(16 * q), BH = Math.round(18 * q), HS = S.headSize, HL = Math.round(HS * 1.34), NL = Math.round(NS * 1.28), IL = Math.round(IS * 1.36), PH = Math.round(IS * 1.6);
     const font = (px, w) => (g.font = (w || F.w) + " " + px + "px " + F.css), size = (t, px, w) => { font(px, w); return g.measureText(t).width; };
     const own = (v) => { let o = v || O.accent; const worst = (x) => Math.min(contrast(x, O.bg), contrast(x, O.bg2 || O.bg)); for (let i = 1; v && worst(o) < 3 && i <= 20; i++) o = mix(v, O.text, i / 20); return o; };      // a section's own colour, readable on any background
+    const lim = letters ? size("abcdefghijklmnopqrstuvwxyz", NS) / 26 * letters : 0, cap = lim ? Math.max(200, Math.min(620, lim)) : 620;
     const lay = l.layout, tags = lay === "tags", stacked = lay === "two" || lay === "cards";
     const box = (tags && S.box === "stripe") || (S.box === "plain" && (tags || lay === "cards")) ? "fill" : S.box, inset = box === "plain" ? 0 : 12, air = { tight: -3, normal: 0, airy: 8 }[S.dense] || 0;
     const parts = secs(l).map((s) => {
       const mk = s.smark || l.mark, p = { col: own(s.scolor) };
       p.it = s.rows.filter(filled).map((r, i) => {
-        const name = r.name.trim() || r.info.trim(), info = lay !== "names" && r.name.trim() ? r.info.trim() : "", n = l.count === "all" || (l.count === "multi" && times(r) !== 1) ? (COUNTS[S.countAs] || COUNTS.after)(times(r)) : "", mark = mk === "num" ? i + 1 + "." : mk === "dot" ? "•" : mk === "char" ? S.char : "";
-        return { name, info, n, mark, col: p.col, nw: size(name, NS), iw: info ? size(info, IS, 400) : 0, cw: n ? Math.max(BH, size(n, IS) + 12) : 0 };
+        const name = r.name.trim() || r.info.trim() || "…", info = lay !== "names" && r.name.trim() ? r.info.trim() : "", n = l.count === "all" || (l.count === "multi" && times(r) !== 1) ? (COUNTS[S.countAs] || COUNTS.after)(times(r)) : "", mark = mk === "num" ? i + 1 + "." : mk === "dot" ? "•" : mk === "char" ? S.char : "";
+        return { name, info, subs: lay === "names" ? [] : subsOf(r), n, mark, col: p.col, cw: n ? Math.max(BH, size(n, IS) + 12) : 0 };
       });
       p.head = s.head.trim() + (S.total && s.head.trim() ? " (" + p.it.length + ")" : "");
       const mw = mk === "none" || (tags && mk === "dot") ? 0 : Math.max(0, ...p.it.map((x) => size(x.mark, MS))) + 8;
-      for (const x of p.it) { x.mw = mw; x.w = mw + (stacked ? Math.max(x.nw + (x.cw && x.cw + 8), x.iw) : x.nw + (x.iw && x.iw + 8) + (x.cw && x.cw + 8)) + inset * 2; }
+      const broad = Math.max(0, ...p.it.map((x) => size(x.name, NS)));
+      for (const x of p.it) {
+        x.mw = mw; const room = lim ? Math.max(60, lim - (x.cw && x.cw + 8)) : 1e9, all = lim || 1e9;
+        x.N = size(x.name, NS) > room ? wrapTo(g, x.name, room) : [x.name]; x.last = size(x.N[x.N.length - 1], NS); x.nw = Math.max(...x.N.map((t) => size(t, NS)));
+        const many = S.sub === "text" ? [] : x.subs, flat = many.length ? "" : x.subs.join(" | "), iw = x.info ? size(x.info, IS, 400) : 0; x.I = []; x.P = []; x.iw = x.uw = x.ih = 0;
+        x.beside = !!x.info && !stacked && x.N.length === 1 && x.nw + 8 + iw <= room;      // "name  small text" on one line, as long as it fits
+        if (x.beside) x.iw = iw; else if (x.info) { font(IS, 400); x.I = iw > all ? wrapInfo(g, x.info, all) : [x.info]; }
+        if (flat) { font(IS, 400); x.I.push(...(size(flat, IS, 400) > all ? wrapInfo(g, flat, all) : [flat])); }
+        if (x.I.length) { x.uw = Math.max(...x.I.map((t) => size(t, IS, 400))); x.ih = x.I.length * IL; }
+        if (many.length) {      // each entry on its own: small tags that flow, or a sub-list in as many columns as there is room for
+          const pill = S.sub === "tags", pad = pill ? 7 * q : 10 * q, most = Math.min(all, lim || 420) - (pill ? pad * 2 : pad), E = many.map((t) => { font(IS, 400); const L = size(t, IS, 400) > most ? wrapTo(g, t, most) : [t]; return { L, w: Math.max(...L.map((s) => size(s, IS, 400))) + (pill ? pad * 2 : pad), h: L.length * IL + (pill ? PH - IL : 0) }; });
+          const avail = lim || Math.max(420, broad), from = x.ih + (x.ih ? 3 : 0); let y = from;
+          if (pill) { let px = 0, tall = 0; for (const e of E) { if (px && px + e.w > avail) { px = 0; y += tall + 4; tall = 0; } x.P.push(Object.assign(e, { x: px, y })); x.uw = Math.max(x.uw, px + e.w); px += e.w + 5; tall = Math.max(tall, e.h); } x.ih = y + tall; }
+          else { const wide = Math.max(...E.map((e) => e.w)), k = Math.max(1, Math.min(Math.floor((avail + 14) / (wide + 14)), Math.ceil(E.length / 3))), per = Math.ceil(E.length / k);
+            E.forEach((e, i) => { if (i % per === 0) y = from; x.P.push(Object.assign(e, { x: Math.floor(i / per) * (wide + 14), y })); y += e.h; x.ih = Math.max(x.ih, y); }); x.uw = Math.max(x.uw, wide * Math.ceil(E.length / per) + 14 * (Math.ceil(E.length / per) - 1)); }
+        }
+        x.under = !!(x.I.length || x.P.length); const top = x.N.length > 1 ? Math.max(x.nw, x.last + (x.cw && x.cw + 8)) : x.nw + (x.beside ? x.iw + 8 : 0) + (x.cw && x.cw + 8);
+        x.w = mw + Math.max(top, x.uw) + inset * 2; x.gap = x.P.length && !x.I.length && S.sub === "tags" ? 5 : 1;
+        x.th = x.N.length * NL + (x.under ? x.gap + x.ih : 0);      // how tall its text is
+      }
       return p;
     }).filter((p, i) => !i || p.head || p.it.length), it = parts.flatMap((p) => p.it), most = Math.max(0, ...parts.map((p) => p.it.length));
     const side = S.flow === "side" && parts.length > 1, lanes = side ? parts.length : 1, LG = 40;      // side by side: one lane for each section
-    const gapY = box === "plain" || box === "stripe" ? 0 : tags ? 8 : 6, boxH = Math.round((stacked ? 46 : 29) * q) + air, rowH = boxH + gapY, gap = box === "plain" ? 26 : 10, widest = Math.ceil(Math.max(0, ...it.map((x) => x.w)));
+    const gapY = box === "plain" || box === "stripe" ? 0 : tags ? 8 : 6, boxH = Math.round((stacked ? 46 : 29) * q) + air, rowH = boxH + gapY;
+    for (const x of it) x.h = Math.max(boxH, Math.round(x.th + (x.th > (stacked ? 42 : 24) * q ? 10 * q : 0)) + air), x.own = x.h;      // a name on one line keeps the height it always had
+    const gap = box === "plain" ? 26 : 10, widest = Math.ceil(Math.max(0, ...it.map((x) => x.w)));
     const auto = side ? (most <= 14 ? 1 : 2) : most <= 4 ? 1 : most <= 16 ? 2 : most <= 36 ? 3 : 4, wish = Math.max(1, Math.min(most || 1, +l.cols || auto)), cols = Math.max(1, Math.ceil(most / (Math.ceil(most / wish) || 1)));      // no empty column; every section has the same columns
     const hx = S.headStyle === "fill" || S.headStyle === "pill" ? 10 : 0, hy = hx ? 5 : 0, headW = Math.max(...parts.map((p) => (p.head ? size(p.head, HS) + hx * 2 : 0)));
     let LW = widest * cols + gap * (cols - 1);
-    if (tags) { const area = it.reduce((s, x) => s + x.w + 8, 0) / lanes; LW = +l.cols ? 260 * +l.cols : side ? Math.max(220, Math.min(460, Math.sqrt(area * rowH * 1.4))) : Math.max(420, Math.min(900, Math.sqrt(area * rowH * 2))); LW = Math.max(widest, Math.min(LW, area)); }
-    LW = Math.max(LW, Math.min(side ? 320 : 620, headW));
-    const W = Math.ceil(Math.max(LW * lanes + LG * (lanes - 1), 200, Math.min(620, size(l.title, S.titleSize)))); LW = (W - LG * (lanes - 1)) / lanes;
+    if (tags) { const area = it.reduce((s, x) => s + x.w + 8, 0) / lanes; LW = +l.cols ? 260 * +l.cols : side ? Math.max(220, Math.min(460, Math.sqrt(area * rowH * 1.4))) : Math.max(420, Math.min(900, Math.sqrt(area * rowH * 2))); if (lim && !+l.cols) LW = Math.min(LW, lim); LW = Math.max(widest, Math.min(LW, area)); }
+    LW = Math.max(LW, Math.min(side ? 320 : 620, cap, headW));
+    const W = Math.ceil(Math.max(LW * lanes + LG * (lanes - 1), 200, Math.min(cap, size(l.title, S.titleSize)))); LW = (W - LG * (lanes - 1)) / lanes;
     // a title a little too wide gets smaller to stay on one line; one that is much too long is split evenly
     let TS = S.titleSize; const least = Math.max(16, S.titleSize * 0.7); if (!l.title.includes("\n")) { while (TS > least && size(l.title, TS) > W) TS--; if (size(l.title, TS) > W) TS = Math.min(S.titleSize, Math.max(TS, 25)); }
     const TL = Math.round(TS * 1.24);
     font(TS); const T = l.title.trim() ? wrapEven(g, l.title.trim(), W) : []; font(HS); for (const p of parts) { p.lines = p.head ? wrapEven(g, p.head, LW - hx * 2) : []; p.hh = p.lines.length ? p.lines.length * HL + hy * 2 + (S.headStyle === "under" ? 5 : 0) : 0; } font(13, 400); const N = l.note.trim() ? wrapTo(g, l.note, W) : [];
     const cw = (LW - gap * (cols - 1)) / cols, titleH = T.length * TL, seps = []; let y0 = titleH, ruleY = 0;
     const names = (p, y) => {      // a section's names, from y down; says where they end
-      if (tags) { let x = 0; for (const t of p.it) { if (x && x + t.w > LW + 0.5) { x = 0; y += rowH; } t.x = p.x + x; t.y = y; t.box = t.w; x += t.w + 8; } return y + boxH; }
-      const per = Math.ceil(p.it.length / cols); p.it.forEach((t, i) => { t.x = p.x + Math.floor(i / per) * (cw + gap); t.y = y + (i % per) * rowH; t.box = cw; t.odd = (i % per) % 2; }); return y + per * rowH - gapY;
+      if (tags) { let x = 0, tall = 0; for (const t of p.it) { if (x && x + t.w > LW + 0.5) { x = 0; y += tall + gapY; tall = 0; } t.x = p.x + x; t.y = y; t.box = t.w; x += t.w + 8; tall = Math.max(tall, t.h); } return y + tall; }
+      const per = Math.ceil(p.it.length / cols), tall = Array(per).fill(0); p.it.forEach((t, i) => { tall[i % per] = Math.max(tall[i % per], t.h); });      // the names beside each other share one height
+      const at = tall.map((h) => { const from = y; y += h + gapY; return from; }); p.it.forEach((t, i) => { const k = i % per; t.x = p.x + Math.floor(i / per) * (cw + gap); t.y = at[k]; t.h = tall[k]; t.box = cw; t.odd = k % 2; }); return y - gapY;
     };
     if (side) {
       if (titleH) { if (S.rule) ruleY = titleH + 8; y0 += S.rule ? 20 : 14; } const from = y0, tall = Math.max(...parts.map((p) => p.hh));
@@ -183,6 +238,7 @@ const LISTS = (() => {
     const w = W + PAD * 2; const inner = band + y0 + noteH + PAD * 2 - 4; let h = inner;
     // room under the list (and its frame) for the "Made with" plate, so it never covers anything
     if (madeOn()) { let s = 0; for (let i = 0; i < 3; i++) s = Math.max(10, Math.min(w, h + s) * K * 0.024) * 3.6 / K; h += s; }
+    if (dry) return { w, h };
     c.width = Math.ceil(w * K); c.height = Math.ceil(h * K); g.scale(K, K); g.textBaseline = "middle";
     if (O.bg2) { const f = g.createLinearGradient(0, 0, w, h); f.addColorStop(0, O.bg); f.addColorStop(1, O.bg2); g.fillStyle = f; } else g.fillStyle = O.bg;
     g.fillRect(0, 0, w + 1, h + 1);
@@ -211,16 +267,23 @@ const LISTS = (() => {
       let x = PAD + t.x; const yy = Y + t.y;
       if (inset) {
         g.save();
-        if (box === "outline") { g.lineWidth = 1.5; g.strokeStyle = t.col; g.globalAlpha = 0.7; shape(x + 0.75, yy + 0.75, t.box - 1.5, boxH - 1.5, S.radius); g.stroke(); }
-        else if (box !== "stripe" || !t.odd) { g.globalAlpha = 0.09; g.fillStyle = O.text; shape(x, yy, t.box, boxH, box === "stripe" ? 0 : S.radius); g.fill(); if (box === "bar") { g.clip(); g.globalAlpha = 1; g.fillStyle = t.col; g.fillRect(x, yy, 4, boxH); } }
+        if (box === "outline") { g.lineWidth = 1.5; g.strokeStyle = t.col; g.globalAlpha = 0.7; shape(x + 0.75, yy + 0.75, t.box - 1.5, t.h - 1.5, S.radius); g.stroke(); }
+        else if (box !== "stripe" || !t.odd) { g.globalAlpha = 0.09; g.fillStyle = O.text; shape(x, yy, t.box, t.h, box === "stripe" ? 0 : S.radius); g.fill(); if (box === "bar") { g.clip(); g.globalAlpha = 1; g.fillStyle = t.col; g.fillRect(x, yy, 4, t.h); } }
         g.restore(); x += inset;
       }
-      const my = yy + boxH / 2 - (stacked && t.info ? 9 * q : 0);
+      let my = yy + (t.own - t.th) / 2 + NL / 2;      // beside a taller one it stays at the top
       if (t.mw) { put(t.mark, x, my, MS, t.col); x += t.mw; }
-      put(t.name, x, my, NS, O.text); let after = x + t.nw + 8;
-      if (t.info && !stacked) { put(t.info, after, my + 1, IS, O.dim, 400); after += t.iw + 8; }
+      t.N.forEach((s, i) => put(s, x, my + i * NL, NS, O.text)); my += (t.N.length - 1) * NL; let after = x + t.last + 8;
+      if (t.beside) { put(t.info, after, my + 1, IS, O.dim, 400); after += t.iw + 8; }
       if (t.n) { g.fillStyle = t.col; shape(after, my - BH / 2, t.cw, BH, 99); g.fill(); put(t.n, after + (t.cw - size(t.n, IS)) / 2, my + 0.5, IS, O.bg); }
-      if (t.info && stacked) put(t.info, x, my + 19 * q, IS, O.dim, 400);
+      if (!t.under) continue; const iy = my + NL / 2 + t.gap;
+      t.I.forEach((s, i) => put(s, x, iy + i * IL + IL / 2, IS, O.dim, 400));
+      for (const e of t.P) {
+        const pill = S.sub === "tags", ex = x + e.x, ey = iy + e.y, pad = pill ? (PH - IL) / 2 : 0;
+        if (pill) { g.save(); g.globalAlpha = 0.5; g.lineWidth = 1; g.strokeStyle = O.dim; shape(ex + 0.5, ey + 0.5, e.w - 1, e.h - 1, PH / 2); g.stroke(); g.restore(); }
+        else { g.fillStyle = t.col; g.beginPath(); g.arc(ex + 2.5 * q, ey + IL / 2, 1.8 * q, 0, 7); g.fill(); }
+        e.L.forEach((s, i) => put(s, ex + (pill ? 7 : 10) * q, ey + pad + i * IL + IL / 2, IS, O.dim, 400));
+      }
     }
     let y = Y + y0 + (y0 ? 12 : 0); for (const t of N) { line(t, y + 9, 13, O.dim, 400); y += 18; }
     return c;
@@ -240,51 +303,104 @@ const LISTS = (() => {
   }
 
   /* ---- the page ---- */
-  function names() { const s = $("lsWhich"); s.textContent = ""; for (const l of D.all) { const o = el("option", "", label(l)); o.value = l.id; if (l.title.trim() || l.head.trim()) o.setAttribute("data-no-t", ""); s.appendChild(o); } s.value = cur().id; secs(cur()).forEach((x, i) => { const c = $("lsSecs").children[i], n = x.rows.length; if (c) c.querySelector(".lsN").textContent = n + (n === 1 ? " line" : " lines"); }); }
-  let styleOpen = -1;      // the section whose own style is unfolded
+  function names() { const s = $("lsWhich"); s.textContent = ""; for (const l of D.all) { const o = el("option", "", label(l)); o.value = l.id; if (l.title.trim() || l.head.trim()) o.setAttribute("data-no-t", ""); s.appendChild(o); } s.value = cur().id; secs(cur()).forEach((x, i) => { const c = $("lsSecs").querySelectorAll(".lsSec")[i], n = x.rows.length; if (c) c.querySelector(".lsN").textContent = n + (n === 1 ? " line" : " lines"); }); }
+  let styleOpen = -1, at = { s: 0, i: -1, k: -1 };      // the section whose own style is unfolded; where you typed last (section, line, sub-line)
+  const redo = (fn) => { change("", (l) => { const a = secs(l).map(secCopy); fn(a); setSecs(l, a); }); drawRows(); };
+  // puts the cursor in a line (k < 0), a sub-line, or a section's heading (i < 0)
+  function focusAt(s, i, k) { const S = $("lsSecs").querySelectorAll(".lsSec")[s], x = S && (i < 0 ? S.querySelector(".lsHead input") : S.querySelector('[data-p="' + s + "." + i + (k >= 0 ? "." + k : "") + '"] input')); if (x) { x.focus(); x.scrollIntoView({ block: "nearest" }); } }
   function drawRows() {
-    const box = $("lsSecs"), many = cur().more.length > 0; box.textContent = ""; $("lsBetween").hidden = !many;
-    const btn = (t, title, fn, off) => { const b = el("button", "ghost", t); b.type = "button"; b.title = title; b.setAttribute("aria-label", title); b.disabled = !!off; b.onclick = fn; return b; };
-    const link = (t, fn, off) => { const b = el("button", "link", t); b.type = "button"; b.disabled = !!off; b.onclick = fn; return b; };
-    const redo = (fn) => { change("", (l) => { const a = secs(l).map(secCopy); fn(a); setSecs(l, a); }); drawRows(); };
-    secs(cur()).forEach((sec, si, all) => {
-      const S = el("div", "lsSec"), hl = el("label", "f", si ? "Heading of section " + (si + 1) : "Heading above the names"), hi = el("input"), bar = el("h2"), rows = el("div", "lsRows");
-      hi.type = "text"; hi.id = "lsHead" + si; hl.htmlFor = hi.id; hi.autocomplete = "off"; hi.value = sec.head; if (si) hi.placeholder = "Who's next:"; hi.oninput = () => change("h" + si, (l) => { secs(l)[si].head = hi.value; });
-      bar.append(el("span", "lsN"), el("span", "grow"),
-        link("Sort A–Z", () => redo((a) => a[si].rows.sort((x, y) => x.name.localeCompare(y.name, undefined, { sensitivity: "base", ignorePunctuation: true })))),
-        link("Clear lines", () => { if (!sec.rows.length) return; redo((a) => { a[si].rows = []; }); toast("Lines cleared. Undo brings them back."); }));
-      if (many) bar.append(link("Section up", () => redo((a) => a.splice(si - 1, 0, a.splice(si, 1)[0])), !si), link("Section down", () => redo((a) => a.splice(si + 1, 0, a.splice(si, 1)[0])), si === all.length - 1),
-        link("Remove section", () => { redo((a) => a.splice(si, 1)); toast("Section removed. Undo brings it back."); }));
-      sec.rows.forEach((r, i) => {
-        const d = el("div", "lsRow"), inp = (k, ph, type) => { const x = el("input"); x.type = type || "text"; x.value = r[k]; x.placeholder = ph; x.setAttribute("aria-label", ph + " " + (i + 1)); x.spellcheck = false; if (k === "n") { x.min = 0; x.className = "n"; }
-          x.oninput = () => change("r" + si + "." + i + k, (l) => { secs(l)[si].rows[i][k] = k === "n" ? times({ n: x.value }) : x.value; });
-          x.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); add(si, i + 1); } }; return x; };
-        // past the first or last line, a name goes on into the section above or below
-        const go = (by) => redo((a) => { const [m] = a[si].rows.splice(i, 1), j = i + by; if (j < 0) a[si - 1].rows.push(m); else if (j > a[si].rows.length) a[si + 1].rows.unshift(m); else a[si].rows.splice(j, 0, m); });
-        const first = !i, end = i === sec.rows.length - 1;
-        d.append(inp("name", "Name"), inp("info", "Small text"), inp("n", "Count", "number"), btn("↑", first && si ? "Move to the section above" : "Move up", () => go(-1), first && !si), btn("↓", end && si < all.length - 1 ? "Move to the section below" : "Move down", () => go(1), end && si === all.length - 1), btn("✕", "Remove", () => redo((a) => a[si].rows.splice(i, 1))));
-        rows.appendChild(d);
-      });
-      const plus = el("button", "ghost small", "+ Add a line"); plus.type = "button"; plus.onclick = () => add(si, sec.rows.length);
-      S.append(hl, hi, bar, rows, plus);
-      if (many) {
-        const d = el("details", "opts"), set = (k, v) => { styleOpen = si; change("", (l) => { secs(l)[si][k] = v; }); drawRows(); drawLook(); }, pick = el("input"), row = el("div", "lsCol"), pl = el("label"); d.open = styleOpen === si; d.ontoggle = () => { if (d.open) styleOpen = si; else if (styleOpen === si) styleOpen = -1; };
-        pick.type = "color"; pick.value = sec.scolor || cur().look.accent; pick.oninput = () => change("sc" + si, (l) => { secs(l)[si].scolor = pick.value; }); pick.onchange = () => { styleOpen = si; drawRows(); }; pl.append(pick, "Colour"); row.append(chips([["", "Same as the list"]], sec.scolor ? null : "", () => set("scolor", "")), pl);
-        d.append(el("summary", "", "Style of this section"), el("label", "f", "In front of each name"), chips([["", "Same as the list"]].concat(MARKS), sec.smark || "", (v) => set("smark", v)), el("label", "f", "Heading, markers and counts"), row); S.append(d);
+    const box = $("lsSecs"), many = cur().more.length > 0; box.textContent = ""; for (const b of document.querySelectorAll(".lsBetween")) b.hidden = !many;
+    const btn = (t, title, fn) => { const b = el("button", "ghost", t); b.type = "button"; if (title) { b.title = title; b.setAttribute("aria-label", title); } b.onclick = fn; return b; };
+    const grip = (what, d) => { const b = el("button", "lsGrip", "⋮⋮"); b.type = "button"; b.title = "Drag to move, or ↑ ↓"; b.setAttribute("aria-label", "Drag to move, or ↑ ↓"); b.onpointerdown = (e) => drag(e, what, d); b.onkeydown = (e) => { const by = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (by) { e.preventDefault(); nudge(what, by, true); } }; return b; };
+    const text = (v, ph, key, set, where, cls) => {
+      const x = el("input", cls || ""); x.type = "text"; x.value = v; x.placeholder = tl(ph); x.setAttribute("aria-label", tl(ph)); x.autocomplete = "off"; x.spellcheck = false; x.onfocus = () => { at = where; };
+      x.oninput = () => change(key, (l) => set(secs(l)[where.s], x.value)); return x; };
+    secs(cur()).forEach((sec, s) => {
+      const S = el("div", "lsSec"), hd = el("div", "lsHead"), rows = el("div", "lsRows"), W = { s, i: -1, k: -1 }; S.dataset.s = s; if (sec.scolor) S.style.setProperty("--sc", sec.scolor);
+      const hi = text(sec.head, "Section heading", "h" + s, (x, v) => { x.head = v; }, W); hi.id = "lsHead" + s; hi.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); add(s, 0); } else keys(e, [s]); };
+      if (many) hd.append(grip([s], S)); hd.append(hi, el("span", "lsN"));
+      hd.append(btn("A–Z", "Sort A–Z", () => redo((a) => a[s].rows.sort((x, y) => x.name.localeCompare(y.name, undefined, { sensitivity: "base", ignorePunctuation: true })))));
+      if (many) hd.append(btn("Style", "Style of this section", () => { styleOpen = styleOpen === s ? -1 : s; drawRows(); }));
+      hd.append(btn("Clear", "Clear lines", () => { if (!sec.rows.length) return; redo((a) => { a[s].rows = []; }); toast("Lines cleared. Undo brings them back."); }));
+      if (many) hd.append(btn("✕", "Remove section", () => { redo((a) => a.splice(s, 1)); styleOpen = -1; toast("Section removed. Undo brings it back."); }));
+      S.append(hd);
+      if (many && styleOpen === s) {
+        const d = el("div", "lsStyle"), set = (k, v) => { change("", (l) => { secs(l)[s][k] = v; }); drawRows(); drawLook(); }, pick = el("input"), row = el("div", "lsCol"), pl = el("label");
+        pick.type = "color"; pick.value = sec.scolor || cur().look.accent; pick.oninput = () => change("sc" + s, (l) => { secs(l)[s].scolor = pick.value; }); pick.onchange = drawRows; pl.append(pick, "Colour"); row.append(chips([["", "Same as the list"]], sec.scolor ? null : "", () => set("scolor", "")), pl);
+        d.append(el("label", "f", "In front of each name"), chips([["", "Same as the list"]].concat(MARKS), sec.smark || "", (v) => set("smark", v)), el("label", "f", "Heading, markers and counts"), row); S.append(d);
       }
-      box.appendChild(S);
+      sec.rows.forEach((r, i) => {
+        const w = { s, i, k: -1 }, d = el("div", "lsRow"), key = "r" + s + "." + i, g = el("div", "lsLine"), on = (e) => keys(e, [s, i]); d.dataset.p = s + "." + i;
+        const nm = text(r.name, "Name", key + "name", (x, v) => { x.rows[i].name = v; }, w, "nm"), tx = text(r.info, "Small text", key + "info", (x, v) => { x.rows[i].info = v; }, w, "in"), n = el("input", "n"); nm.onpaste = (e) => pasted(e, [s, i]);
+        n.type = "number"; n.min = 0; n.value = r.n; n.title = tl("Count"); n.setAttribute("aria-label", tl("Count")); n.onfocus = () => { at = w; }; n.oninput = () => change(key + "n", (l) => { secs(l)[s].rows[i].n = times({ n: n.value }); });
+        for (const x of [nm, tx, n]) x.onkeydown = on;
+        d.append(grip([s, i], g), nm, tx, n, btn("+ Sub-line", "A line under this one", () => addSub(s, i)), btn("✕", "Remove", () => redo((a) => a[s].rows.splice(i, 1)))); g.append(d);
+        if (r.subs && r.subs.length) {
+          const u = el("div", "lsSubs"), f = el("div", "lsFoot");
+          r.subs.forEach((t, k) => { const e = el("div", "lsSubRow"), x = text(t, "Sub-line", key + "s" + k, (y, v) => { y.rows[i].subs[k] = v; }, { s, i, k }); e.dataset.p = s + "." + i + "." + k; x.onkeydown = (ev) => keys(ev, [s, i, k]); x.onpaste = (ev) => pasted(ev, [s, i, k]); e.append(grip([s, i, k], e), x, btn("✕", "Remove", () => redo((a) => a[s].rows[i].subs.splice(k, 1)))); u.append(e); });
+          const p = el("button", "link", "+ Sub-line"); p.type = "button"; p.onclick = () => addSub(s, i); f.append(p); u.append(f); g.append(u);
+        }
+        rows.append(g);
+      });
+      const f = el("div", "lsFoot"), p = el("button", "link", "+ Line"); p.type = "button"; p.onclick = () => add(s, secs(cur())[s].rows.length); f.append(p); S.append(rows, f); box.append(S);
     });
+    const long = allRows(cur()).filter((r) => r.name.trim() && entries(r.info).length > 1); $("lsSplit").hidden = !long.length;
     names();
   }
-  function add(si, at) { change("", (l) => secs(l)[si].rows.splice(at, 0, blankRow())); drawRows(); const r = $("lsSecs").children[si].querySelectorAll(".lsRow")[at]; if (r) r.querySelector("input").focus(); }
+  function add(s, i) { change("", (l) => secs(l)[s].rows.splice(i, 0, blankRow())); drawRows(); focusAt(s, i, -1); }
+  function addSub(s, i, k) { change("", (l) => { const r = secs(l)[s].rows[i]; if (!r.subs) r.subs = []; if (k == null) k = r.subs.length; r.subs.splice(k, 0, ""); }); drawRows(); focusAt(s, i, k); }
+  // Enter: the next one. On an empty line Tab makes it a sub-line; on an empty sub-line Enter goes back to a line. Backspace takes an empty one away.
+  function keys(e, [s, i, k]) {
+    const l = secs(cur()), r = i != null && l[s].rows[i], first = e.target.classList.contains("nm") || k != null; if (e.isComposing) return;
+    if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); return nudge([s, i, k].filter((x) => x != null), e.key === "ArrowUp" ? -1 : 1); }
+    if (!r) return; const empty = k != null ? !r.subs[k].trim() : !filled(r);
+    if (e.key === "Enter") { e.preventDefault(); if (k == null) return add(s, i + 1); if (!empty) return addSub(s, i, k + 1); change("", (o) => { const a = secs(o)[s].rows; a[i].subs.splice(k, 1); a.splice(i + 1, 0, blankRow()); }); drawRows(); return focusAt(s, i + 1, -1); }
+    if (e.key === "Tab" && !e.shiftKey && k == null && first && empty && i > 0) { e.preventDefault(); change("", (o) => { const a = secs(o)[s].rows, up = a[i - 1]; a.splice(i, 1); (up.subs = up.subs || []).push(""); }); drawRows(); return focusAt(s, i - 1, l[s].rows[i - 1].subs.length - 1); }
+    if (e.key === "Backspace" && first && empty && (k != null || i > 0)) { e.preventDefault(); change("", (o) => { const a = secs(o)[s].rows; if (k != null) a[i].subs.splice(k, 1); else a.splice(i, 1); }); drawRows(); if (k != null) focusAt(s, i, k - 1); else focusAt(s, i - 1, (l[s].rows[i - 1].subs || []).length - 1); }
+  }
+  // several lines pasted into one box become lines of their own
+  function pasted(e, [s, i, k]) {
+    const t = e.clipboardData && e.clipboardData.getData("text"); if (!t || !/\n/.test(t.trim())) return; e.preventDefault(); const x = parse(t).secs.flatMap((p) => p.rows); if (!x.length) return;
+    change("", (l) => { const a = secs(l)[s].rows; if (k != null) a[i].subs.splice(k, a[i].subs[k].trim() ? 0 : 1, ...x.flatMap((r) => [r.name].concat(r.subs || []))); else a.splice(filled(a[i]) ? i + 1 : i, filled(a[i]) ? 0 : 1, ...x.map((r) => Object.assign(blankRow(), r))); }); drawRows();
+  }
+  /* ---- moving: from and to are [section], [section, line] or [section, line, sub-line] ---- */
+  function move(from, to) {
+    const n = from.length, last = n - 1; let end = to.slice();
+    redo((a) => { const L = (p) => (n === 1 ? a : n === 2 ? a[p[0]].rows : (a[p[0]].rows[p[1]].subs = a[p[0]].rows[p[1]].subs || [])), src = L(from), dst = L(to), [m] = src.splice(from[last], 1); let j = to[last]; if (src === dst && j > from[last]) j--; dst.splice(j, 0, m); end[last] = j; });
+    if (n === 1) styleOpen = -1; return end;
+  }
+  function nudge(p, by, grip) {      // one up or down; past the first or last it goes on into the one above or below
+    const a = secs(cur()), n = p.length; let to = p.slice(); to[n - 1] += by > 0 ? 2 : -1;
+    if (n === 1) { if (p[0] + by < 0 || p[0] + by >= a.length) return; }
+    else if (n === 2) { const len = a[p[0]].rows.length; if (p[1] + by < 0) { if (!p[0]) return; to = [p[0] - 1, a[p[0] - 1].rows.length]; } else if (p[1] + by >= len) { if (p[0] + 1 >= a.length) return; to = [p[0] + 1, 0]; } }
+    else { const R = a[p[0]].rows, len = R[p[1]].subs.length; if (p[2] + by < 0) { if (!p[1]) return; to = [p[0], p[1] - 1, (R[p[1] - 1].subs || []).length]; } else if (p[2] + by >= len) { if (p[1] + 1 >= R.length) return; to = [p[0], p[1] + 1, 0]; } }
+    const e = move(p, to); if (grip) { const q = n === 1 ? document.querySelectorAll(".lsSec")[e[0]] : $("lsSecs").querySelector('[data-p="' + e.join(".") + '"]'), g = q && q.querySelector(".lsGrip"); if (g) g.focus(); } else focusAt(e[0], n > 1 ? e[1] : -1, n > 2 ? e[2] : -1);
+  }
+  function drag(e, from, what) {
+    if (e.button) return; e.preventDefault(); const box = $("lsSecs"), g = e.currentTarget, n = from.length, bar = el("div"); bar.id = "lsMark1"; let to = null, raf = 0, y = e.clientY; what.classList.add("lsDrag"); g.setPointerCapture(e.pointerId);
+    const spots = () => {      // every place it can go: [where, how far down]
+      const S = [...box.querySelectorAll(".lsSec")], out = [], rc = (x) => x.getBoundingClientRect();
+      if (n === 1) { S.forEach((x, s) => out.push([[s], rc(x).top - 6])); out.push([[S.length], rc(S[S.length - 1]).bottom + 6]); return out; }
+      S.forEach((x, s) => { const L = [...x.querySelectorAll(".lsLine")]; if (n === 2) { L.forEach((q, i) => out.push([[s, i], rc(q).top])); out.push([[s, L.length], L.length ? rc(L[L.length - 1]).bottom : rc(x.querySelector(".lsRows")).top + 3]); }
+        else L.forEach((q, i) => { const U = [...q.querySelectorAll(".lsSubRow")]; U.forEach((u, k) => out.push([[s, i, k], rc(u).top])); out.push([[s, i, U.length], rc(U.length ? U[U.length - 1] : q.firstChild).bottom]); }); }); return out; };
+    const see = () => { let best = 1e9; const t = box.getBoundingClientRect().top; for (const [p, at] of spots()) if (Math.abs(at - y) < best) { best = Math.abs(at - y); to = p; bar.style.top = at - t - 1.5 + "px"; bar.style.left = n === 3 ? "36px" : 0; } if (!bar.parentNode) box.append(bar); };
+    const roll = () => { const h = innerHeight, by = y < 60 ? y - 60 : y > h - 70 ? y - h + 70 : 0; if (by) { scrollBy(0, by / 4); see(); } raf = requestAnimationFrame(roll); }; raf = requestAnimationFrame(roll);
+    g.onpointermove = (m) => { y = m.clientY; see(); };
+    const done = (ok) => { cancelAnimationFrame(raf); bar.remove(); what.classList.remove("lsDrag"); g.onpointermove = g.onpointerup = g.onpointercancel = null; if (!ok || !to) return; const l = n - 1, same = to.slice(0, l).join() === from.slice(0, l).join(); if (!same || (to[l] !== from[l] && to[l] !== from[l] + 1)) move(from, to); };
+    g.onpointerup = () => done(true); g.onpointercancel = () => done(false);
+  }
   function chipRow(id, list, val, pick) { const b = $(id); b.textContent = ""; b.appendChild(chips(list, val, (v) => { change("", (l) => pick(l, v)); drawLook(); })); }
+  const TABS = [["looks", "Looks"], ["layout", "Layout"], ["text", "Text"], ["colours", "Colours"], ["sections", "Sections"]]; let tab = store.get("listsTab", "looks");
+  function drawTabs() { if (!TABS.some(([k]) => k === tab)) tab = "looks"; $("lsTabs").replaceChildren(chips(TABS, tab, (v) => { tab = v; store.set("listsTab", v); drawTabs(); })); for (const d of document.querySelectorAll("#tab-list [data-lt]")) d.hidden = d.dataset.lt !== tab; }
   const aiHint = () => { $("lsAiOff").hidden = AGC.ready(); };
   addEventListener("agclaude-change", aiHint);
   function drawLook() {
-    aiHint();
+    aiHint(); drawTabs();
     const l = cur();
     chipRow("lsLayout", LAYOUTS, l.layout, (x, v) => { x.layout = v; });
     chipRow("lsCols", [[0, "Auto"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]], +l.cols, (x, v) => { x.cols = v; });
+    chipRow("lsSub", SUBS, l.st.sub, (x, v) => { x.st.sub = v; }); $("lsSubBox").hidden = l.layout === "names";
+    chipRow("lsWrap", WRAPS, l.st.wrap, (x, v) => { x.st.wrap = v; }); $("lsWrapBox").hidden = l.st.wrap !== "own"; const W = $("lsWrapAt"), say = () => { $("lsWrapN").textContent = W.value; }; W.value = l.st.wrapAt; say(); W.oninput = () => { say(); change("wrapAt", (x) => { x.st.wrapAt = +W.value; }); };
     chipRow("lsMark", MARKS, l.mark, (x, v) => { x.mark = v; });
     chipRow("lsShowN", [["multi", "All but 1x"], ["all", "Always"], ["none", "Never"]], l.count, (x, v) => { x.count = v; });
     chipRow("lsSep", SEPS, l.st.sep, (x, v) => { x.st.sep = v; }); chipRow("lsFlow", [["below", "Below each other"], ["side", "Side by side"]], l.st.flow, (x, v) => { x.st.flow = v; });
@@ -316,10 +432,13 @@ const LISTS = (() => {
     change("", () => { const w = wear(D.all.find((x) => x.id === id) || fresh(), got.d); keepLook(got.name, lookOf(w)); }); drawLook();
     toast("New look: " + D.looks[0].name + ". Undo brings the old one back.");
   }
+  // on a wide window the picture and its look fill what is left of it, down to the bar at the bottom
+  function fit() { const w = document.querySelector(".lsWrap"); if (!w || !w.offsetParent) return; const hb = $("ag-hb"), k = w.getBoundingClientRect().width / (w.offsetWidth || 1) || 1; document.documentElement.style.setProperty("--lsh", Math.max(300, Math.round((innerHeight - Math.max(8, w.getBoundingClientRect().top) - 10 - (hb ? hb.offsetHeight : 0)) / k)) + "px"); }
+  for (const n of ["scroll", "resize"]) addEventListener(n, fit, { passive: true }); new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   function fill() {
-    $("lsPaste").placeholder = tl("One name per line, or a whole post with its title and (tag / 2x) lines");      // the page's translation leaves text boxes alone
+    $("lsPaste").placeholder = tl("One name per line, or a whole post with its title and (tag / 2x) lines"); $("ls_note").placeholder = tl("Note at the bottom");      // the page's translation leaves text boxes alone
     const l = cur(); for (const k of ["title", "note"]) $("ls_" + k).value = l[k];
-    $("lsUndo").disabled = !hist.length; $("lsMade").checked = madeOn(); drawRows(); drawLook(); names(); paint();
+    at = { s: 0, i: -1, k: -1 }; styleOpen = -1; $("lsUndo").disabled = !hist.length; $("lsMade").checked = madeOn(); drawRows(); drawLook(); names(); paint(); fit(); setTimeout(fit, 400);
   }
   for (const k of ["title", "note"]) $("ls_" + k).oninput = (e) => change(k, (l) => { l[k] = e.target.value; });
   $("lsWhich").onchange = (e) => { D.cur = e.target.value; lastKey = ""; store.set("lists", D); fill(); };
@@ -332,12 +451,18 @@ const LISTS = (() => {
   $("lsWant").onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing && !$("lsAi").disabled) $("lsAi").click(); };
   $("lsLucky").onclick = surprise; $("lsAiLucky").onclick = () => newLook("");
   $("lsKeep").onclick = () => { change("", (l) => keepLook("", lookOf(l))); drawLook(); toast("Look kept: it's right under the buttons."); };
-  $("lsAddSec").onclick = () => { change("", (l) => l.more.push(secCopy({ head: "", rows: [blankRow()] }))); drawRows(); $("lsHead" + cur().more.length).focus(); };
+  // the three buttons on top work from where you typed last
+  const here = () => { const a = secs(cur()); if (!a[at.s]) at = { s: a.length - 1, i: -1, k: -1 }; if (!a[at.s].rows[at.i]) at = { s: at.s, i: -1, k: -1 }; return a; };
+  $("lsAddLine").onclick = () => { const a = here(); add(at.s, at.i < 0 ? a[at.s].rows.length : at.i + 1); };
+  $("lsAddSub").onclick = () => { const a = here(), i = at.i < 0 ? a[at.s].rows.length - 1 : at.i; if (i < 0) return add(at.s, 0); addSub(at.s, i, at.k < 0 ? null : at.k + 1); };
+  $("lsAddSec").onclick = () => { here(); const s = at.s + 1; redo((a) => a.splice(s, 0, secCopy({ head: "", rows: [blankRow()] }))); focusAt(s, -1); };
+  $("lsSplit").onclick = () => { redo((a) => { for (const s of a) for (const r of s.rows) { const e = entries(r.info); if (r.name.trim() && e.length > 1) { r.subs = (r.subs || []).concat(e); r.info = ""; } } }); toast("Done: every one is a sub-line now. Undo brings the small texts back."); };
+  $("lsPasteB").onclick = () => { const b = $("lsPasteBox"); b.hidden = !b.hidden; $("lsPasteB").setAttribute("aria-expanded", !b.hidden); if (!b.hidden) $("lsPaste").focus(); };
   const read = (more) => { const p = parse($("lsPaste").value), n = p.secs.reduce((t, s) => t + s.rows.length, 0); if (!n && !p.title) { toast("Paste some text in the box first.", true); return; }
     change("", (l) => {
-      if (more) for (const s of p.secs) { const a = secs(l), same = s.head ? a.find((x) => x.head.trim().toLowerCase() === s.head.toLowerCase()) : a[a.length - 1]; if (same) same.rows.push(...s.rows); else if (!l.more.length && !l.head.trim() && !l.rows.length) setSecs(l, [s]); else l.more.push(secCopy(s)); }
+      if (more) for (const s of p.secs) { const a = secs(l), same = s.head ? a.find((x) => x.head.trim().toLowerCase() === s.head.toLowerCase()) : a[a.length - 1]; if (same) same.rows.push(...secCopy(s).rows); else if (!l.more.length && !l.head.trim() && !l.rows.length) setSecs(l, [s]); else l.more.push(secCopy(s)); }
       else { const head = l.head, had = secs(l).map(secCopy); setSecs(l, p.secs.map((s, i) => Object.assign({}, had[i], s))); if (!l.head && !l.more.length) l.head = head; for (const k of ["title", "note"]) if (p[k]) l[k] = p[k]; }
-    }); $("lsPaste").value = ""; $("lsPasteBox").open = false; fill(); toast(n + (n === 1 ? " line read." : " lines read.")); };
+    }); $("lsPaste").value = ""; $("lsPasteBox").hidden = true; $("lsPasteB").setAttribute("aria-expanded", false); fill(); toast(n + (n === 1 ? " line read." : " lines read.")); };
   $("lsRead").onclick = () => read(false); $("lsMore").onclick = () => read(true);
   $("lsMade").onchange = (e) => { madeSet(e.target.checked); paint(); };
   const fileName = () => (label(cur()).replace(/[\\/:*?"<>|\x00-\x1f]+/g, " ").trim().slice(0, 60) || "list") + ".png";

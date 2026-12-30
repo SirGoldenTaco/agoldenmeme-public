@@ -2,6 +2,19 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.17.0
+
+- **New: moving memes.** Open, paste or drop a GIF (animated WebP and PNG too) and it keeps moving in the editor, as the picture itself or added on top. Text, drawings, Crop, Turn and Space work on it. The **GIF** tool has play and pause, start and end, speed, size and **Make it a still picture**, and a text can show for a part of it only. **Save GIF** makes the file on your device; **Under 10 MB** keeps it small enough for Discord. **Copy** saves it and puts it on the clipboard, ready to paste in a chat (Windows, with a small helper program built from its source in the same GitHub build; Linux needs `wl-clipboard` or `xclip`). Erase & cut out and Sharper copy work on still pictures only.
+- **Lists, made easier.** The list is on the left and its picture stays in sight on the right. **+ Line**, **+ Sub-line** and **+ Section** are on top, and ⋮⋮ drags a line, a sub-line or a whole section to another place (or **Alt + ↑ ↓**). **Enter** goes to the next line; **Tab** on an empty line makes it a sub-line. The look is in five tabs: Looks, Layout, Text, Colours and Sections.
+- **New in Lists: sub-lines.** A line can have small lines of its own under it, below each other or in one line. **Small texts → sub-lines** splits a text like "one | two | three". Copying as text and pasting keep them.
+- **New in Lists: Line length.** Auto keeps the picture from getting much wider than it is tall; or choose no limit, or your own number of letters.
+- **New window (Windows and Linux).** The app draws its own window now: the name, the menu and the window buttons hang from the frame, in place of the plain title bar. Moving it, resizing it and dragging it to an edge of the screen work as before. The one difference on Windows 11: resting the mouse on the maximize button no longer shows its layout choices; **Win + Z** still does.
+- **New: Motion** (**Settings → Display → Motion**): Full, Calm or Off. Buttons light up as the mouse comes near, pages slide the way you go, and pop-ups open from the button you pressed. It starts **Off**, and stays off while your system's own animations are off.
+- **New: Settings → Suggest or report a bug.** Two buttons open this app's page on GitHub in your browser, with the app's version and your system filled in. You write and send it yourself; the app sends nothing.
+- **Easier to look at:** in the Light theme the squares around a picture in the editor are light grey now instead of black and white.
+
+The lists you made stay as they are. One thing can newly go online, and only when you do it with Internet on: a GIF you paste or drop from a web page, or a link to one, is fetched from there. Every new setting starts off.
+
 ## 1.16.0
 
 - **On a phone, download this version by hand once.** In 1.15 and before, *Check for updates* on Android could miss a newer version. From this one on it finds them again. (Windows and Linux weren't affected.)

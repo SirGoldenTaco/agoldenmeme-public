@@ -105,7 +105,7 @@ const COLORS = ["#ffffff", "#000000", "#e3b341", "#ff3b30", "#34c759", "#0a84ff"
 /* ------------------------------------------------------------------ the project being edited */
 let P = null;                 // { id, name, base: canvas, layers: [], imgs: {id: canvas}, sel, tplName }
 let undo = [], redo = [], dirty = false, tool = "", drag = null, openStyle = null, pen = { color: "#ff3b30", size: 2 };
-const cv = $("cv"), g = cv.getContext("2d");
+const cv = $("cv"); let g = cv.getContext("2d");      // g is lent to another canvas while a GIF is made (paintOn)
 const W = () => P.base.width, H = () => P.base.height;
 const unit = () => Math.max(1, Math.max(W(), H()) / 700);
 
@@ -126,10 +126,10 @@ function defaultBoxes(n) {
 }
 
 /* ---- undo ---- */
-const snap = () => ({ base: P.base, layers: JSON.parse(JSON.stringify(P.layers)) });
+const snap = () => ({ base: P.base, layers: JSON.parse(JSON.stringify(P.layers)), tl: Object.assign({}, P.tl) });
 function push() { undo.push(snap()); if (undo.length > 80) undo.shift(); redo = []; touch(); }
 function touch() { dirty = true; draftSoon(); keepSoon(); edButtons(); }
-function restore(s) { P.base = s.base; P.layers = s.layers; P.sel = -1; openStyle = null; if (tool === "crop") { CR = { x: 0, y: 0, w: W(), h: H() }; cropRatio = 0; drawCropOpts(); } fit(); drawBoxes(); draw(); touch(); }
+function restore(s) { P.base = s.base; P.layers = s.layers; P.tl = s.tl; P.sel = -1; openStyle = null; if (tool === "crop") { CR = { x: 0, y: 0, w: W(), h: H() }; cropRatio = 0; drawCropOpts(); } fit(); drawBoxes(); draw(); touch(); if (tool === "gif") drawGifOpts(); }
 function edButtons() { $("eUndo").disabled = !undo.length; $("eRedo").disabled = !redo.length; }
 
 /* ------------------------------------------------------------------ drawing */
@@ -153,7 +153,7 @@ function fit() {
   // a tablet (html.mT) has the picture beside the editing column too; when the top row takes more than a fifth of the screen
   // (big text on a small phone; phones only, the computer keeps its picked look) the picture keeps to about half of what is left under it, so the tools and text boxes can still be reached (12-19)
   const st0 = $("edStage"), wide = (innerWidth / (parseFloat(document.documentElement.style.zoom) || 1) >= 900 || document.documentElement.classList.contains("mT")) && st0.clientHeight > 100;
-  const availW = wide ? st0.clientWidth - 20 : Math.min(document.documentElement.clientWidth - 20, 1100), sh = $("edScroll").clientHeight || innerHeight, availH = wide ? st0.clientHeight - 20 : Math.max(120, Math.min(innerHeight * (innerWidth < 700 ? 0.46 : 0.62), PHONE && sh < innerHeight * 0.8 ? sh * 0.55 : Infinity));
+  const availW = wide ? st0.clientWidth - 20 : Math.min(document.documentElement.clientWidth - 20, st0.clientWidth > 120 ? st0.clientWidth - 20 : 1100, 1100), sh = $("edScroll").clientHeight || innerHeight, availH = wide ? st0.clientHeight - 20 : Math.max(120, Math.min(innerHeight * (innerWidth < 700 ? 0.46 : 0.62), PHONE && sh < innerHeight * 0.8 ? sh * 0.55 : Infinity));
   const k = Math.min(availW / W(), availH / H(), wide ? 4 : 1.6);
   const cw = Math.round(W() * k * Z), ch = Math.round(H() * k * Z);
   cv.style.width = cw + "px"; cv.style.height = ch + "px";
@@ -226,7 +226,7 @@ function drawLayer(L) {
     if (im) {
       const f = picFilter(L), r = ((L.round || 0) / 100) * Math.min(L.w, L.h) / 2;
       const shape = () => { g.beginPath(); if (r > 0 && g.roundRect) g.roundRect(-L.w / 2, -L.h / 2, L.w, L.h, r); else g.rect(-L.w / 2, -L.h / 2, L.w, L.h); };
-      g.save(); if (r > 0) { shape(); g.clip(); } if (f) g.filter = f; g.drawImage(im, -L.w / 2, -L.h / 2, L.w, L.h); g.restore();
+      g.save(); if (r > 0) { shape(); g.clip(); } if (f) g.filter = f; g.drawImage(MOV.at(im, NOW), -L.w / 2, -L.h / 2, L.w, L.h); g.restore();
       if (L.bw > 0) { g.lineWidth = L.bw * 1.5 * unit(); g.strokeStyle = L.bc || "#ffffff"; g.lineJoin = "round"; shape(); g.stroke(); }
     }
     g.restore(); return;
@@ -263,9 +263,11 @@ const rotSide = (L) => (L.y - 34 * scale() < 0 && Math.abs(Math.sin(L.rot || 0))
 function draw(forExport) {
   if (!P) return;
   g.setTransform(RK, 0, 0, RK, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
-  g.clearRect(0, 0, W(), H()); g.drawImage(P.base, 0, 0);
-  for (const L of P.layers) if (!(forExport && L.mask)) drawLayer(L);      // erase marks never go into the meme
+  g.clearRect(0, 0, W(), H()); g.drawImage(MOV.at(P.base, NOW), 0, 0);
+  // erase marks never go into the meme; in a moving one, a text shows for its own part only (faint while it is picked)
+  P.layers.forEach((L, i) => { if (forExport && L.mask) return; if (shows(L)) drawLayer(L); else if (!forExport && i === P.sel) drawLayer(Object.assign({}, L, { op: (L.op == null ? 1 : L.op) * 0.3 })); });
   if (forExport) return;
+  wake();
   if (tool === "crop" && CR) { drawCrop(); return; }
   const s = scale();
   // empty text boxes show where they are
@@ -289,6 +291,109 @@ function draw(forExport) {
   }
 }
 const textIndex = (i) => P.layers.slice(0, i).filter((x) => x.t === "text").length;
+
+/* ------------------------------------------------------------------ moving memes (12-30, owner: "agoldenmeme should let you make memes with gif")
+   A GIF, animated WebP or animated PNG keeps moving (moving.js), as the picture itself or as one added on top. NOW is the moment
+   shown; P.tl holds what the GIF tool sets: the part that's kept (a, b: 0 to 1), the speed, the size and what Save makes. A text
+   or an added picture can show for a part of it only (L.a, L.b). */
+let NOW = 0, PLAY = true, playRaf = 0, playLast = 0, playKey = "", making = false;
+const TL = () => ({ a: 0, b: 1, sp: 1, size: "auto", out: "gif" });
+const picMoves = (L) => L.t === "img" && !!P.imgs[L.img] && !!P.imgs[L.img].mv;
+/** What sets the time: the main picture when it moves, else the longest moving picture on it; null when nothing moves. */
+function clock() { if (!P) return null; if (P.base.mv) return P.base.mv.src; let m = null; for (const L of P.layers) if (picMoves(L) && (!m || P.imgs[L.img].mv.src.dur > m.dur)) m = P.imgs[L.img].mv.src; return m; }
+const gifOut = () => !!clock() && P.tl.out !== "still";
+const shows = (L) => { const c = L.a > 0 || L.b < 1 ? clock() : null; if (!c) return true; const x = (NOW % c.dur) / c.dur; return x >= (L.a || 0) && (L.b == null || L.b >= 1 || x < L.b); };
+const secs = (ms) => (ms / 1000).toFixed(1) + " s";
+function wake() { if (!playRaf && PLAY && !making && clock()) { playLast = 0; playRaf = requestAnimationFrame(tick); } }
+function tick(ts) {
+  playRaf = 0; const c = clock(); if (!c || !PLAY || making || !editing()) return;
+  playRaf = requestAnimationFrame(tick);
+  const dt = playLast ? Math.min(250, ts - playLast) : 0, a = P.tl.a * c.dur, b = Math.max(a + 20, P.tl.b * c.dur); playLast = ts;
+  NOW += dt * P.tl.sp; if (NOW < a || NOW >= b) NOW = a + (Math.max(0, NOW - a) % (b - a));
+  const key = [P.base].concat(P.layers.filter(picMoves).map((L) => P.imgs[L.img])).map((m) => (m.mv ? MOV.index(m.mv.src, NOW) : 0)).join() + P.layers.map((L) => (shows(L) ? 1 : 0)).join("");
+  if (key !== playKey) { playKey = key; draw(); }
+  gifClock();
+}
+/** The seek bar and the time in the GIF tool follow what's playing. */
+function gifClock() { const r = $("gfAt"), c = clock(); if (tool !== "gif" || !r || !c) return; if (document.activeElement !== r || PLAY) r.value = NOW / c.dur; $("gfSec").textContent = secs(NOW) + " / " + secs(c.dur); }
+function setPlay(on) { PLAY = on; const b = $("gfPlay"); if (b) { b.textContent = on ? "⏸ Pause" : "▶ Play"; } wake(); }
+/** The GIF button and the word on Save, whenever pictures came or went. */
+function gifSync() {
+  const on = !!clock(); $("tGif").hidden = !on; $("eSave").textContent = gifOut() ? "Save GIF" : "Save"; $("eSave").title = gifOut() ? "Saves the moving meme as a GIF" : "";
+  if (!on && tool === "gif") setTool("gif"); if (!on) NOW = 0;
+}
+function drawGifOpts() {
+  const b = $("gifOpts"), c = clock(); b.textContent = ""; if (!c) return;
+  const lab = (t, v) => { const l = el("div", "lbl", t); l.style.cssText = "font-size:12px;color:var(--dim);margin:10px 0 4px"; if (v != null) { const s = el("span", "gfV", v); s.setAttribute("data-no-t", ""); l.append(" ", s); } b.appendChild(l); return l; };
+  b.appendChild(el("div", "kv", "This picture moves. Text and pictures stay on it while it plays, and Save makes a GIF."));
+  const row = el("div", "gfRow"), p = el("button", "ghost small"); p.type = "button"; p.id = "gfPlay"; p.title = "Play or pause (Space)"; p.onclick = () => setPlay(!PLAY);
+  const at = el("input"); at.type = "range"; at.id = "gfAt"; at.min = 0; at.max = 0.999; at.step = 0.001; at.setAttribute("aria-label", "Moment"); at.oninput = () => { setPlay(false); NOW = at.value * c.dur; draw(); gifClock(); };
+  const s = el("span", "gfV"); s.id = "gfSec"; s.setAttribute("data-no-t", ""); row.append(p, at, s); b.appendChild(row); setPlay(PLAY);
+  const cut = (name, k) => { const l = lab(name, secs(P.tl[k] * c.dur)), r = slider(0, 1, 0.005, P.tl[k], (v) => { P.tl[k] = k === "a" ? Math.min(v, P.tl.b - 0.02) : Math.max(v, P.tl.a + 0.02); l.lastChild.textContent = secs(P.tl[k] * c.dur); NOW = (k === "a" ? P.tl.a : Math.max(P.tl.a, P.tl.b - 0.01)) * c.dur; }); r.setAttribute("aria-label", name); b.appendChild(r); };
+  cut("Start at", "a"); cut("End at", "b");
+  const pick = (name, k, list) => { lab(name); b.appendChild(chips(list, P.tl[k], (v) => { push(); P.tl[k] = v; drawGifOpts(); gifSync(); })); };
+  pick("Speed", "sp", [[0.5, "0.5×"], [0.75, "0.75×"], [1, "1×"], [1.5, "1.5×"], [2, "2×"]]);
+  pick("Save makes", "out", [["gif", "A GIF"], ["still", "A picture of this moment"]]);
+  if (P.tl.out !== "still") { pick("Size", "size", [["auto", "Under 10 MB"], [480, "480 px"], [640, "640 px"], ["full", "Same as the original"]]); b.appendChild(el("div", "kv gfNote", "Under 10 MB fits every chat, Discord too: a long GIF is made smaller until it does.")); }
+  const st = el("div", "chips"); st.style.marginTop = "12px"; const f = el("button", "", "Make it a still picture"); f.type = "button"; f.title = "Keeps this moment only; every tool works on it then. Undo (↶) brings the movement back."; f.onclick = () => freeze(null); st.appendChild(f); b.appendChild(st);
+  gifClock();
+}
+/** One moment of a moving picture as an ordinary one (the main picture, or an added one). */
+function freeze(L) {
+  push(); const L2 = L ? [L] : P.base.mv ? [] : P.layers.filter(picMoves);
+  if (!L && P.base.mv) P.base = MOV.still(P.base, NOW);
+  for (const x of L2) { const id = uid(); P.imgs[id] = MOV.still(P.imgs[x.img], NOW); x.img = id; }
+  drawBoxes(); draw(); if (tool === "erase") drawEraseOpts(); toast("Now a still picture. Undo (↶) brings the movement back.", false, 5000);
+}
+/** The tools that change the picture's own dots work on a still one: says so, true when it moves. */
+function stillFirst(L) { const c = L ? P.imgs[L.img] : P.base; if (!c || !c.mv) return false; toast("That picture moves: press “Make it a still picture” first, or pick another one.", true, 6000); return true; }
+/** Draws one moment of a meme on any canvas, without touching what's on screen. */
+function paintOn(ctx, F, k, ms) { const was = [P, g, RK, NOW]; try { P = F; g = ctx; RK = k; NOW = ms; draw(true); } finally { [P, g, RK, NOW] = was; } }
+async function makeGif() {
+  const c = clock(), t = P.tl, D = c.dur, A = t.a * D, B = Math.max(A + 20, t.b * D), F = Object.assign({}, P, { layers: JSON.parse(JSON.stringify(P.layers)), sel: -1 }), w0 = W(), h0 = H(), long = Math.max(w0, h0), fr = [];
+  for (const f of c.fr) { const s = Math.max(f.t, A), e = Math.min(f.t + f.d, B), d = (e - s) / t.sp; if (e - s < 0.5) continue; const last = fr[fr.length - 1]; if (last && last.d < 19.9) last.d += d; else fr.push({ at: s + 0.01, d }); }      // no frame under 20 ms: browsers slow those down
+  let side = t.size === "full" ? long : t.size === "auto" ? Math.min(800, Math.max(long, Math.min(480, long * 2))) : +t.size; const most = t.size === "auto" ? 9.7e6 : 0;
+  const tiny = document.createElement("canvas"), tk = Math.min(1, 96 / long); tiny.width = Math.max(1, Math.round(w0 * tk)); tiny.height = Math.max(1, Math.round(h0 * tk)); const tx = tiny.getContext("2d", { willReadFrequently: true });
+  making = true;
+  try {
+    let clear = false; for (let i = 0; i < fr.length && !clear; i += Math.max(1, Math.floor(fr.length / 40))) { paintOn(tx, F, tk, fr[i].at); const d = tx.getImageData(1, 1, Math.max(1, tiny.width - 2), Math.max(1, tiny.height - 2)).data; for (let q = 3; q < d.length; q += 4) if (d[q] < 128) { clear = true; break; } }
+    for (let go = 0; ; go++) {
+      const k = side / long, w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k)); let plate = null;
+      if (madeOn()) { const e = document.createElement("canvas"); e.width = w; e.height = h; plate = await createImageBitmap(await madeStamp(await canvasBlob(e, "image/png"), "image/png")); }
+      const r = await MOV.gif({ w, h, clear, frames: fr.map((f) => f.d), most: go < 6 && side > 160 ? most : 0, step: (x) => toast("Making the GIF… " + Math.round(x * 100) + "%", false, 120000),
+        draw: (ctx, i) => { paintOn(ctx, F, k, fr[i].at); if (plate) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(plate, 0, 0); } } });
+      if (!r.over) { return r; }
+      side = Math.max(160, Math.round(side * Math.max(0.5, Math.min(0.92, Math.sqrt(9e6 / r.over)))));
+    }
+  } finally { making = false; $("toast").hidden = true; wake(); }
+}
+/** What a draft, My memes or a template keeps of a picture (a moving one: its file and what was done to it), and back. */
+const keepPic = async (c) => MOV.pack(c) || (await canvasBlob(c));
+const backPic = (o) => (o && o.moving ? MOV.unpack(o) : blobToCanvas(o));
+/** Opens a picture; one that moves stays moving. */
+async function openPic(blob, maxSide, maxMoving) {
+  if (await MOV.moves(blob)) { toast("Opening the GIF…", false, 60000); try { const c = await MOV.read(blob, maxMoving || 1280); if (c) return c; } catch (e) { } finally { $("toast").hidden = true; }
+    if (!("ImageDecoder" in window)) toast("This device can't play moving pictures here, so it opened as a still one.", false, 6000); }
+  return blobToCanvas(blob, maxSide);
+}
+/* A GIF copied in a browser arrives on the clipboard as one still picture, with the address of the real one beside it: that one is
+   fetched (Internet on only). A pasted or dropped link to a GIF, or to its page on Tenor or Giphy, works too. */
+const LINK = /^https?:\/\/[^\s"'<>]+$/i, MAYBE = /\.(gif|webp|png)(\?|#|$)|tenor\.com|giphy\.com|\/\/(cdn|media)\.discordapp\./i;
+function gifLink(html, text) { const m = /<img[^>]+src=["'](https?:[^"']+)["']/i.exec(html || ""), u = m ? m[1].replace(/&amp;/g, "&") : (text || "").trim(); return LINK.test(u) && MAYBE.test(u) ? u : ""; }
+async function fromLink(u) {
+  if (!u || !AGC.net()) return null; toast("Fetching the picture…", false, 40000);
+  try {
+    let r = await BIG.grab(u, { max: 40e6, timeout: 30000 });
+    if (r.ok && /html/.test(r.type)) { const t = new TextDecoder().decode(r.bytes), m = /<meta[^>]+property=["']og:image["'][^>]*content=["']([^"']+)/i.exec(t) || /<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:image["']/i.exec(t); if (!m) return null; r = await BIG.grab(m[1].replace(/&amp;/g, "&"), { max: 40e6, timeout: 30000 }); }
+    return r.ok && r.bytes && r.bytes.length > 100 && /^image\//.test(r.type) ? new Blob([r.bytes], { type: r.type }) : null;
+  } catch (e) { return null; } finally { $("toast").hidden = true; }
+}
+/** Something pasted or dropped: the moving original when there is one, else the still picture that came with it. */
+async function openGiven(file, html, text, name) {
+  if (file && (await MOV.moves(file))) return openBlob(file, name);
+  const b = await fromLink(gifLink(html, file ? "" : text)); if (b && (!file || (await MOV.moves(b)))) return openBlob(b, name);
+  if (file) return openBlob(file, name); throw new Error(AGC.net() ? "There's no picture at that link." : "Internet is off in this app (Settings → AI/Internet).");
+}
 
 /* ------------------------------------------------------------------ pointer: select, move, resize, turn, draw */
 function pos(e) { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W(), y: ((e.clientY - r.top) / r.height) * H() }; }
@@ -414,6 +519,11 @@ function commonRows(s, L, set) {
   const level = el("button", "", "Straighten"); level.type = "button"; level.onclick = () => set("rot", 0); ft.appendChild(level);
   s.appendChild(ft);
   lbl("See-through"); s.appendChild(slider(0.1, 1, 0.05, L.op == null ? 1 : L.op, (v) => (L.op = v)));
+  const ck = clock();
+  if (ck) for (const [name, k, d] of [["Shows from", "a", 0], ["Shows until", "b", 1]]) {      // in a moving meme: the part it shows for
+    const v0 = L[k] == null ? d : L[k], l = el("div", "lbl", name), v = el("span", "gfV", secs(v0 * ck.dur)); v.setAttribute("data-no-t", ""); l.append(" ", v); s.appendChild(l);
+    const r = slider(0, 1, 0.01, v0, (x) => { L[k] = k === "a" ? Math.min(x, (L.b == null ? 1 : L.b) - 0.02) : Math.max(x, (L.a || 0) + 0.02); v.textContent = secs(L[k] * ck.dur); if (!PLAY) { NOW = (k === "a" ? L.a : L.b - 0.01) * ck.dur; gifClock(); } }); r.setAttribute("aria-label", name); s.appendChild(r);
+  }
   const more = el("div", "chips"); more.style.marginTop = "12px";
   const dup = el("button", "", "Duplicate"); dup.type = "button"; dup.onclick = () => { push(); const c = Object.assign({}, L, { id: uid(), x: L.x + 14 * unit(), y: L.y + 14 * unit() }); P.layers.push(c); P.sel = P.layers.length - 1; openStyle = null; drawBoxes(); draw(); }; more.appendChild(dup);
   const front = el("button", "", "Bring to front"); front.type = "button"; front.onclick = () => { push(); const i = P.layers.indexOf(L); P.layers.splice(i, 1); P.layers.push(L); P.sel = P.layers.length - 1; drawBoxes(); draw(); }; more.appendChild(front);
@@ -466,6 +576,7 @@ function stylePanel(L) {
 function drawBoxes() {
   const box = $("boxes"); box.textContent = "";
   if (!P) return;
+  gifSync();
   P.layers.forEach((L, i) => {
     if (L.t === "pen") return;
     const b = el("div", "box" + (i === P.sel ? " sel" : "")); const line = el("div", "line");
@@ -482,6 +593,7 @@ function drawBoxes() {
       const im = P.imgs[L.img];
       if (im) { const t = document.createElement("canvas"), k = 40 / Math.max(im.width, im.height); t.width = Math.max(1, Math.round(im.width * k * 2)); t.height = Math.max(1, Math.round(im.height * k * 2)); t.getContext("2d").drawImage(im, 0, 0, t.width, t.height); t.style.cssText = "width:" + t.width / 2 + "px;height:" + t.height / 2 + "px;border-radius:6px;flex:none;background:#0b0c0f"; name.appendChild(t); }   // which picture this row is
       name.appendChild(el("span", "", "Picture " + (P.layers.slice(0, i).filter((x) => x.t === "img").length + 1)));
+      if (picMoves(L)) { const gf = el("span", "gfTag", "GIF"); gf.setAttribute("data-no-t", ""); name.appendChild(gf); }
       line.appendChild(name);
       const gear = el("button", "ic" + (openStyle === L.id ? " on" : ""), "⚙"); gear.type = "button"; gear.title = "Flip, turn, colours, border…"; gear.onclick = () => { openStyle = openStyle === L.id ? null : L.id; P.sel = i; drawBoxes(); draw(); }; line.appendChild(gear);
     }
@@ -499,13 +611,14 @@ function setTool(t) {
   tool = tool === t ? "" : t;
   if (tool !== "erase" && P && P.layers.some((L) => L.mask)) { P.layers = P.layers.filter((L) => !L.mask); draw(); }      // leaving the eraser drops unused marks
   const was = cropWas; cropWas = tool === "crop";
-  for (const [id, k] of [["tDraw", "draw"], ["tSpace", "space"], ["tTurn", "turn"], ["tCrop", "crop"], ["tBig", "big"], ["tErase", "erase"]]) $(id).classList.toggle("on", tool === k);
-  $("drawOpts").hidden = tool !== "draw"; $("spaceOpts").hidden = tool !== "space"; $("turnOpts").hidden = tool !== "turn"; $("cropOpts").hidden = tool !== "crop"; $("bigOpts").hidden = tool !== "big"; $("eraseOpts").hidden = tool !== "erase";
+  for (const [id, k] of [["tDraw", "draw"], ["tSpace", "space"], ["tTurn", "turn"], ["tCrop", "crop"], ["tBig", "big"], ["tErase", "erase"], ["tGif", "gif"]]) $(id).classList.toggle("on", tool === k);
+  $("drawOpts").hidden = tool !== "draw"; $("spaceOpts").hidden = tool !== "space"; $("turnOpts").hidden = tool !== "turn"; $("cropOpts").hidden = tool !== "crop"; $("bigOpts").hidden = tool !== "big"; $("eraseOpts").hidden = tool !== "erase"; $("gifOpts").hidden = tool !== "gif";
   cv.style.cursor = tool === "draw" || tool === "erase" ? "crosshair" : "default";
   if (tool === "erase") { const L0 = P.layers[P.sel]; eraseTarget = L0 && L0.t === "img" ? L0.id : ""; select(-1); drawEraseOpts(); draw(); }
   if (tool === "draw") { select(-1); drawDrawOpts(); draw(); }
   if (tool === "space") drawSpaceOpts();
   if (tool === "turn") drawTurnOpts();
+  if (tool === "gif") drawGifOpts();
   if (tool === "crop") { CR = { x: 0, y: 0, w: W(), h: H() }; cropRatio = 0; cropMsg = ""; select(-1); drawCropOpts(); draw(); }
   else if (was && P) draw();                      // the crop frame goes away
   if (tool === "big") bigOpen();
@@ -522,11 +635,8 @@ let spaceColor = "#ffffff";
 function addSpace(side, frac) {
   push();
   const add = Math.round((side === "top" || side === "bottom" ? H() : W()) * frac);
-  const c = document.createElement("canvas"); const vert = side === "top" || side === "bottom";
-  c.width = W() + (vert ? 0 : add); c.height = H() + (vert ? add : 0);
-  const x = c.getContext("2d"); x.fillStyle = spaceColor; x.fillRect(0, 0, c.width, c.height);
-  const ox = side === "left" ? add : 0, oy = side === "top" ? add : 0;
-  x.drawImage(P.base, ox, oy);
+  const vert = side === "top" || side === "bottom", ox = side === "left" ? add : 0, oy = side === "top" ? add : 0;
+  const c = MOV.op(P.base, { k: "space", w: W() + (vert ? 0 : add), h: H() + (vert ? add : 0), x: ox, y: oy, color: spaceColor });
   for (const L of P.layers) { if (L.pts) L.pts = L.pts.map((p) => [p[0] + ox, p[1] + oy]); else { L.x += ox; L.y += oy; } }
   const oldW = W(), oldH = H();
   P.base = c;
@@ -549,10 +659,8 @@ function drawSpaceOpts() {
 }
 function turnBase(how) {
   push();
-  const c = document.createElement("canvas"), x = c.getContext("2d"), w = W(), h = H();
-  if (how === "flip") { c.width = w; c.height = h; x.translate(w, 0); x.scale(-1, 1); x.drawImage(P.base, 0, 0); }
-  else {
-    c.width = h; c.height = w; x.translate(h / 2, w / 2); x.rotate(how === "left" ? -Math.PI / 2 : Math.PI / 2); x.drawImage(P.base, -w / 2, -h / 2);
+  const w = W(), h = H(), c = MOV.op(P.base, { k: how });
+  if (how !== "flip") {
     for (const L of P.layers) {                                   // text and pictures keep their place relative to the frame
       if (L.pts) { L.pts = L.pts.map((p) => [(p[0] / w) * h, (p[1] / h) * w]); continue; }
       const cx = ((L.x + L.w / 2) / w) * h, cy = ((L.y + L.h / 2) / h) * w; L.w = Math.min(L.w, h * 0.98); L.h = Math.min(L.h, w * 0.98); L.x = cx - L.w / 2; L.y = cy - L.h / 2;
@@ -636,7 +744,7 @@ function cropApply() {
   const x = Math.round(CR.x), y = Math.round(CR.y), w = Math.max(1, Math.round(CR.w)), h = Math.max(1, Math.round(CR.h));
   if (x <= 0 && y <= 0 && w >= W() && h >= H()) { setTool("crop"); return; }       // nothing cut: just close
   push();
-  const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(P.base, -x, -y);
+  const c = MOV.op(P.base, { k: "crop", x, y, w, h });
   const before = P.layers.length;
   P.layers = P.layers.filter((L) => {                                   // text, pictures and drawings keep their place on the picture
     if (L.pts) { L.pts = L.pts.map((q) => [q[0] - x, q[1] - y]); return L.pts.some((q) => q[0] > 0 && q[0] < w && q[1] > 0 && q[1] < h); }
@@ -735,7 +843,7 @@ async function bigUse(r) {
   toast("Now using the " + c.width + " × " + c.height + " copy. Undo (↶) puts the old one back.", false, 6000);
   bigDraw();
 }
-$("tBig").onclick = () => setTool("big");
+$("tBig").onclick = () => { if (tool === "big" || !stillFirst(null)) setTool("big"); };      // a sharper copy is a still one: it would take the movement away
 /* ---- ✨ Erase & cut out (aimodels.js, runs on this device): remove the background of the picture (or of the selected
    added picture), or paint over parts and have them filled in from what's around them. Undo puts it back. */
 let eraseSize = 6, aiBusy = false, eraseMode = "wand", eraseTarget = "", wandTol = 30, wandNear = true;
@@ -747,6 +855,9 @@ function drawEraseOpts() {
   const pics = P.layers.filter((L) => L.t === "img"); if (eraseTarget && !eraseLayer()) eraseTarget = "";
   lab("Works on");
   b.appendChild(chips([["", "Main picture"]].concat(pics.map((L) => [L.id, "Picture " + (pics.indexOf(L) + 1)])), eraseTarget, (v) => { eraseTarget = v; drawEraseOpts(); }));
+  { const L = eraseLayer(), src = L ? P.imgs[L.img] : P.base; if (src && src.mv) {      // a moving picture: these tools change one picture's dots
+    b.appendChild(el("div", "kv", "That picture moves, and these tools work on a still one. Keep this moment only, or pick another picture above."));
+    const r = el("div", "chips"); r.style.marginTop = "8px"; const f = el("button", "", "Make it a still picture"); f.type = "button"; f.onclick = () => freeze(L); r.appendChild(f); b.appendChild(r); return; } }
   lab("Tool");
   b.appendChild(chips([["wand", "🪄 Magic wand"], ["brush", "🖌️ Brush"]], eraseMode, (v) => { eraseMode = v; if (v === "wand") { P.layers = P.layers.filter((L) => !L.mask); draw(); } drawEraseOpts(); }));
   if (eraseMode === "wand") {
@@ -790,6 +901,7 @@ function swapPicture(hit, out) {
 function editable(c) { const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); return o; }
 // 🪄 the magic wand: the clicked colour (and the colours close to it) turn see-through, softly at the edges
 function wandAt(p) {
+  if (stillFirst(eraseLayer())) return;
   const hit = pixelOn(p); if (!hit || hit.x < 0 || hit.y < 0 || hit.x >= hit.c.width || hit.y >= hit.c.height) { toast("Click on " + (eraseTarget ? "that picture." : "the picture.")); return; }
   const out = editable(hit.c), g = out.getContext("2d", { willReadFrequently: true }), w = out.width, h = out.height;
   const im = g.getImageData(0, 0, w, h), d = im.data, i0 = (hit.y * w + hit.x) * 4;
@@ -814,7 +926,7 @@ function wandAt(p) {
 // 🧽 the brush marks turn see-through on the chosen picture
 function brushCut() {
   const marks = P.layers.filter((L) => L.mask); if (!marks.length) return;
-  const L = eraseLayer(), src = L ? P.imgs[L.img] : P.base; if (!src) return;
+  const L = eraseLayer(), src = L ? P.imgs[L.img] : P.base; if (!src || stillFirst(L)) return;
   const out = editable(src), g = out.getContext("2d");
   g.globalCompositeOperation = "destination-out"; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#000";
   if (L) {   // the meme's points into that picture's own pixels (it may be moved, resized, turned or mirrored)
@@ -828,6 +940,7 @@ function brushCut() {
 async function aiRemoveBg() {
   if (aiBusy) return;
   const L = eraseLayer() || (P.layers[P.sel] && P.layers[P.sel].t === "img" ? P.layers[P.sel] : null), src = L ? P.imgs[L.img] : P.base;
+  if (stillFirst(L)) return;
   aiBusy = "bg"; drawEraseOpts(); toast("✂️ Removing the background…", false, 120000);
   try {
     const out = await AIM.removeBackground(src, (p) => toast("Downloading the background remover (once)… " + p + "%", false, 120000));
@@ -839,7 +952,7 @@ async function aiRemoveBg() {
   aiBusy = false; if (tool === "erase") drawEraseOpts();
 }
 async function aiErase() {
-  const marks = P.layers.filter((L) => L.mask); if (aiBusy || !marks.length) return;
+  const marks = P.layers.filter((L) => L.mask); if (aiBusy || !marks.length || stillFirst(null)) return;
   aiBusy = "erase"; drawEraseOpts(); toast("🩹 Erasing…", false, 120000);
   try {
     const m = document.createElement("canvas"); m.width = W(); m.height = H(); const g2 = m.getContext("2d");
@@ -853,9 +966,9 @@ async function aiErase() {
   aiBusy = false; if (tool === "erase") drawEraseOpts();
 }
 $("tErase").onclick = () => setTool("erase");
-$("tDraw").onclick = () => setTool("draw"); $("tSpace").onclick = () => setTool("space"); $("tTurn").onclick = () => setTool("turn");
+$("tDraw").onclick = () => setTool("draw"); $("tSpace").onclick = () => setTool("space"); $("tGif").onclick = () => setTool("gif"); $("tTurn").onclick = () => setTool("turn");
 async function addPicture(blob) {
-  const c = await blobToCanvas(blob, 2000);
+  const c = await openPic(blob, 2000, 800);
   if (tool === "draw") setTool("draw");
   push();
   const id = uid(); P.imgs[id] = c;
@@ -869,14 +982,14 @@ $("pickLayer").onchange = async () => { const f = $("pickLayer").files[0]; $("pi
 async function openProject(base, name, opts) {
   opts = opts || {};
   if (P && !$("editor").hidden && dirty && !swapping) { await keepMeme(true); toast("Your last meme is kept as a draft in My memes.", false, 4000); }      // starting another one from the left column (Make A)
-  P = { id: opts.id || uid(), name: name || "meme", base, layers: [], imgs: opts.imgs || {}, sel: -1 };
+  P = { id: opts.id || uid(), name: name || "meme", base, layers: [], imgs: opts.imgs || {}, sel: -1, tl: Object.assign(TL(), opts.tl) }; NOW = P.tl.a * (base.mv ? base.mv.src.dur : 0); PLAY = true; playKey = "";
   favButtons();                                 // the editor's ☆ only shows for a template (set right after by useTemplate)
   relatedDraw();
   P.layers = opts.layers || defaultBoxes(opts.boxes == null ? 2 : opts.boxes);
   undo = []; redo = []; dirty = !!opts.dirty; drag = null; openStyle = null; tool = ""; setTool(""); Z = 1; TX = TY = 0;
   { const me = P; DB.get("memes", me.id).then((o) => { if (me.orig === undefined) me.orig = o || null; }).catch(() => { if (me.orig === undefined) me.orig = null; }); }   // how My memes had it before this edit
   $("editor").hidden = false; $("eRandom").hidden = true;
-  fit(); drawBoxes(); draw(); edButtons();
+  fit(); drawBoxes(); draw(); edButtons(); if (clock() && mkWide()) setTool("gif");      // a moving picture: its tool is open at first where there's room
   try { await document.fonts.load('40px "Anton"'); await document.fonts.load('700 40px "Oswald"'); await document.fonts.load('700 40px "Comic Neue"'); } catch (e) {}
   draw();
 
@@ -937,8 +1050,8 @@ addEventListener("resize", () => { if (P) { fit(); draw(); } });
 let draftTimer = 0, draftBase = null, draftBusy = false, draftAgain = false;
 async function packProject(withThumb) {
   const imgs = {};
-  for (const L of P.layers) if (L.t === "img" && P.imgs[L.img] && !imgs[L.img]) imgs[L.img] = await canvasBlob(P.imgs[L.img]);
-  const o = { id: P.id, name: P.name, at: Date.now(), layers: JSON.parse(JSON.stringify(P.layers)), imgs, tplName: P.tplName || (P.tpl ? P.tpl.name : "") };
+  for (const L of P.layers) if (L.t === "img" && P.imgs[L.img] && !imgs[L.img]) imgs[L.img] = await keepPic(P.imgs[L.img]);
+  const o = { id: P.id, name: P.name, at: Date.now(), layers: JSON.parse(JSON.stringify(P.layers)), imgs, tl: Object.assign({}, P.tl), gif: gifOut(), tplName: P.tplName || (P.tpl ? P.tpl.name : "") };
   if (withThumb) { const k = 480 / Math.max(W(), H()), t = document.createElement("canvas"); t.width = Math.max(1, Math.round(W() * k)); t.height = Math.max(1, Math.round(H() * k)); const sel = P.sel; P.sel = -1; draw(true); t.getContext("2d").drawImage(cv, 0, 0, t.width, t.height); P.sel = sel; draw(); o.thumb = t.toDataURL("image/jpeg", 0.8); }
   return o;
 }
@@ -949,7 +1062,7 @@ async function draftSave() {
   draftBusy = true;
   try {
     const me = P;
-    if (me.base !== draftBase) { await DB.put("kv", "draftBase", await canvasBlob(me.base)); draftBase = me.base; }
+    if (me.base !== draftBase) { await DB.put("kv", "draftBase", await keepPic(me.base)); draftBase = me.base; }
     const o = await packProject(false); if (P === me) await DB.put("kv", "draft", o);
   } catch (e) {}
   draftBusy = false;
@@ -957,8 +1070,8 @@ async function draftSave() {
 }
 function draftClear() { clearTimeout(draftTimer); draftBase = null; DB.del("kv", "draft").catch(() => {}); DB.del("kv", "draftBase").catch(() => {}); }
 async function unpack(o, baseBlob) {
-  const base = await blobToCanvas(baseBlob), imgs = {};
-  for (const k of Object.keys(o.imgs || {})) imgs[k] = await blobToCanvas(o.imgs[k]);
+  const base = await backPic(baseBlob), imgs = {};
+  for (const k of Object.keys(o.imgs || {})) imgs[k] = await backPic(o.imgs[k]);
   return { base, imgs };
 }
 async function draftRestore() {
@@ -966,7 +1079,7 @@ async function draftRestore() {
     const o = await DB.get("kv", "draft"), b = await DB.get("kv", "draftBase");
     if (!o || !b || !$("editor").hidden) return;
     const u = await unpack(o, b);
-    await openProject(u.base, o.name, { id: o.id, layers: o.layers, imgs: u.imgs, dirty: true, kind: "draft" }); P.tplName = o.tplName || "";
+    await openProject(u.base, o.name, { id: o.id, layers: o.layers, imgs: u.imgs, tl: o.tl, dirty: true, kind: "draft" }); P.tplName = o.tplName || "";
     draftBase = P.base;
     toast("Your unfinished meme is back.", false, 5000);
   } catch (e) {}
@@ -984,7 +1097,7 @@ async function keepMeme(draft, auto) {
   try {
     const me = P;
     if (auto && drag) { keepAgain = true; return; }                 // not in the middle of a drag: after it
-    if (me.base !== keepRef) { keepBlob = await canvasBlob(me.base); keepRef = me.base; }
+    if (me.base !== keepRef) { keepBlob = await keepPic(me.base); keepRef = me.base; }
     if (P !== me) return;
     const o = await packProject(true); o.base = keepBlob; if (draft) o.draft = true;
     if (P !== me) return;
@@ -1022,34 +1135,40 @@ async function drawMine() {
   for (const m of all) {
     const t = el("button", "tile"); t.type = "button";
     const pv = el("div", "pv"); if (m.thumb) { const im = el("img"); im.src = m.thumb; im.alt = ""; pv.appendChild(im); } t.appendChild(pv);
-    t.appendChild(el("div", "n", m.name || "meme"));
+    t.appendChild(el("div", "n", (m.name || "meme") + (m.gif ? " · GIF" : "")));
     if (m.draft) t.appendChild(el("span", "dr", "Draft"));
     const x = el("span", "x", "✕"); x.title = "Delete"; x.onclick = async (e) => { e.stopPropagation(); if (!(await agConfirm("Delete " + (m.name || "this meme") + " from My memes?"))) return; await DB.del("memes", m.id); drawMine(); }; t.appendChild(x);
     const cp = el("span", "cp", "⧉"); cp.title = "Make a copy (a new version to edit)"; cp.onclick = async (e) => { e.stopPropagation(); try { await duplicateMeme(m); } catch (x2) { toast(plain(x2), true); } }; t.appendChild(cp);
-    t.onclick = async () => { try { const u = await unpack(m, m.base); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, kind: "saved" }); P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } };
+    t.onclick = async () => { try { const u = await unpack(m, m.base); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, tl: m.tl, kind: "saved" }); P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } };
     box.appendChild(t);
   }
 }
 
 /* ------------------------------------------------------------------ getting the finished picture out */
 async function finished() {
+  const base = String(P.name || "meme").replace(/\.[a-z0-9]+$/i, "").replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 60) || "meme";
+  if (gifOut()) return { blob: await makeGif(), type: "image/gif", name: base + ".gif" };
   const sel = P.sel, k = RK; P.sel = -1; setRender(exportK()); draw(true);
   const type = OPT.jpg ? "image/jpeg" : "image/png";
   const blob = await madeStamp(await canvasBlob(cv, type, 0.92), type);
   P.sel = sel; setRender(k); draw();
-  const name = String(P.name || "meme").replace(/\.[a-z0-9]+$/i, "").replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 60) || "meme";
-  return { blob, type, name: name + (OPT.jpg ? ".jpg" : ".png") };
+  return { blob, type, name: base + (OPT.jpg ? ".jpg" : ".png") };
 }
 async function saveMeme(quiet) {
   const f = await finished(); let r;
   if (DESK) { r = await window.native.saveData(await blobDataUrl(f.blob), f.name); if (!r || !r.ok) throw new Error((r && r.error) || "Couldn't save it."); if (!quiet) toast("Saved to " + (r.path ? r.path.replace(/[\\/][^\\/]*$/, "") : "your folder") + "."); }
   else if (PHONE) { r = await callAndroid("saveData", [(await blobDataUrl(f.blob)).split(",")[1], f.name, f.type], 60000); if (!r || !r.ok) throw new Error((r && r.error) || "Couldn't save it."); if (!quiet) toast("Saved to Pictures/aGoldenMeme."); }
   else { const a = el("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; a.click(); r = { ok: true }; }
-  dirty = false; await keepMeme();
+  dirty = false; await keepMeme(); if (P) gifSync();
   return Object.assign({ type: f.type }, r);
 }
 async function shareMeme() { const r = await saveMeme(true); if (r.uri) window.AndroidNative.shareUri(r.uri, r.type); }
 async function copyMeme() {
+  if (gifOut()) {                                 // a clipboard picture can't move: the GIF is saved and that file is copied
+    if (!DESK || !window.native.copyFile) throw new Error("Use Save GIF: the clipboard here only takes still pictures.");
+    const f = await saveMeme(true), r = await window.native.copyFile(f.path);
+    toast(r && r.ok ? "GIF copied: paste it into a chat. It's saved in " + f.path.replace(/[\\/][^\\/]*$/, "") + " too." : "The GIF is saved in " + f.path.replace(/[\\/][^\\/]*$/, "") + ", but couldn't be copied: drag it from there.", !(r && r.ok), 6000); return;
+  }
   const sel = P.sel, k = RK; P.sel = -1; setRender(exportK()); draw(true); const blob = await madeStamp(await canvasBlob(cv, "image/png"), "image/png"); P.sel = sel; setRender(k); draw();
   if (DESK) { if (!(await window.native.copyImage(await blobDataUrl(blob)))) throw new Error("Couldn't copy it."); }
   else await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
@@ -1061,7 +1180,7 @@ madeBox($("eUp"));
 try {
   AGC.mount($("agcBox"));
   AGC.aiUses(["✨ Ask beside the search box: describe a meme and the AI finds the template", "\"More like this\" and related templates picked by the AI (Use AI switch below)", "✨ Make a look and ✨ AI surprise in Lists: a new design for your list (the names and the title are not sent)"]);
-  AGC.netUses(["The popular templates and their pictures (imgflip.com)", "Searching imgflip's templates and the related templates in the editor", "🔍 Sharper copy (looks on the web)", "Downloading the background remover and the eraser the first time (✨ Erase & cut out)"]);
+  AGC.netUses(["The popular templates and their pictures (imgflip.com)", "Searching imgflip's templates and the related templates in the editor", "🔍 Sharper copy (looks on the web)", "Downloading the background remover and the eraser the first time (✨ Erase & cut out)", "Pasting or dropping a GIF from a web page, or a link to one: the moving picture is fetched from there"]);
   // the search box only speaks of the AI while one is picked
   const askHint = () => { $("q").placeholder = tl(AGC.on() ? "Search templates, or describe the meme and ask the AI" : "Search templates"); };
   askHint(); window.addEventListener("agclaude-change", () => { askHint(); try { relatedDraw(); } catch (e) {} });
@@ -1350,7 +1469,7 @@ function drawTemplates() {
   for (const t of mine) {
     const b = el("button", "tile"); b.type = "button"; const pv = el("div", "pv"); if (t.thumb) { const im = el("img"); im.src = t.thumb; im.alt = ""; pv.appendChild(im); } b.appendChild(pv); b.appendChild(el("div", "n", t.name));
     const x = el("span", "x", "✕"); x.title = "Remove"; x.onclick = async (e) => { e.stopPropagation(); await DB.del("tpl", t.id); await loadMyTemplates(); drawTemplates(); }; b.appendChild(x);
-    b.onclick = guard(async () => { const base = await blobToCanvas(t.base); await openProject(base, t.name, { layers: JSON.parse(JSON.stringify(t.layers || [])).map((L) => Object.assign(L, { id: uid() })), kind: "my template" }); if (!P.layers.length) { P.layers = defaultBoxes(2); drawBoxes(); draw(); } });
+    b.onclick = guard(async () => { const base = await backPic(t.base); await openProject(base, t.name, { layers: JSON.parse(JSON.stringify(t.layers || [])).map((L) => Object.assign(L, { id: uid() })), kind: "my template" }); if (!P.layers.length) { P.layers = defaultBoxes(2); drawBoxes(); draw(); } });
     mb.appendChild(b);
   }
   const fm = favMap(), ids0 = store.get("fav", []), fav = { has: (id) => !!fm[id] || ids0.includes(id) };
@@ -1399,7 +1518,7 @@ async function useTemplate(t) {
     if (!r.ok) throw new Error("http " + r.status); blob = await r.blob();
   }
   catch (e) { throw new Error("That template's picture couldn't be loaded. Check your connection."); }
-  const base = await blobToCanvas(blob, 2400);
+  const base = await openPic(blob, 2400);
   $("toast").hidden = true;
   await openProject(base, t.name, { boxes: t.boxes, kind: "template" });
   P.tpl = { id: t.id, name: t.name, url: t.url, boxes: t.boxes, deep: t.deep }; favButtons();      // so the editor's ☆ can keep it
@@ -1411,7 +1530,7 @@ $("tTpl").onclick = guard(async () => {
   const id = uid();
   // the picture and where its text boxes sit (their words are left out)
   const layers = P.layers.filter((L) => L.t === "text").map((L) => Object.assign({}, L, { text: "" }));
-  await DB.put("tpl", id, { id, name: P.name || "My template", at: Date.now(), base: await canvasBlob(P.base), thumb: t.toDataURL("image/jpeg", 0.8), layers });
+  await DB.put("tpl", id, { id, name: P.name || "My template", at: Date.now(), base: await keepPic(P.base), thumb: t.toDataURL("image/jpeg", 0.8), layers });
   await loadMyTemplates(); drawTemplates(); toast("Kept under My templates.");
 });
 $("q").oninput = () => { drawTemplates(); clearTimeout(DEEP.timer); const q = $("q").value.trim().toLowerCase(); DEEP.timer = setTimeout(() => deepSearch(q), 550); };
@@ -1419,8 +1538,8 @@ $("tplRefresh").onclick = () => loadTemplates(true);
 
 /* ---- your own picture, paste, blank ---- */
 async function openBlob(blob, name) {
-  const base = await blobToCanvas(blob, 3000);
   if (P && !$("editor").hidden) { await addPicture(blob); return; }
+  const base = await openPic(blob, 3000);
   await openProject(base, name || "meme", { boxes: 2, kind: "own picture" });
 }
 /* ---- collage: several pictures in one frame, then captioned like any other meme ---- */
@@ -1456,14 +1575,22 @@ $("sPaste").onclick = guard(async () => {
     if (!f) throw new Error("The copied picture couldn't be read.");
     await openBlob(f, "pasted"); return;
   }
-  let found = null;
-  try { for (const it of await navigator.clipboard.read()) { const t = it.types.find((x) => x.startsWith("image/")); if (t) { found = await it.getType(t); break; } } }
+  let found = null, html = "", text = "";
+  try { for (const it of await navigator.clipboard.read()) { const t = it.types.find((x) => x.startsWith("image/")), get = async (k) => (it.types.includes(k) ? (await it.getType(k)).text() : ""); if (t && !found) found = await it.getType(t); html = html || (await get("text/html")); text = text || (await get("text/plain")); } }
   catch (e) { throw new Error(PHONE ? "Android doesn't let the app read a copied picture. Use Share → aGoldenMeme from the other app instead." : "Couldn't read the clipboard. Paste with the keyboard instead, or drop the picture on the window."); }
-  if (!found) throw new Error("There's no picture on the clipboard.");
-  await openBlob(found, "pasted");
+  if (!found && !gifLink(html, text)) throw new Error("There's no picture on the clipboard.");
+  await openGiven(found, html, text, "pasted");
 });
-addEventListener("paste", (e) => { const it = [...((e.clipboardData && e.clipboardData.items) || [])].find((x) => x.type.startsWith("image/")); if (!it) return; e.preventDefault(); openBlob(it.getAsFile(), "pasted").catch((x) => toast(plain(x), true)); });
-addEventListener("drop", (e) => { const f = e.dataTransfer && [...e.dataTransfer.files].find((x) => x.type.startsWith("image/")); if (f) openBlob(f, f.name).catch((x) => toast(plain(x), true)); });
+addEventListener("paste", (e) => {
+  const d = e.clipboardData, it = [...((d && d.items) || [])].find((x) => x.type.startsWith("image/")); if (!d) return;
+  const html = d.getData("text/html"), text = d.getData("text/plain"), typing = /^(TEXTAREA|INPUT)$/.test((e.target && e.target.tagName) || "");
+  if (!it && (typing || !$("tab-lists").hidden || !gifLink("", text))) return;      // a link pasted in a text box is just text
+  e.preventDefault(); openGiven(it ? it.getAsFile() : null, html, text, "pasted").catch((x) => toast(plain(x), true));
+});
+addEventListener("drop", (e) => {
+  const d = e.dataTransfer; if (!d) return; const f = [...d.files].find((x) => x.type.startsWith("image/")), html = d.getData("text/html"), text = d.getData("text/uri-list") || d.getData("text/plain");
+  if (f || gifLink(html, text)) openGiven(f || null, html, text, (f && f.name) || "meme").catch((x) => toast(plain(x), true));
+});
 $("sBlank").onclick = () => { $("blankRow").hidden = !$("blankRow").hidden; };
 /* Random: a random template from everything on the Make tab (popular, the wider search results showing now, and My
    templates), never one of the last 10 it gave you. */
@@ -1482,7 +1609,7 @@ async function randomTemplate() {
   store.set("randRecent", recent.concat([(pick.mine ? "m" : "p") + pick.t.id]).slice(-10));
 
   if (pick.mine) {
-    const t = pick.t, base = await blobToCanvas(t.base);
+    const t = pick.t, base = await backPic(t.base);
     await openProject(base, t.name, { layers: JSON.parse(JSON.stringify(t.layers || [])).map((L) => Object.assign(L, { id: uid() })), kind: "my template" });
     if (!P.layers.length) { P.layers = defaultBoxes(2); drawBoxes(); draw(); }
   } else await useTemplate(pick.t);
@@ -1524,7 +1651,8 @@ addEventListener("keydown", (e) => {
   if ($("editor").hidden) return;
   const typing = /^(TEXTAREA|INPUT)$/.test((e.target && e.target.tagName) || ""), k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
   if (mod && k === "s") { e.preventDefault(); $("eSave").click(); return; }
-  if (typing) { if (k === "escape") e.target.blur(); return; }
+  if (typing && !(e.target.type === "range" && k === " ")) { if (k === "escape") e.target.blur(); return; }
+  if (k === " " && clock() && !/^BUTTON$/.test(e.target.tagName)) { e.preventDefault(); setPlay(!PLAY); return; }
   if (mod && k === "z") { e.preventDefault(); (e.shiftKey ? $("eRedo") : $("eUndo")).click(); }
   else if (mod && k === "y") { e.preventDefault(); $("eRedo").click(); }
   else if (mod && k === "c") { e.preventDefault(); $("eCopy").click(); }
@@ -1574,7 +1702,7 @@ function mineTable(all) {
   for (const m of list) {
     const r = el("button", "mdRow" + (m.id === mdSel ? " on" : "")); r.type = "button";
     let pic; if (m.thumb) { pic = el("img"); pic.src = m.thumb; pic.alt = ""; } else pic = el("span", "ph");
-    const nm = el("b", "", m.name || "meme"); if (m.draft) nm.appendChild(el("span", "dr", "Draft"));
+    const nm = el("b", "", m.name || "meme"); if (m.gif) { const gf = el("span", "gfTag", "GIF"); gf.setAttribute("data-no-t", ""); nm.append(" ", gf); } if (m.draft) nm.appendChild(el("span", "dr", "Draft"));
     r.append(pic, nm, el("small", "", m.tplName || "—"), el("small", "", when(m.at)));
     r.onclick = () => { mdSel = m.id; mineTable(all); };
     r.ondblclick = () => openMine(m);
@@ -1599,7 +1727,7 @@ function mdFit() {      // as tall as the window under the top row (the page its
   const box = $("mineD"); if (box.hidden) return; const z = mkZ(), hb = document.documentElement.classList.contains("ag-hb-on") ? 44 : 0;
   box.style.height = Math.max(300, Math.floor(innerHeight / z - box.getBoundingClientRect().top / z - hb - 12)) + "px";
 }
-async function openMine(m) { try { const u = await unpack(m, m.base); show("make"); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, kind: "saved" }); if (P) P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } }
+async function openMine(m) { try { const u = await unpack(m, m.base); show("make"); await openProject(u.base, m.name, { id: m.id, layers: m.layers, imgs: u.imgs, tl: m.tl, kind: "saved" }); if (P) P.tplName = m.tplName || ""; } catch (e) { toast(plain(e), true); } }
 
 /* ------------------------------------------------------------------ tabs, settings, start-up */
 function show(tab) { $("editor").classList.toggle("away", tab !== "make"); for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.tab === tab); for (const t of ["make", "mine", "list", "set"]) $("tab-" + t).hidden = t !== tab; if (tab === "mine") drawMine(); if (tab === "list") LISTS.draw(); if (tab === "set") drawAccount(); mkLayout(); }

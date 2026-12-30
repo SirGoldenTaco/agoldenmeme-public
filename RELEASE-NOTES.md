@@ -1,20 +1,12 @@
 ## What changed
 
-- **On a phone, download this version by hand once.** In 1.15 and before, *Check for updates* on Android could miss a newer version. From this one on it finds them again. (Windows and Linux weren't affected.)
-- **New: the Lists tab.** Turns a list into a small, sharp picture for a chat. Type the lines or paste a whole post: the title, headings, names, small text, counts, order and note are read. Sections go below each other or side by side, each with its own marker and colour. Five layouts, 1 to 4 columns, fonts, colours and frames, or **🎲 Surprise me** for one of 100 ready-made designs (no AI, nothing online). Copy or save the picture, or copy it as text. **Undo** also brings a deleted list back, and **Keep this look** saves a style for the next list.
-- **With an AI picked: ✨ Make a look and ✨ AI surprise** design a look for your list. The AI gets your description, the present look, the number of lines and how long the texts are; never the names, the small texts or the title. No AI is picked at first.
-- **Android: the new look.** Flat panels and line icons, with the tabs at the bottom, or down the side on a tablet.
-- **New on Android: Backup, off.** Copies of this app's settings in the app itself, in a folder you pick, or on your own server (WebDAV / Nextcloud). **Compare** shows what's different; **Bring back** puts a copy back.
-- **Fixed on Android: a black page** on phones whose Android System WebView is old, and sometimes after Android restarted the screen.
-- **A new version opens as the new version (Windows),** also when an older one is still open. Before, it started the old one again; now the app asks to close the older one first.
-- **Fixed (Windows): the taskbar icon no longer goes blank after an update.** Windows took the icon from a Start menu entry that pointed at the old version's temporary folder. The entry now follows the .exe you keep, and starts the app again when you click it.
-- **Windows' firewall keeps its answer after an update** (from this version on): every version unpacks to the same folder, so it's asked at most once more.
-- **Backup:** one button per copy; Bring back shows first what would change. With WebDAV / Nextcloud, your devices list each other's copies, and only the number of copies you chose is kept there.
-- **Fixed:** the switch *Use AI for "More like this" and related templates* works again.
-- **Fixed:** the ✕ on a meme in My memes asks before it deletes, on narrow windows too.
-- **Easier to read:** in the Light theme every button can be read, and the main button of a pop-up is gold in every theme.
-- **Settings say things once:** doubled rows, buttons and lines are gone.
-- **Languages:** Lists is in all 15 languages, and so are the Danger zone's questions on Android. The names you give your lists and looks are never translated.
-- **Clean-up:** code nothing used any more is gone.
+- **New: moving memes.** Open, paste or drop a GIF (animated WebP and PNG too) and it keeps moving in the editor, as the picture itself or added on top. Text, drawings, Crop, Turn and Space work on it. The **GIF** tool has play and pause, start and end, speed, size and **Make it a still picture**, and a text can show for a part of it only. **Save GIF** makes the file on your device; **Under 10 MB** keeps it small enough for Discord. **Copy** saves it and puts it on the clipboard, ready to paste in a chat (Windows, with a small helper program built from its source in the same GitHub build; Linux needs `wl-clipboard` or `xclip`). Erase & cut out and Sharper copy work on still pictures only.
+- **Lists, made easier.** The list is on the left and its picture stays in sight on the right. **+ Line**, **+ Sub-line** and **+ Section** are on top, and ⋮⋮ drags a line, a sub-line or a whole section to another place (or **Alt + ↑ ↓**). **Enter** goes to the next line; **Tab** on an empty line makes it a sub-line. The look is in five tabs: Looks, Layout, Text, Colours and Sections.
+- **New in Lists: sub-lines.** A line can have small lines of its own under it, below each other or in one line. **Small texts → sub-lines** splits a text like "one | two | three". Copying as text and pasting keep them.
+- **New in Lists: Line length.** Auto keeps the picture from getting much wider than it is tall; or choose no limit, or your own number of letters.
+- **New window (Windows and Linux).** The app draws its own window now: the name, the menu and the window buttons hang from the frame, in place of the plain title bar. Moving it, resizing it and dragging it to an edge of the screen work as before. The one difference on Windows 11: resting the mouse on the maximize button no longer shows its layout choices; **Win + Z** still does.
+- **New: Motion** (**Settings → Display → Motion**): Full, Calm or Off. Buttons light up as the mouse comes near, pages slide the way you go, and pop-ups open from the button you pressed. It starts **Off**, and stays off while your system's own animations are off.
+- **New: Settings → Suggest or report a bug.** Two buttons open this app's page on GitHub in your browser, with the app's version and your system filled in. You write and send it yourself; the app sends nothing.
+- **Easier to look at:** in the Light theme the squares around a picture in the editor are light grey now instead of black and white.
 
-No new internet connections that start by themselves, and every new setting starts off.
+The lists you made stay as they are. One thing can newly go online, and only when you do it with Internet on: a GIF you paste or drop from a web page, or a link to one, is fetched from there. Every new setting starts off.

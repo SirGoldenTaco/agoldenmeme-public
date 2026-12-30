@@ -315,5 +315,5 @@ function bestOf(run) {
   const real = same.find((r) => !r.soft);
   return same[0].soft && real && real.w >= same[0].w * 0.6 ? real : same[0];
 }
-return { ENGINES, DEPTH, opt, start, stop, retry, engineShow, sorted, bestOf, get run() { return RUN; } };
+return { ENGINES, DEPTH, opt, grab, start, stop, retry, engineShow, sorted, bestOf, get run() { return RUN; } };
 })();

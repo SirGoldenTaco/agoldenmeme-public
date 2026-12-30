@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenMeme" width="100%"></p>
+
 # aGoldenMeme
 
 Makes memes on Windows, Linux and Android, in the style of imgflip's generator.
@@ -28,7 +30,7 @@ time: a menu you can fold, with a search box, each language written in its own n
 <table>
 <tr><td align="center" valign="top"><a href="docs/screenshots/meme-editor-dark.png"><img src="docs/screenshots/meme-editor-dark.png" width="420" alt="The editor"></a><br><b>The editor</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-editor-light.png"><img src="docs/screenshots/meme-editor-light.png" width="420" alt="Light theme"></a><br><b>Light theme</b></td></tr>
 <tr><td align="center" valign="top"><a href="docs/screenshots/meme-settings-dark.png"><img src="docs/screenshots/meme-settings-dark.png" width="420" alt="Settings (every option)"></a><br><b>Settings (every option)</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-phone-amoled.png"><img src="docs/screenshots/meme-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>On Android (AMOLED)</b></td></tr>
-<tr><td align="center" valign="top" colspan="2"><a href="docs/screenshots/meme-lists-dark.png"><img src="docs/screenshots/meme-lists-dark.png" width="640" alt="Lists"></a><br><b>Lists</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/meme-gif-dark.png"><img src="docs/screenshots/meme-gif-dark.png" width="420" alt="Moving memes (GIF)"></a><br><b>Moving memes (GIF)</b></td><td align="center" valign="top"><a href="docs/screenshots/meme-lists-dark.png"><img src="docs/screenshots/meme-lists-dark.png" width="420" alt="Lists"></a><br><b>Lists</b></td></tr>
 </table>
 
 <sub>The screenshots are the app's own interface made from this code (the small *Web* / *Android* label next to its name is the preview mode they were taken in). A blank canvas is shown instead of a popular template, because those pictures belong to other people.</sub>
@@ -44,10 +46,11 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **AI and Internet stay off until you want them.** Settings → **AI/Internet**: **Who answers ✨** starts at **Off** (no ✨ button anywhere, nothing ever sent to an AI) and **Internet** starts off (while it is off, the popular templates, imgflip search and related templates, 🔍 Sharper copy and the first download of the eraser and background remover don't go online, and the app says why; update checks have their own switches). AI choices: **Claude** (your own key), **OpenRouter** (your own key), **Other service** (an OpenAI-compatible address and key you type) or **On this PC (Ollama)**, where nothing leaves your computer. Tick several and each ✨ asks which one answers.
 - **Text boxes:** drag to move, drag a corner or side to resize, the round handle to turn; the text shrinks to fit. Per box: font, colour, outline, ALL CAPS, shadow, alignment, see-through.
 - **More tools:** **+ Picture**, **Draw**, **Space** (an empty strip around the picture), **Turn** and mirror, **✂ Crop** (drag a frame, or pick Free, 1:1, 4:3, 16:9 or 9:16; **Cut off plain edges** trims empty borders), undo / redo, zoom.
+- **Moving memes:** a GIF (animated WebP and PNG too) keeps moving in the editor, as the picture itself or added on top. **GIF** has play, start and end, speed, size (**Under 10 MB** fits Discord) and **Make it a still picture**; a text can show for a part of it only. **Save GIF** makes the file on your device. **Copy** puts it on the clipboard, ready to paste in a chat (Windows; Linux needs `wl-clipboard` or `xclip`).
 - **✂️ Erase & cut out:** remove the background or erase things, with two small open AI models that run **on your device**. The first time, the app asks before it downloads them (see *What it sends*); **Cancel** downloads nothing.
 - **🔍 Sharper copy:** finds the biggest, sharpest copy of your picture on the web, through the reverse image search engines you choose. None is ticked until you pick them (see *What it sends*). If an engine refuses the search, asks for a robot check or can't be reached, the app says so (for example *"TinEye refused the search (error 405)"*), never "nothing found".
-- **Lists:** turns a list into a small, sharp picture for a chat. Type the lines or **Paste a list** (one name per line, or a whole post: title, headings, names, small text, counts, order and note are read). Sections go below each other or side by side, each with its own marker and colour. Pick the layout (one line, two lines, cards, tags, names only), 1 to 4 columns, font, colours and frame, or press **🎲 Surprise me** for one of 100 ready-made designs (no AI, nothing online). **Copy picture**, **Save** or **Copy as text**; **Undo** also brings a deleted list back, and **Keep this look** saves a style for the next list. With an AI picked, **✨ Make a look** and **✨ AI surprise** design one for you.
-- **Out:** **⧉ New version**, **Save** (PNG or JPG), **Copy** (Windows and Linux), **Share** (Android).
+- **Lists:** turns a list into a small, sharp picture for a chat. Type the lines or **Paste…** (one name per line, or a whole post: title, headings, names, small text, counts, order and note are read). Sections go below each other or side by side, each with its own marker and colour. Pick the layout (one line, two lines, cards, tags, names only), 1 to 4 columns, font, colours and frame, or press **🎲 Surprise me** for one of 100 ready-made designs (no AI, nothing online). **Copy picture**, **Save** or **Copy as text**; **Undo** also brings a deleted list back, and **Keep this look** saves a style for the next list. With an AI picked, **✨ Make a look** and **✨ AI surprise** design one for you. **+ Line**, **+ Sub-line** and **+ Section** build it by hand, ⋮⋮ drags anything to another place, and **Line length** says when a line wraps.
+- **Out:** **⧉ New version**, **Save** (PNG, JPG or GIF), **Copy** (Windows and Linux), **Share** (Android).
 - **Drafts:** every change is kept, so an unfinished meme comes back after closing. Saved memes stay in **My memes** (on a computer: a table with a big preview), ready to change again. Press a picture preview to see it bigger.
 - **Open a picture from outside:** open a picture with aGoldenMeme (or drop it on the .exe), also while the app is already open.
 - **On a computer:** templates on the left, the meme in the middle, the text boxes on the right. The tabs sit in the top row, with Settings and Check for updates on the right; with big text the top row stays one row (the app's own things shorten first, then Check for updates and Settings become icons).
@@ -56,7 +59,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **Logs:** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB, one older file kept; Reset empties it). Nothing is sent. **Export my logs** saves a copy with personal details taken out first (your user name, this computer's name, your home folder, e-mail and internet addresses, keys) and shows it before you save it.
 - **Touch screens:** swipe left or right to change tabs (on Android also along the tab bar at the bottom).
 - **Updates:** *Check for updates* (Android: pull down); installed only when you press Update. *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
-- **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
+- **Your look:** Light, Dark and AMOLED themes, text size, motion, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
 **Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
 Text-box styles (ALL CAPS, outline, shadow), Save as JPG, Sharper small memes, the template suggestions and the "Made with" link start off too. **Settings → AI/Internet:** **Internet** starts off and **Who answers ✨** starts at **Off**. **Backup** is off. Logs are kept on this computer only.
@@ -141,6 +144,7 @@ Everything else happens only when you use the feature:
 - **WebDAV / Nextcloud**, only if you turned on Backup with a WebDAV place and Internet is on: the backup copy, to the address you typed.
 - **✂️ Erase & cut out:** the first time, the app asks *"This downloads about 72 MB once, from huggingface.co. Continue?"*. Only after **Download** it gets the background remover *briaai/RMBG-1.4* (about 44 MB) and the eraser *MI-GAN* (about 28 MB) from `huggingface.co` (served from its file host `us.aws.cdn.hf.co`), keeps them, and never asks again. **Cancel** downloads nothing. The AI engine itself (ONNX Runtime Web) is built into the app. Your pictures stay on your device.
 - **🔍 Sharper copy:** only when you press it: **your picture** (a copy up to 1400 px) goes only to the search engines you ticked in Settings (Yandex, Google Lens, Bing, TinEye (through its results address, `tineye.com/api/v1/result_json/`), SauceNAO, IQDB; none is ticked at first). The pages and pictures they find are then opened and downloaded to compare with yours.
+- **A GIF from a web page:** when you paste or drop one copied in a browser, or a link to one, and Internet is on, the picture is fetched from that page's address. Nothing of yours is sent.
 - **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you press Update. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
 
 - **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
@@ -230,7 +234,7 @@ like any app (long-press its icon → Uninstall): its settings and keys go with 
 - Fonts in `web/fonts` are open fonts (SIL Open Font License, see `web/fonts/LICENSES.txt`).
 - The AI engine in `web/ort` is ONNX Runtime Web (MIT licence, see [ONNXRUNTIME-LICENSE.txt](ONNXRUNTIME-LICENSE.txt)).
 - A hobby project, provided as is, without warranty.
-- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md).
+- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md). In the app: **Settings → Suggest or report a bug** (it opens this page; the app itself sends nothing).
 
 ## What changed
 

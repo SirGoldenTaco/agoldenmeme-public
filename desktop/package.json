@@ -28,11 +28,13 @@
       "backup.js",
       "preload.js",
       "tray.js",
+      "frame.js",
       "danger.js",
       "locallog.js",
       "i18n-main.js",
       "savedir.js",
       "clip.js",
+      "aghelper.js",
       "icon.png",
       "web/**/*"
     ],
@@ -54,6 +56,15 @@
       "artifactName": "aGoldenMeme.exe",
       "unpackDirName": "aGoldenMeme"
     },
+    "extraResources": [
+      {
+        "from": "native",
+        "to": "native",
+        "filter": [
+          "aghelper.exe"
+        ]
+      }
+    ],
     "linux": {
       "target": [
         {

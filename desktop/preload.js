@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld("native", {
   onSaveProgress: (cb) => { const f = (_e, id, pct) => cb(id, pct); ipcRenderer.on("save-progress", f); return () => ipcRenderer.removeListener("save-progress", f); },
   saveData: (dataUrl, name) => ipcRenderer.invoke("save-data", dataUrl, name),
   copyImage: (dataUrl) => ipcRenderer.invoke("copy-image", dataUrl),
+  copyFile: (p) => ipcRenderer.invoke("copy-file", p),          // a saved GIF, as a file (Copy)
   copyText: (t) => ipcRenderer.invoke("copy-text", t),
   openPath: (p) => ipcRenderer.invoke("open-path", p),
   showPath: (p) => ipcRenderer.invoke("show-path", p),

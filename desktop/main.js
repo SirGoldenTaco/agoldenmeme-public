@@ -45,7 +45,7 @@ ipcMain.handle("handed-files", () => handed.splice(0).map((p) => { try { const s
 app.whenReady().then(() => { try { const f = require("./self").file() || (app.isPackaged ? process.execPath : ""); if (f) fs.writeFileSync(path.join(app.getPath("userData"), "where.txt"), f); } catch (e) {} });
 
 function createWindow() {
-  win = new BrowserWindow({
+  win = new BrowserWindow({ ...require("./frame").opts(),
     width: 1280, height: 960, minWidth: 380, minHeight: 500, title: APP, autoHideMenuBar: true, backgroundColor: "#14161a",
     icon: path.join(__dirname, "icon.png"),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
@@ -172,11 +172,24 @@ ipcMain.handle("save-data", async (_e, dataUrl, name) => {
     if (!m) return { ok: false, error: "Bad picture" };
     const dir = saveDir(); fs.mkdirSync(dir, { recursive: true });
     const target = freeName(dir, name);
-    fs.writeFileSync(target, Buffer.from(m[2], "base64"));
+    fs.writeFileSync(target, Buffer.from(m[2], "base64")); savedFiles.add(target);
     return { ok: true, path: target, name: path.basename(target) };
   } catch (e) { return { ok: false, error: String(e.message || e) }; }
 });
 ipcMain.handle("copy-image", async (_e, dataUrl) => { try { await clipboard.writeImage(nativeImage.createFromDataURL(String(dataUrl))); return true; } catch { return false; } });
+// a GIF this app just saved goes on the clipboard as a file: a clipboard picture can't move
+const savedFiles = new Set();
+ipcMain.handle("copy-file", async (_e, p) => {
+  p = String(p || ""); if (!savedFiles.has(p) || !fs.existsSync(p)) return { ok: false };
+  try {
+    if (process.platform === "linux") {
+      const uri = "file://" + p.split("/").map(encodeURIComponent).join("/") + "\r\n", wl = ["wl-copy", ["--type", "text/uri-list"]], xc = ["xclip", ["-selection", "clipboard", "-t", "text/uri-list", "-i"]];
+      for (const [cmd, args] of process.env.WAYLAND_DISPLAY ? [wl, xc] : [xc, wl]) if (await new Promise((done) => { try { const c = require("child_process").execFile(cmd, args, { timeout: 8000 }, (err) => done(!err)); c.on("error", () => done(false)); c.stdin.on("error", () => {}); c.stdin.end(uri); } catch { done(false); } })) return { ok: true };
+      return { ok: false };
+    }
+    return { ok: (await require("./aghelper").ask("clipfiles|" + p, 12000)) === "1" };
+  } catch { return { ok: false }; }
+});
 ipcMain.handle("copy-text", (_e, t) => { try { clipboard.writeText(String(t)); return true; } catch { return false; } });
 
 /* ---- saving results: Downloads\<App>\name (never over an existing file) */
